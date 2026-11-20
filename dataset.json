@@ -1,0 +1,662 @@
+[
+  {
+    "scene": "emma_living_room",
+    "photo": "photos/50E93D02-AD0F-49FA-A528-0CC2FDED7496.jpeg",
+    "box": [
+      0.23,
+      0.12,
+      0.78,
+      0.47
+    ],
+    "pet": "Emma"
+  },
+  {
+    "scene": "emma_toy",
+    "photo": "photos/68226E0A-B737-422B-877D-48EEC6CFD31B.jpeg",
+    "box": [
+      0.56,
+      0.21,
+      1,
+      0.48
+    ],
+    "pet": "Emma"
+  },
+  {
+    "scene": "emma_chair",
+    "photo": "photos/F84F58E0-A4CA-4C1D-985E-2C9E90FE82E6.jpeg",
+    "box": [
+      0.15,
+      0.34,
+      0.56,
+      0.65
+    ],
+    "pet": "Emma"
+  },
+  {
+    "scene": "emma_kennel",
+    "photo": "photos/2527DAF6-D70C-4115-AD94-3BB2682EFF76.jpeg",
+    "box": [
+      0.41,
+      0.25,
+      0.67,
+      0.45
+    ],
+    "pet": "Emma"
+  },
+  {
+    "scene": "emma_toy",
+    "photo": "photos/D211B7C8-9D98-4421-90F5-F890CEF1FE74.jpeg",
+    "box": [
+      0.25,
+      0.015,
+      1,
+      0.565
+    ],
+    "pet": "Emma"
+  },
+  {
+    "scene": "emma_bandana",
+    "photo": "photos/F857A250-A14C-4BF8-9201-95F9AE6B9144.jpeg",
+    "box": [
+      0.065,
+      0.275,
+      0.79,
+      0.685
+    ],
+    "pet": "Emma"
+  },
+  {
+    "scene": "murphy_couch",
+    "photo": "photos/8B1CCBC2-6FE9-4B4A-A2C4-73E8D148C204.jpeg",
+    "box": [
+      0.49,
+      0.45,
+      0.85,
+      0.73
+    ],
+    "pet": "Murphy"
+  },
+  {
+    "scene": "murphy_couch",
+    "photo": "photos/D3149A6C-5004-4892-ACE9-67A0B1FE27CC.jpeg",
+    "box": [
+      0.48,
+      0.45,
+      0.84,
+      0.71
+    ],
+    "pet": "Murphy"
+  },
+  {
+    "scene": "murphy_couch",
+    "photo": "photos/4A37C797-DCFC-413C-A591-CFB875250E54.jpeg",
+    "box": [
+      0.39,
+      0.4,
+      1,
+      0.65
+    ],
+    "pet": "Murphy"
+  },
+  {
+    "scene": "murphy_rug",
+    "photo": "photos/35091689-51C7-4F3F-87B2-DC81CECE6869.jpeg",
+    "box": [
+      0.08,
+      0.12,
+      0.76,
+      0.51
+    ],
+    "pet": "Murphy"
+  },
+  {
+    "scene": "outdoor_stairs",
+    "photo": "photos/9859E38C-2F86-4EC9-9B0B-6428E55FBA61.jpeg",
+    "box": [
+      0.51,
+      0.125,
+      0.74,
+      0.365
+    ],
+    "pet": "Murphy"
+  },
+  {
+    "scene": "benny_indoor_stairs",
+    "photo": "photos/IMG_5844.jpeg",
+    "box": [
+      0.56,
+      0.13,
+      1,
+      0.505
+    ],
+    "pet": "Benny"
+  },
+  {
+    "scene": "outdoor_stairs",
+    "photo": "photos/IMG_3604.jpeg",
+    "box": [
+      0.17,
+      0.145,
+      0.91,
+      0.432
+    ],
+    "pet": "Benny"
+  },
+  {
+    "scene": "benny_couch",
+    "photo": "photos/IMG_1437.jpeg",
+    "box": [
+      0.48,
+      0.3,
+      0.88,
+      0.63
+    ],
+    "pet": "Benny"
+  },
+  {
+    "scene": "benny_bandana",
+    "photo": "photos/IMG_7810.jpeg",
+    "box": [
+      0.18,
+      0.175,
+      1,
+      0.74
+    ],
+    "pet": "Benny"
+  },
+  {
+    "scene": "benny_bandana",
+    "photo": "photos/IMG_7811.jpeg",
+    "box": [
+      0.26,
+      0.31,
+      0.465,
+      0.435
+    ],
+    "pet": "Benny"
+  },
+  {
+    "pet": "Milo",
+    "scene": "milo_table",
+    "photo": "photos/milo/IMG_6552.jpeg",
+    "box": [
+      0.2992125984251969,
+      0.3422222222222222,
+      0.5748031496062992,
+      0.49777777777777776
+    ]
+  },
+  {
+    "pet": "Milo",
+    "scene": "milo_tree",
+    "photo": "photos/milo/IMG_6589.jpeg",
+    "box": [
+      0.2677165354330709,
+      0.41333333333333333,
+      0.5196850393700787,
+      0.5466666666666666
+    ]
+  },
+  {
+    "pet": "Milo",
+    "scene": "milo_cage",
+    "photo": "photos/milo/IMG_6631.jpeg",
+    "box": [
+      0.4251968503937008,
+      0.36444444444444446,
+      0.9763779527559056,
+      0.6666666666666666
+    ]
+  },
+  {
+    "pet": "Milo",
+    "scene": "milo_kitchen_hand",
+    "photo": "photos/milo/IMG_6668.jpeg",
+    "box": [
+      0.40236686390532544,
+      0.3511111111111111,
+      0.6390532544378699,
+      0.5066666666666667
+    ]
+  },
+  {
+    "pet": "Milo",
+    "scene": "milo_outdoors_hand",
+    "photo": "photos/milo/IMG_6740.jpeg",
+    "box": [
+      0.5354330708661418,
+      0.4,
+      0.7952755905511811,
+      0.5244444444444445
+    ]
+  },
+  {
+    "pet": "Milo",
+    "scene": "milo_table",
+    "photo": "photos/milo/IMG_6751.jpeg",
+    "box": [
+      0.48031496062992124,
+      0.4488888888888889,
+      0.7795275590551181,
+      0.6088888888888889
+    ]
+  },
+  {
+    "pet": "Milo",
+    "scene": "milo_closeup",
+    "photo": "photos/milo/IMG_6779.jpeg",
+    "box": [
+      0.3700787401574803,
+      0.17777777777777778,
+      1.0,
+      0.5777777777777777
+    ]
+  },
+  {
+    "pet": "Milo",
+    "scene": "milo_closeup",
+    "photo": "photos/milo/IMG_6782.jpeg",
+    "box": [
+      0.07692307692307693,
+      0.37333333333333335,
+      0.8816568047337278,
+      0.8
+    ]
+  },
+  {
+    "pet": "Milo",
+    "scene": "milo_closeup",
+    "photo": "photos/milo/IMG_6786.jpeg",
+    "box": [
+      0.3076923076923077,
+      0.17777777777777778,
+      0.9644970414201184,
+      0.7733333333333333
+    ]
+  },
+  {
+    "pet": "Milo",
+    "scene": "milo_window",
+    "photo": "photos/milo/IMG_6857.jpeg",
+    "box": [
+      0.25196850393700787,
+      0.3466666666666667,
+      0.7165354330708661,
+      0.6044444444444445
+    ]
+  },
+  {
+    "pet": "Milo",
+    "scene": "milo_window",
+    "photo": "photos/milo/IMG_6860.jpeg",
+    "box": [
+      0.11811023622047244,
+      0.3333333333333333,
+      0.7637795275590551,
+      0.6577777777777778
+    ]
+  },
+  {
+    "pet": "Milo",
+    "scene": "milo_deck",
+    "photo": "photos/milo/IMG_6863.jpeg",
+    "box": [
+      0.2992125984251969,
+      0.4444444444444444,
+      0.5590551181102362,
+      0.5955555555555555
+    ]
+  },
+  {
+    "pet": "Milo",
+    "scene": "milo_lap",
+    "photo": "photos/milo/IMG_6866.jpeg",
+    "box": [
+      0.3464566929133858,
+      0.30666666666666664,
+      0.7716535433070866,
+      0.5333333333333333
+    ]
+  },
+  {
+    "pet": "Milo",
+    "scene": "milo_couch",
+    "photo": "photos/milo/IMG_6877.jpeg",
+    "box": [
+      0.25196850393700787,
+      0.4666666666666667,
+      0.6929133858267716,
+      0.7466666666666667
+    ]
+  },
+  {
+    "pet": "Milo",
+    "scene": "milo_car",
+    "photo": "photos/milo/IMG_6953.jpeg",
+    "box": [
+      0.3937007874015748,
+      0.28888888888888886,
+      0.8740157480314961,
+      0.5555555555555556
+    ]
+  },
+  {
+    "pet": "Milo",
+    "scene": "milo_kitchen_hand",
+    "photo": "photos/milo/IMG_6961.jpeg",
+    "box": [
+      0.41732283464566927,
+      0.39555555555555555,
+      0.7480314960629921,
+      0.5733333333333334
+    ]
+  },
+  {
+    "pet": "Emma",
+    "scene": "Emma_new_0",
+    "photo": "photos/Emma/618A96DE-E65C-4EEB-9B31-67693BB261C7IMG_9547.JPEG",
+    "box": [
+      0.14,
+      0.47,
+      0.4,
+      0.63
+    ]
+  },
+  {
+    "pet": "Emma",
+    "scene": "Emma_new_1",
+    "photo": "photos/Emma/009F86F2-E139-4934-A46A-1CC4AF10B4C2IMG_9157.jpeg",
+    "box": [
+      0.36,
+      0.15,
+      0.8,
+      0.49
+    ]
+  },
+  {
+    "pet": "Emma",
+    "scene": "Emma_new_2",
+    "photo": "photos/Emma/DF1033B6-1E81-467C-8B0E-1641D016F221.jpeg",
+    "box": [
+      0.17,
+      0.17,
+      0.62,
+      0.68
+    ]
+  },
+  {
+    "pet": "Emma",
+    "scene": "Emma_stairs",
+    "photo": "photos/Emma/332E31F1-F868-41D4-93D4-1F553C4AA18B.jpeg",
+    "box": [
+      0.3,
+      0.24,
+      0.73,
+      0.57
+    ]
+  },
+  {
+    "pet": "Emma",
+    "scene": "Emma_new_4",
+    "photo": "photos/Emma/13883520-9065-4687-ABD8-91A4DD419E3B_1_201_a.jpeg",
+    "box": [
+      0.36,
+      0.13,
+      0.85,
+      0.51
+    ]
+  },
+  {
+    "pet": "Emma",
+    "scene": "Emma_new_5",
+    "photo": "photos/Emma/3EDC5908-8C60-49CE-AA56-920001744A4A.jpeg",
+    "box": [
+      0.32,
+      0.12,
+      0.74,
+      0.49
+    ]
+  },
+  {
+    "pet": "Emma",
+    "scene": "Emma_new_6",
+    "photo": "photos/Emma/29CC8D68-203D-4093-99DE-F565AEDCB5D2IMG_9387.jpeg",
+    "box": [
+      0.2,
+      0.04,
+      0.66,
+      0.48
+    ]
+  },
+  {
+    "pet": "Emma",
+    "scene": "Emma_new_7",
+    "photo": "photos/Emma/8D9D97B7-2F02-444C-947A-706D924C6AF0.jpeg",
+    "box": [
+      0.25,
+      0.02,
+      0.66,
+      0.44
+    ]
+  },
+  {
+    "pet": "Emma",
+    "scene": "Emma_stairs",
+    "photo": "photos/Emma/3CCAF53E-808F-4DE7-A1EE-58B8D2210F15.jpeg",
+    "box": [
+      0.18,
+      0.49,
+      0.73,
+      0.82
+    ]
+  },
+  {
+    "pet": "Emma",
+    "scene": "Emma_new_9",
+    "photo": "photos/Emma/A0F3DDB4-09ED-4470-9961-10D7A6580323IMG_9392.jpeg",
+    "box": [
+      0.33,
+      0.02,
+      0.85,
+      0.56
+    ]
+  },
+  {
+    "pet": "Emma",
+    "scene": "Emma_new_10",
+    "photo": "photos/Emma/E2A4315B-F3D9-4467-8D93-66FF746BBA86IMG_9130.jpeg",
+    "box": [
+      0.48,
+      0.06,
+      0.83,
+      0.45
+    ]
+  },
+  {
+    "pet": "Emma",
+    "scene": "Emma_new_11",
+    "photo": "photos/Emma/32A06BB8-BFD4-45F6-88D2-DCAC669DF1E9IMG_9275.JPEG",
+    "box": [
+      0.48,
+      0.02,
+      0.7,
+      0.35
+    ]
+  },
+  {
+    "pet": "Emma",
+    "scene": "Emma_new_12",
+    "photo": "photos/Emma/E2641BEF-90F6-46AE-BE43-1227F90BFE68.jpeg",
+    "box": [
+      0.3,
+      0.02,
+      0.68,
+      0.44
+    ]
+  },
+  {
+    "pet": "Emma",
+    "scene": "Emma_new_13",
+    "photo": "photos/Emma/B0B6C78E-8259-4FAB-8915-518508679989IMG_9550.JPEG",
+    "box": [
+      0.02,
+      0.16,
+      0.9,
+      0.8
+    ]
+  },
+  {
+    "pet": "Emma",
+    "scene": "Emma_new_14",
+    "photo": "photos/Emma/BADC7EDF-8D5C-46C1-970D-DA48C7283AB8.jpeg",
+    "box": [
+      0.39,
+      0.5,
+      0.83,
+      0.77
+    ]
+  },
+  {
+    "pet": "Murphy",
+    "scene": "Murphy_new_15",
+    "photo": "photos/Murphy/B7B612F5-FBF9-4C26-8849-66509AD3D6EB_1_201_a.jpeg",
+    "box": [
+      0.23,
+      0.08,
+      0.76,
+      0.62
+    ]
+  },
+  {
+    "pet": "Murphy",
+    "scene": "Murphy_new_16",
+    "photo": "photos/Murphy/04BEE8EB-7610-49CA-97DC-4FED8E99C646IMG_9948.PNG",
+    "box": [
+      0.37,
+      0.07,
+      0.7,
+      0.44
+    ]
+  },
+  {
+    "pet": "Murphy",
+    "scene": "Murphy_new_17",
+    "photo": "photos/Murphy/D008F194-7E05-4826-A173-F5683CE6CF9A.jpeg",
+    "box": [
+      0.32,
+      0.3,
+      0.8,
+      0.64
+    ]
+  },
+  {
+    "pet": "Murphy",
+    "scene": "Murphy_new_18",
+    "photo": "photos/Murphy/18B5EFF7-F645-413F-95FA-FED752B0DAA9IMG_9223.jpeg",
+    "box": [
+      0.18,
+      0.06,
+      0.75,
+      0.6
+    ]
+  },
+  {
+    "pet": "Benny",
+    "scene": "Benny_deck",
+    "photo": "photos/Benny/A30152CB-5570-41A3-80D7-8FA5DD3BB943.jpeg",
+    "box": [
+      0.48,
+      0.37,
+      0.69,
+      0.64
+    ]
+  },
+  {
+    "pet": "Benny",
+    "scene": "Benny_deck",
+    "photo": "photos/Benny/9D2EF5A3-9B35-4A98-9787-5BC2F5D1BE7F.jpeg",
+    "box": [
+      0.48,
+      0.37,
+      0.69,
+      0.66
+    ]
+  },
+  {
+    "pet": "Benny",
+    "scene": "Benny_new_21",
+    "photo": "photos/Benny/981D67B4-1ABC-40C7-A4B3-D02A62F4564C.jpeg",
+    "box": [
+      0.3,
+      0.08,
+      0.67,
+      0.6
+    ]
+  },
+  {
+    "pet": "Benny",
+    "scene": "Benny_new_22",
+    "photo": "photos/Benny/3F7DB148-8E50-4141-909F-8DD724783CEAIMG_8423.jpeg",
+    "box": [
+      0.23,
+      0.01,
+      0.59,
+      0.47
+    ]
+  },
+  {
+    "pet": "Benny",
+    "scene": "Benny_new_23",
+    "photo": "photos/Benny/C11DB1E4-E293-46BD-A06C-045E2735A791_1_201_a.jpeg",
+    "box": [
+      0.39,
+      0.15,
+      0.87,
+      0.8
+    ]
+  },
+  {
+    "pet": "Benny",
+    "scene": "Benny_new_24",
+    "photo": "photos/Benny/AFB7FC64-6D1E-4C98-8653-E11956A6B5ECIMG_9080.jpeg",
+    "box": [
+      0.39,
+      0.37,
+      0.65,
+      0.69
+    ]
+  },
+  {
+    "pet": "Benny",
+    "scene": "Benny_new_25",
+    "photo": "photos/Benny/4604631E-B0B7-470F-A57E-7DFD5E71E43CIMG_8960.jpeg",
+    "box": [
+      0.25,
+      0.13,
+      0.76,
+      0.61
+    ]
+  },
+  {
+    "pet": "Benny",
+    "scene": "Benny_new_26",
+    "photo": "photos/Benny/8A58E215-BC4E-4BF6-86DA-BFDA9065B9FBIMG_9792.JPEG",
+    "box": [
+      0.12,
+      0.08,
+      0.7,
+      0.88
+    ]
+  },
+  {
+    "pet": "Benny",
+    "scene": "Benny_deck",
+    "photo": "photos/Benny/90D48F48-F906-4F32-9B32-5359F3E1132D.jpeg",
+    "box": [
+      0.45,
+      0.4,
+      0.66,
+      0.68
+    ]
+  }
+]

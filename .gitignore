@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.venv/
+test.jpg
+test1.jpg
+test2.jpg

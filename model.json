@@ -1,0 +1,13 @@
+{
+  "labels": [
+    "Benny",
+    "Emma",
+    "Milo",
+    "Murphy"
+  ],
+  "architecture": "MobileNetV3 Small",
+  "training": "Frozen ImageNet CNN with custom trained identity head",
+  "threshold": 0.65,
+  "margin": 0.2,
+  "input_size": 224
+}

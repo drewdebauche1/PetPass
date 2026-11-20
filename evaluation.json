@@ -1,0 +1,1151 @@
+{
+  "photos": 60,
+  "scenes": 47,
+  "method": "Leave one manually grouped scene out. Frozen CNN, trained identity head.",
+  "closest_correct": 59,
+  "accepted_correct": 58,
+  "accepted_wrong": 0,
+  "unknown": 2,
+  "results": [
+    {
+      "pet": "Benny",
+      "scene": "Benny_deck",
+      "photo": "photos/Benny/A30152CB-5570-41A3-80D7-8FA5DD3BB943.jpeg",
+      "box": [
+        0.48,
+        0.37,
+        0.69,
+        0.64
+      ],
+      "closest_label": "Benny",
+      "prediction": "Benny",
+      "scores": {
+        "Benny": 0.9444873896366953,
+        "Emma": 0.028509192376219156,
+        "Milo": 0.008237978693442003,
+        "Murphy": 0.01876543929364346
+      }
+    },
+    {
+      "pet": "Benny",
+      "scene": "Benny_deck",
+      "photo": "photos/Benny/9D2EF5A3-9B35-4A98-9787-5BC2F5D1BE7F.jpeg",
+      "box": [
+        0.48,
+        0.37,
+        0.69,
+        0.66
+      ],
+      "closest_label": "Benny",
+      "prediction": "Benny",
+      "scores": {
+        "Benny": 0.9739108891904921,
+        "Emma": 0.013089742872069949,
+        "Milo": 0.0032333538587866082,
+        "Murphy": 0.00976601407865132
+      }
+    },
+    {
+      "pet": "Benny",
+      "scene": "Benny_deck",
+      "photo": "photos/Benny/90D48F48-F906-4F32-9B32-5359F3E1132D.jpeg",
+      "box": [
+        0.45,
+        0.4,
+        0.66,
+        0.68
+      ],
+      "closest_label": "Benny",
+      "prediction": "Benny",
+      "scores": {
+        "Benny": 0.931885009856147,
+        "Emma": 0.02788074320829935,
+        "Milo": 0.006464994375570098,
+        "Murphy": 0.033769252559983316
+      }
+    },
+    {
+      "pet": "Benny",
+      "scene": "Benny_new_21",
+      "photo": "photos/Benny/981D67B4-1ABC-40C7-A4B3-D02A62F4564C.jpeg",
+      "box": [
+        0.3,
+        0.08,
+        0.67,
+        0.6
+      ],
+      "closest_label": "Benny",
+      "prediction": "Benny",
+      "scores": {
+        "Benny": 0.9732844842099471,
+        "Emma": 0.003310355634063847,
+        "Milo": 0.0041966592835143935,
+        "Murphy": 0.019208500872474613
+      }
+    },
+    {
+      "pet": "Benny",
+      "scene": "Benny_new_22",
+      "photo": "photos/Benny/3F7DB148-8E50-4141-909F-8DD724783CEAIMG_8423.jpeg",
+      "box": [
+        0.23,
+        0.01,
+        0.59,
+        0.47
+      ],
+      "closest_label": "Benny",
+      "prediction": "Benny",
+      "scores": {
+        "Benny": 0.9529935404370161,
+        "Emma": 0.004727106296735208,
+        "Milo": 0.03219189688209057,
+        "Murphy": 0.010087456384158287
+      }
+    },
+    {
+      "pet": "Benny",
+      "scene": "Benny_new_23",
+      "photo": "photos/Benny/C11DB1E4-E293-46BD-A06C-045E2735A791_1_201_a.jpeg",
+      "box": [
+        0.39,
+        0.15,
+        0.87,
+        0.8
+      ],
+      "closest_label": "Benny",
+      "prediction": "Benny",
+      "scores": {
+        "Benny": 0.9972039830831875,
+        "Emma": 0.0002650552966694434,
+        "Milo": 0.00046267098422205345,
+        "Murphy": 0.002068290635920761
+      }
+    },
+    {
+      "pet": "Benny",
+      "scene": "Benny_new_24",
+      "photo": "photos/Benny/AFB7FC64-6D1E-4C98-8653-E11956A6B5ECIMG_9080.jpeg",
+      "box": [
+        0.39,
+        0.37,
+        0.65,
+        0.69
+      ],
+      "closest_label": "Benny",
+      "prediction": "Benny",
+      "scores": {
+        "Benny": 0.9870760492613095,
+        "Emma": 0.010027411568520635,
+        "Milo": 0.0009562954692860939,
+        "Murphy": 0.0019402437008836898
+      }
+    },
+    {
+      "pet": "Benny",
+      "scene": "Benny_new_25",
+      "photo": "photos/Benny/4604631E-B0B7-470F-A57E-7DFD5E71E43CIMG_8960.jpeg",
+      "box": [
+        0.25,
+        0.13,
+        0.76,
+        0.61
+      ],
+      "closest_label": "Benny",
+      "prediction": "Benny",
+      "scores": {
+        "Benny": 0.996065749920287,
+        "Emma": 0.00020599125249319209,
+        "Milo": 0.00022312813082273476,
+        "Murphy": 0.0035051306963968538
+      }
+    },
+    {
+      "pet": "Benny",
+      "scene": "Benny_new_26",
+      "photo": "photos/Benny/8A58E215-BC4E-4BF6-86DA-BFDA9065B9FBIMG_9792.JPEG",
+      "box": [
+        0.12,
+        0.08,
+        0.7,
+        0.88
+      ],
+      "closest_label": "Benny",
+      "prediction": "Benny",
+      "scores": {
+        "Benny": 0.718418175463827,
+        "Emma": 0.16096299015768023,
+        "Milo": 0.09118880506705035,
+        "Murphy": 0.029430029311442393
+      }
+    },
+    {
+      "pet": "Emma",
+      "scene": "Emma_new_0",
+      "photo": "photos/Emma/618A96DE-E65C-4EEB-9B31-67693BB261C7IMG_9547.JPEG",
+      "box": [
+        0.14,
+        0.47,
+        0.4,
+        0.63
+      ],
+      "closest_label": "Emma",
+      "prediction": "Emma",
+      "scores": {
+        "Benny": 0.037385485307847084,
+        "Emma": 0.9441640440243737,
+        "Milo": 0.01197780852340625,
+        "Murphy": 0.00647266214437306
+      }
+    },
+    {
+      "pet": "Emma",
+      "scene": "Emma_new_1",
+      "photo": "photos/Emma/009F86F2-E139-4934-A46A-1CC4AF10B4C2IMG_9157.jpeg",
+      "box": [
+        0.36,
+        0.15,
+        0.8,
+        0.49
+      ],
+      "closest_label": "Emma",
+      "prediction": "Emma",
+      "scores": {
+        "Benny": 0.0015086673781090202,
+        "Emma": 0.996978204433497,
+        "Milo": 0.0011951559814899176,
+        "Murphy": 0.0003179722069039043
+      }
+    },
+    {
+      "pet": "Emma",
+      "scene": "Emma_new_10",
+      "photo": "photos/Emma/E2A4315B-F3D9-4467-8D93-66FF746BBA86IMG_9130.jpeg",
+      "box": [
+        0.48,
+        0.06,
+        0.83,
+        0.45
+      ],
+      "closest_label": "Emma",
+      "prediction": "Emma",
+      "scores": {
+        "Benny": 0.0029266392190498004,
+        "Emma": 0.9946014799222811,
+        "Milo": 0.0013375083543247634,
+        "Murphy": 0.0011343725043443506
+      }
+    },
+    {
+      "pet": "Emma",
+      "scene": "Emma_new_11",
+      "photo": "photos/Emma/32A06BB8-BFD4-45F6-88D2-DCAC669DF1E9IMG_9275.JPEG",
+      "box": [
+        0.48,
+        0.02,
+        0.7,
+        0.35
+      ],
+      "closest_label": "Emma",
+      "prediction": "Emma",
+      "scores": {
+        "Benny": 0.0026242324753639546,
+        "Emma": 0.9940957452708727,
+        "Milo": 0.002825656937432203,
+        "Murphy": 0.00045436531633093294
+      }
+    },
+    {
+      "pet": "Emma",
+      "scene": "Emma_new_12",
+      "photo": "photos/Emma/E2641BEF-90F6-46AE-BE43-1227F90BFE68.jpeg",
+      "box": [
+        0.3,
+        0.02,
+        0.68,
+        0.44
+      ],
+      "closest_label": "Emma",
+      "prediction": "Emma",
+      "scores": {
+        "Benny": 0.0015097243535250058,
+        "Emma": 0.9909357436970474,
+        "Milo": 0.00314938624736914,
+        "Murphy": 0.004405145702058649
+      }
+    },
+    {
+      "pet": "Emma",
+      "scene": "Emma_new_13",
+      "photo": "photos/Emma/B0B6C78E-8259-4FAB-8915-518508679989IMG_9550.JPEG",
+      "box": [
+        0.02,
+        0.16,
+        0.9,
+        0.8
+      ],
+      "closest_label": "Emma",
+      "prediction": "Emma",
+      "scores": {
+        "Benny": 0.011950766766928474,
+        "Emma": 0.9572263750310912,
+        "Milo": 0.027135317813739873,
+        "Murphy": 0.0036875403882405244
+      }
+    },
+    {
+      "pet": "Emma",
+      "scene": "Emma_new_14",
+      "photo": "photos/Emma/BADC7EDF-8D5C-46C1-970D-DA48C7283AB8.jpeg",
+      "box": [
+        0.39,
+        0.5,
+        0.83,
+        0.77
+      ],
+      "closest_label": "Emma",
+      "prediction": "Emma",
+      "scores": {
+        "Benny": 0.08189301798170397,
+        "Emma": 0.7162521809700473,
+        "Milo": 0.12537880563190976,
+        "Murphy": 0.07647599541633897
+      }
+    },
+    {
+      "pet": "Emma",
+      "scene": "Emma_new_2",
+      "photo": "photos/Emma/DF1033B6-1E81-467C-8B0E-1641D016F221.jpeg",
+      "box": [
+        0.17,
+        0.17,
+        0.62,
+        0.68
+      ],
+      "closest_label": "Emma",
+      "prediction": "Emma",
+      "scores": {
+        "Benny": 0.0003873868219231835,
+        "Emma": 0.998531585469168,
+        "Milo": 0.0005655624042472847,
+        "Murphy": 0.0005154653046616501
+      }
+    },
+    {
+      "pet": "Emma",
+      "scene": "Emma_new_4",
+      "photo": "photos/Emma/13883520-9065-4687-ABD8-91A4DD419E3B_1_201_a.jpeg",
+      "box": [
+        0.36,
+        0.13,
+        0.85,
+        0.51
+      ],
+      "closest_label": "Emma",
+      "prediction": "Emma",
+      "scores": {
+        "Benny": 0.007028737942587659,
+        "Emma": 0.9913415714739793,
+        "Milo": 0.0006580776372083926,
+        "Murphy": 0.0009716129462248372
+      }
+    },
+    {
+      "pet": "Emma",
+      "scene": "Emma_new_5",
+      "photo": "photos/Emma/3EDC5908-8C60-49CE-AA56-920001744A4A.jpeg",
+      "box": [
+        0.32,
+        0.12,
+        0.74,
+        0.49
+      ],
+      "closest_label": "Emma",
+      "prediction": "Emma",
+      "scores": {
+        "Benny": 0.024092545454944624,
+        "Emma": 0.9683889526932834,
+        "Milo": 0.004950178729193956,
+        "Murphy": 0.002568323122578201
+      }
+    },
+    {
+      "pet": "Emma",
+      "scene": "Emma_new_6",
+      "photo": "photos/Emma/29CC8D68-203D-4093-99DE-F565AEDCB5D2IMG_9387.jpeg",
+      "box": [
+        0.2,
+        0.04,
+        0.66,
+        0.48
+      ],
+      "closest_label": "Emma",
+      "prediction": "Emma",
+      "scores": {
+        "Benny": 0.0031381846766206306,
+        "Emma": 0.9958737808152989,
+        "Milo": 0.0005222439130025424,
+        "Murphy": 0.0004657905950776973
+      }
+    },
+    {
+      "pet": "Emma",
+      "scene": "Emma_new_7",
+      "photo": "photos/Emma/8D9D97B7-2F02-444C-947A-706D924C6AF0.jpeg",
+      "box": [
+        0.25,
+        0.02,
+        0.66,
+        0.44
+      ],
+      "closest_label": "Emma",
+      "prediction": "Emma",
+      "scores": {
+        "Benny": 0.006831600004770115,
+        "Emma": 0.9871053032542068,
+        "Milo": 0.0021942631102371784,
+        "Murphy": 0.003868833630786046
+      }
+    },
+    {
+      "pet": "Emma",
+      "scene": "Emma_new_9",
+      "photo": "photos/Emma/A0F3DDB4-09ED-4470-9961-10D7A6580323IMG_9392.jpeg",
+      "box": [
+        0.33,
+        0.02,
+        0.85,
+        0.56
+      ],
+      "closest_label": "Emma",
+      "prediction": "Emma",
+      "scores": {
+        "Benny": 0.0035633526140224697,
+        "Emma": 0.9911263171644674,
+        "Milo": 0.0034982703079098273,
+        "Murphy": 0.00181205991360037
+      }
+    },
+    {
+      "pet": "Emma",
+      "scene": "Emma_stairs",
+      "photo": "photos/Emma/332E31F1-F868-41D4-93D4-1F553C4AA18B.jpeg",
+      "box": [
+        0.3,
+        0.24,
+        0.73,
+        0.57
+      ],
+      "closest_label": "Emma",
+      "prediction": "Emma",
+      "scores": {
+        "Benny": 0.014453153114989783,
+        "Emma": 0.9772396858682609,
+        "Milo": 0.006119020017304528,
+        "Murphy": 0.0021881409994448098
+      }
+    },
+    {
+      "pet": "Emma",
+      "scene": "Emma_stairs",
+      "photo": "photos/Emma/3CCAF53E-808F-4DE7-A1EE-58B8D2210F15.jpeg",
+      "box": [
+        0.18,
+        0.49,
+        0.73,
+        0.82
+      ],
+      "closest_label": "Emma",
+      "prediction": "Emma",
+      "scores": {
+        "Benny": 0.009124602002104151,
+        "Emma": 0.9851626365251467,
+        "Milo": 0.004404899409573348,
+        "Murphy": 0.0013078620631759106
+      }
+    },
+    {
+      "pet": "Murphy",
+      "scene": "Murphy_new_15",
+      "photo": "photos/Murphy/B7B612F5-FBF9-4C26-8849-66509AD3D6EB_1_201_a.jpeg",
+      "box": [
+        0.23,
+        0.08,
+        0.76,
+        0.62
+      ],
+      "closest_label": "Murphy",
+      "prediction": "Murphy",
+      "scores": {
+        "Benny": 0.00948815966029164,
+        "Emma": 0.0014055715715044562,
+        "Milo": 0.0024216090955957786,
+        "Murphy": 0.9866846596726081
+      }
+    },
+    {
+      "pet": "Murphy",
+      "scene": "Murphy_new_16",
+      "photo": "photos/Murphy/04BEE8EB-7610-49CA-97DC-4FED8E99C646IMG_9948.PNG",
+      "box": [
+        0.37,
+        0.07,
+        0.7,
+        0.44
+      ],
+      "closest_label": "Murphy",
+      "prediction": "Murphy",
+      "scores": {
+        "Benny": 0.007371110855770837,
+        "Emma": 0.0022683417344915137,
+        "Milo": 0.010415502906220122,
+        "Murphy": 0.9799450445035176
+      }
+    },
+    {
+      "pet": "Murphy",
+      "scene": "Murphy_new_17",
+      "photo": "photos/Murphy/D008F194-7E05-4826-A173-F5683CE6CF9A.jpeg",
+      "box": [
+        0.32,
+        0.3,
+        0.8,
+        0.64
+      ],
+      "closest_label": "Murphy",
+      "prediction": "Murphy",
+      "scores": {
+        "Benny": 0.019087811954512195,
+        "Emma": 0.006490869595884311,
+        "Milo": 0.04114257438374027,
+        "Murphy": 0.9332787440658633
+      }
+    },
+    {
+      "pet": "Murphy",
+      "scene": "Murphy_new_18",
+      "photo": "photos/Murphy/18B5EFF7-F645-413F-95FA-FED752B0DAA9IMG_9223.jpeg",
+      "box": [
+        0.18,
+        0.06,
+        0.75,
+        0.6
+      ],
+      "closest_label": "Murphy",
+      "prediction": "Murphy",
+      "scores": {
+        "Benny": 0.0006520599715571942,
+        "Emma": 0.0003018542334132492,
+        "Milo": 0.00036156327506779164,
+        "Murphy": 0.9986845225199619
+      }
+    },
+    {
+      "scene": "benny_bandana",
+      "photo": "photos/IMG_7810.jpeg",
+      "box": [
+        0.18,
+        0.175,
+        1,
+        0.74
+      ],
+      "pet": "Benny",
+      "closest_label": "Benny",
+      "prediction": "Benny",
+      "scores": {
+        "Benny": 0.9946280263004852,
+        "Emma": 0.0016115801132765928,
+        "Milo": 0.0008537839590667102,
+        "Murphy": 0.002906609627171397
+      }
+    },
+    {
+      "scene": "benny_bandana",
+      "photo": "photos/IMG_7811.jpeg",
+      "box": [
+        0.26,
+        0.31,
+        0.465,
+        0.435
+      ],
+      "pet": "Benny",
+      "closest_label": "Benny",
+      "prediction": "Benny",
+      "scores": {
+        "Benny": 0.9841004191726199,
+        "Emma": 0.005727040393355639,
+        "Milo": 0.001938553096147848,
+        "Murphy": 0.00823398733787651
+      }
+    },
+    {
+      "scene": "benny_couch",
+      "photo": "photos/IMG_1437.jpeg",
+      "box": [
+        0.48,
+        0.3,
+        0.88,
+        0.63
+      ],
+      "pet": "Benny",
+      "closest_label": "Benny",
+      "prediction": "Benny",
+      "scores": {
+        "Benny": 0.9800988451753696,
+        "Emma": 0.004587640465737593,
+        "Milo": 0.0033500962657930468,
+        "Murphy": 0.01196341809309985
+      }
+    },
+    {
+      "scene": "benny_indoor_stairs",
+      "photo": "photos/IMG_5844.jpeg",
+      "box": [
+        0.56,
+        0.13,
+        1,
+        0.505
+      ],
+      "pet": "Benny",
+      "closest_label": "Benny",
+      "prediction": "Benny",
+      "scores": {
+        "Benny": 0.8493713238018569,
+        "Emma": 0.055845296839836134,
+        "Milo": 0.014449552873489091,
+        "Murphy": 0.08033382648481777
+      }
+    },
+    {
+      "scene": "emma_bandana",
+      "photo": "photos/F857A250-A14C-4BF8-9201-95F9AE6B9144.jpeg",
+      "box": [
+        0.065,
+        0.275,
+        0.79,
+        0.685
+      ],
+      "pet": "Emma",
+      "closest_label": "Emma",
+      "prediction": "Emma",
+      "scores": {
+        "Benny": 0.007148876845320838,
+        "Emma": 0.9770187381942982,
+        "Milo": 0.009728985511157941,
+        "Murphy": 0.006103399449223061
+      }
+    },
+    {
+      "scene": "emma_chair",
+      "photo": "photos/F84F58E0-A4CA-4C1D-985E-2C9E90FE82E6.jpeg",
+      "box": [
+        0.15,
+        0.34,
+        0.56,
+        0.65
+      ],
+      "pet": "Emma",
+      "closest_label": "Emma",
+      "prediction": "Emma",
+      "scores": {
+        "Benny": 0.0013801056240577768,
+        "Emma": 0.9967191969391149,
+        "Milo": 0.001140210178611799,
+        "Murphy": 0.0007604872582156096
+      }
+    },
+    {
+      "scene": "emma_kennel",
+      "photo": "photos/2527DAF6-D70C-4115-AD94-3BB2682EFF76.jpeg",
+      "box": [
+        0.41,
+        0.25,
+        0.67,
+        0.45
+      ],
+      "pet": "Emma",
+      "closest_label": "Emma",
+      "prediction": "Emma",
+      "scores": {
+        "Benny": 0.0013470690667772808,
+        "Emma": 0.9976349111291603,
+        "Milo": 0.0007594535810382594,
+        "Murphy": 0.00025856622302423493
+      }
+    },
+    {
+      "scene": "emma_living_room",
+      "photo": "photos/50E93D02-AD0F-49FA-A528-0CC2FDED7496.jpeg",
+      "box": [
+        0.23,
+        0.12,
+        0.78,
+        0.47
+      ],
+      "pet": "Emma",
+      "closest_label": "Emma",
+      "prediction": "Emma",
+      "scores": {
+        "Benny": 0.0025278687450379514,
+        "Emma": 0.9912969115322455,
+        "Milo": 0.002857486555996525,
+        "Murphy": 0.0033177331667200473
+      }
+    },
+    {
+      "scene": "emma_toy",
+      "photo": "photos/68226E0A-B737-422B-877D-48EEC6CFD31B.jpeg",
+      "box": [
+        0.56,
+        0.21,
+        1,
+        0.48
+      ],
+      "pet": "Emma",
+      "closest_label": "Emma",
+      "prediction": "Emma",
+      "scores": {
+        "Benny": 0.0007003435751052927,
+        "Emma": 0.9985107387186971,
+        "Milo": 0.0002412205880293595,
+        "Murphy": 0.0005476971181681585
+      }
+    },
+    {
+      "scene": "emma_toy",
+      "photo": "photos/D211B7C8-9D98-4421-90F5-F890CEF1FE74.jpeg",
+      "box": [
+        0.25,
+        0.015,
+        1,
+        0.565
+      ],
+      "pet": "Emma",
+      "closest_label": "Emma",
+      "prediction": "Emma",
+      "scores": {
+        "Benny": 0.005467310820167895,
+        "Emma": 0.9923209738132417,
+        "Milo": 0.0017657872016459788,
+        "Murphy": 0.00044592816494436405
+      }
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_cage",
+      "photo": "photos/milo/IMG_6631.jpeg",
+      "box": [
+        0.4251968503937008,
+        0.36444444444444446,
+        0.9763779527559056,
+        0.6666666666666666
+      ],
+      "closest_label": "Milo",
+      "prediction": "Milo",
+      "scores": {
+        "Benny": 0.0022666440822742173,
+        "Emma": 0.0008275572789555626,
+        "Milo": 0.9965191719987824,
+        "Murphy": 0.00038662663998779046
+      }
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_car",
+      "photo": "photos/milo/IMG_6953.jpeg",
+      "box": [
+        0.3937007874015748,
+        0.28888888888888886,
+        0.8740157480314961,
+        0.5555555555555556
+      ],
+      "closest_label": "Milo",
+      "prediction": "Milo",
+      "scores": {
+        "Benny": 0.0017433646441506608,
+        "Emma": 0.0008034067440789604,
+        "Milo": 0.9963402939711482,
+        "Murphy": 0.001112934640622326
+      }
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_closeup",
+      "photo": "photos/milo/IMG_6779.jpeg",
+      "box": [
+        0.3700787401574803,
+        0.17777777777777778,
+        1.0,
+        0.5777777777777777
+      ],
+      "closest_label": "Milo",
+      "prediction": "Milo",
+      "scores": {
+        "Benny": 0.008691963593788187,
+        "Emma": 0.007495493024133696,
+        "Milo": 0.9758051008261902,
+        "Murphy": 0.008007442555887721
+      }
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_closeup",
+      "photo": "photos/milo/IMG_6782.jpeg",
+      "box": [
+        0.07692307692307693,
+        0.37333333333333335,
+        0.8816568047337278,
+        0.8
+      ],
+      "closest_label": "Milo",
+      "prediction": "Milo",
+      "scores": {
+        "Benny": 0.009522938587407475,
+        "Emma": 0.01431402300444297,
+        "Milo": 0.9725866752441589,
+        "Murphy": 0.003576363163990813
+      }
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_closeup",
+      "photo": "photos/milo/IMG_6786.jpeg",
+      "box": [
+        0.3076923076923077,
+        0.17777777777777778,
+        0.9644970414201184,
+        0.7733333333333333
+      ],
+      "closest_label": "Milo",
+      "prediction": "Milo",
+      "scores": {
+        "Benny": 0.08011125616369416,
+        "Emma": 0.011174110641016836,
+        "Milo": 0.8870181062595519,
+        "Murphy": 0.021696526935737002
+      }
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_couch",
+      "photo": "photos/milo/IMG_6877.jpeg",
+      "box": [
+        0.25196850393700787,
+        0.4666666666666667,
+        0.6929133858267716,
+        0.7466666666666667
+      ],
+      "closest_label": "Milo",
+      "prediction": "Milo",
+      "scores": {
+        "Benny": 0.004124580756163753,
+        "Emma": 0.004322812240641034,
+        "Milo": 0.9873838057433048,
+        "Murphy": 0.004168801259890322
+      }
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_deck",
+      "photo": "photos/milo/IMG_6863.jpeg",
+      "box": [
+        0.2992125984251969,
+        0.4444444444444444,
+        0.5590551181102362,
+        0.5955555555555555
+      ],
+      "closest_label": "Milo",
+      "prediction": "Milo",
+      "scores": {
+        "Benny": 0.0013524608141240297,
+        "Emma": 0.00039179094512053206,
+        "Milo": 0.9978541202568391,
+        "Murphy": 0.00040162798391644105
+      }
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_kitchen_hand",
+      "photo": "photos/milo/IMG_6668.jpeg",
+      "box": [
+        0.40236686390532544,
+        0.3511111111111111,
+        0.6390532544378699,
+        0.5066666666666667
+      ],
+      "closest_label": "Milo",
+      "prediction": "Milo",
+      "scores": {
+        "Benny": 0.0015059216792934814,
+        "Emma": 0.001423672419916703,
+        "Milo": 0.9953108907686515,
+        "Murphy": 0.0017595151321381202
+      }
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_kitchen_hand",
+      "photo": "photos/milo/IMG_6961.jpeg",
+      "box": [
+        0.41732283464566927,
+        0.39555555555555555,
+        0.7480314960629921,
+        0.5733333333333334
+      ],
+      "closest_label": "Milo",
+      "prediction": "Milo",
+      "scores": {
+        "Benny": 0.000655062272725382,
+        "Emma": 0.00042119769328501853,
+        "Milo": 0.9983674395790713,
+        "Murphy": 0.0005563004549184945
+      }
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_lap",
+      "photo": "photos/milo/IMG_6866.jpeg",
+      "box": [
+        0.3464566929133858,
+        0.30666666666666664,
+        0.7716535433070866,
+        0.5333333333333333
+      ],
+      "closest_label": "Milo",
+      "prediction": "Milo",
+      "scores": {
+        "Benny": 0.0034771325438653225,
+        "Emma": 0.00332443687652056,
+        "Milo": 0.9905377387099793,
+        "Murphy": 0.00266069186963486
+      }
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_outdoors_hand",
+      "photo": "photos/milo/IMG_6740.jpeg",
+      "box": [
+        0.5354330708661418,
+        0.4,
+        0.7952755905511811,
+        0.5244444444444445
+      ],
+      "closest_label": "Milo",
+      "prediction": "Milo",
+      "scores": {
+        "Benny": 0.0021421724832360236,
+        "Emma": 0.001569254922851633,
+        "Milo": 0.9951684786560739,
+        "Murphy": 0.0011200939378384258
+      }
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_table",
+      "photo": "photos/milo/IMG_6552.jpeg",
+      "box": [
+        0.2992125984251969,
+        0.3422222222222222,
+        0.5748031496062992,
+        0.49777777777777776
+      ],
+      "closest_label": "Milo",
+      "prediction": "Milo",
+      "scores": {
+        "Benny": 0.0006586161490276199,
+        "Emma": 0.0005962714230433128,
+        "Milo": 0.998177012747002,
+        "Murphy": 0.0005680996809270765
+      }
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_table",
+      "photo": "photos/milo/IMG_6751.jpeg",
+      "box": [
+        0.48031496062992124,
+        0.4488888888888889,
+        0.7795275590551181,
+        0.6088888888888889
+      ],
+      "closest_label": "Milo",
+      "prediction": "Milo",
+      "scores": {
+        "Benny": 0.0050389295241558656,
+        "Emma": 0.0007622464696180413,
+        "Milo": 0.9911590841082147,
+        "Murphy": 0.003039739898011186
+      }
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_tree",
+      "photo": "photos/milo/IMG_6589.jpeg",
+      "box": [
+        0.2677165354330709,
+        0.41333333333333333,
+        0.5196850393700787,
+        0.5466666666666666
+      ],
+      "closest_label": "Milo",
+      "prediction": "Milo",
+      "scores": {
+        "Benny": 0.002006430588818627,
+        "Emma": 0.0008608484243931713,
+        "Milo": 0.9957951688804652,
+        "Murphy": 0.0013375521063229041
+      }
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_window",
+      "photo": "photos/milo/IMG_6857.jpeg",
+      "box": [
+        0.25196850393700787,
+        0.3466666666666667,
+        0.7165354330708661,
+        0.6044444444444445
+      ],
+      "closest_label": "Milo",
+      "prediction": "Unknown",
+      "scores": {
+        "Benny": 0.018617240346160913,
+        "Emma": 0.32006171466689826,
+        "Milo": 0.43007413180334797,
+        "Murphy": 0.23124691318359283
+      }
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_window",
+      "photo": "photos/milo/IMG_6860.jpeg",
+      "box": [
+        0.11811023622047244,
+        0.3333333333333333,
+        0.7637795275590551,
+        0.6577777777777778
+      ],
+      "closest_label": "Milo",
+      "prediction": "Milo",
+      "scores": {
+        "Benny": 0.009004668801038715,
+        "Emma": 0.03547118218907154,
+        "Milo": 0.9202599687067798,
+        "Murphy": 0.035264180303109925
+      }
+    },
+    {
+      "scene": "murphy_couch",
+      "photo": "photos/8B1CCBC2-6FE9-4B4A-A2C4-73E8D148C204.jpeg",
+      "box": [
+        0.49,
+        0.45,
+        0.85,
+        0.73
+      ],
+      "pet": "Murphy",
+      "closest_label": "Murphy",
+      "prediction": "Murphy",
+      "scores": {
+        "Benny": 0.024575551131667765,
+        "Emma": 0.0017077960359403565,
+        "Milo": 0.00473654084633966,
+        "Murphy": 0.9689801119860522
+      }
+    },
+    {
+      "scene": "murphy_couch",
+      "photo": "photos/D3149A6C-5004-4892-ACE9-67A0B1FE27CC.jpeg",
+      "box": [
+        0.48,
+        0.45,
+        0.84,
+        0.71
+      ],
+      "pet": "Murphy",
+      "closest_label": "Murphy",
+      "prediction": "Murphy",
+      "scores": {
+        "Benny": 0.0015475301151441382,
+        "Emma": 0.00041692679819691386,
+        "Milo": 0.00027108409990838007,
+        "Murphy": 0.9977644589867506
+      }
+    },
+    {
+      "scene": "murphy_couch",
+      "photo": "photos/4A37C797-DCFC-413C-A591-CFB875250E54.jpeg",
+      "box": [
+        0.39,
+        0.4,
+        1,
+        0.65
+      ],
+      "pet": "Murphy",
+      "closest_label": "Benny",
+      "prediction": "Unknown",
+      "scores": {
+        "Benny": 0.6398354760784087,
+        "Emma": 0.036225118978575443,
+        "Milo": 0.07063449710187526,
+        "Murphy": 0.25330490784114057
+      }
+    },
+    {
+      "scene": "murphy_rug",
+      "photo": "photos/35091689-51C7-4F3F-87B2-DC81CECE6869.jpeg",
+      "box": [
+        0.08,
+        0.12,
+        0.76,
+        0.51
+      ],
+      "pet": "Murphy",
+      "closest_label": "Murphy",
+      "prediction": "Murphy",
+      "scores": {
+        "Benny": 0.013587515979479705,
+        "Emma": 0.0023593230328490186,
+        "Milo": 0.002679066987369232,
+        "Murphy": 0.9813740940003022
+      }
+    },
+    {
+      "scene": "outdoor_stairs",
+      "photo": "photos/9859E38C-2F86-4EC9-9B0B-6428E55FBA61.jpeg",
+      "box": [
+        0.51,
+        0.125,
+        0.74,
+        0.365
+      ],
+      "pet": "Murphy",
+      "closest_label": "Murphy",
+      "prediction": "Murphy",
+      "scores": {
+        "Benny": 0.007754621028870846,
+        "Emma": 0.018682081384308945,
+        "Milo": 0.0031781012082012596,
+        "Murphy": 0.970385196378619
+      }
+    },
+    {
+      "scene": "outdoor_stairs",
+      "photo": "photos/IMG_3604.jpeg",
+      "box": [
+        0.17,
+        0.145,
+        0.91,
+        0.432
+      ],
+      "pet": "Benny",
+      "closest_label": "Benny",
+      "prediction": "Benny",
+      "scores": {
+        "Benny": 0.9977745174711039,
+        "Emma": 0.0006291519481407748,
+        "Milo": 0.0002819185058652151,
+        "Murphy": 0.0013144120748900287
+      }
+    }
+  ]
+}
