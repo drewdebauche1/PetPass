@@ -4,3 +4,7 @@ __pycache__/
 test.jpg
 test1.jpg
 test2.jpg
+.env
+.env.*
+data/wildlife/
+work/

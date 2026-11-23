@@ -1,11 +1,13 @@
 """Recognize a manually cropped pet head with the saved CNN."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
 import torch
 from PIL import Image, ImageOps
 from torchvision import transforms
+from access_policy import classify_scores
 
 TRANSFORM = transforms.Compose([
     transforms.Resize((224, 224)), transforms.ToTensor(),
@@ -32,15 +34,14 @@ def main():
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
     metadata = json.loads((root/'model.json').read_text())
+    model_path = root / 'petpass-cnn.pt'
+    if metadata.get('model_sha256') != hashlib.sha256(model_path.read_bytes()).hexdigest():
+        raise ValueError('Model and metadata do not match; deploy them together.')
     torch.set_num_threads(2)
-    model = torch.jit.load(str(root/'petpass-cnn.pt'), map_location='cpu').eval()
+    model = torch.jit.load(str(model_path), map_location='cpu').eval()
     with torch.inference_mode():
         scores = model(load_image(args.image, args.box).unsqueeze(0)).softmax(1)[0]
-    values, indices = scores.topk(2)
-    label = metadata['labels'][indices[0].item()]
-    accepted = values[0] >= .65 and values[0]-values[1] >= .20
-    print(json.dumps(dict(prediction=label if accepted else 'Unknown', closest_label=label,
-                         scores=dict(zip(metadata['labels'], scores.tolist()))), indent=2))
+    print(json.dumps(classify_scores(scores.tolist(), metadata), indent=2))
 
 
 if __name__ == '__main__':

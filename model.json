@@ -3,11 +3,32 @@
     "Benny",
     "Emma",
     "Milo",
+    "Murphy",
+    "Opossum",
+    "Rabbit",
+    "Raccoon",
+    "Skunk",
+    "Squirrel"
+  ],
+  "allowed_pet_labels": [
+    "Benny",
+    "Emma",
+    "Milo",
     "Murphy"
   ],
+  "wildlife_labels": [
+    "Opossum",
+    "Rabbit",
+    "Raccoon",
+    "Skunk",
+    "Squirrel"
+  ],
+  "model_version": "v2-wildlife",
   "architecture": "MobileNetV3 Small",
-  "training": "Frozen ImageNet CNN with custom trained identity head",
+  "training": "Frozen ImageNet CNN with multinomial logistic regression head",
   "threshold": 0.65,
   "margin": 0.2,
-  "input_size": 224
+  "input_size": 224,
+  "acceptance_status": "development_only; doorway acceptance testing remains",
+  "model_sha256": "65287f94f4106ba771c80a43a76e60025616e71c0538990044ef8edc69f9c30d"
 }

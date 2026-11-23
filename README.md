@@ -2,12 +2,13 @@
 
 PetPass is a student smart pet door project that aims to recognize registered pets, control a servo latch, record confirmed crossings, and provide remote monitoring through a web application.
 
-This repository currently contains the **pet recognition prototype**: training scripts, a saved model, a photo dataset, and development evaluation results. It recognizes **Benny, Emma, Milo, and Murphy** from cropped head photographs. Camera, door, cloud, and web integration remain planned work.
+This repository currently contains the **pet recognition prototype**: training scripts, a saved model, a photo dataset, and development evaluation results. It recognizes **Benny, Emma, Milo, and Murphy**, plus **squirrels, rabbits, raccoons, skunks, and opossums**, from supplied animal crops. Wildlife classes are always denied identity-based access. Camera, door, cloud, and web integration remain planned work.
 
 ## Current capabilities
 
 - Run local recognition on a photograph using the bundled model.
-- Return a registered pet's name or `Unknown`, with scores for all four pets.
+- Return a pet name, wildlife species, or `Unknown`, with scores for all nine classes.
+- Deny identity-based access to wildlife, uncertain results, and labels outside the explicit pet allowlist.
 - Apply an optional head crop using normalized bounding-box coordinates.
 - Retrain a logistic regression classifier on frozen CNN features.
 - Evaluate recognition by holding out one manually grouped scene at a time.
@@ -50,7 +51,10 @@ The program prints JSON containing:
 | --- | --- |
 | `prediction` | Accepted pet name, or `Unknown` if the acceptance rule fails. |
 | `closest_label` | Highest-scoring registered pet, even if the prediction is rejected. |
-| `scores` | Softmax scores for each registered pet. |
+| `scores` | Softmax scores for each pet and wildlife class. |
+| `animal_type` | `registered_pet`, `wildlife`, or `unknown`. |
+| `identity_allows_access` | True only for a confidently accepted label on the pet allowlist. Owner permissions and physical interlocks must still pass. |
+| `reason` | `recognized_pet`, `wildlife`, `uncertain`, or `unregistered`. |
 
 Acceptance requires a top score of at least **0.65** and a lead of at least **0.20** over the second-highest score. These scores are not calibrated measures of certainty. An unfamiliar animal can still receive a high score for a registered pet.
 
@@ -65,36 +69,47 @@ Recognition runs locally with the bundled model and does not require a cloud con
 5. Classify those features with a trained **multinomial logistic regression** head.
 6. Apply the score and margin thresholds to return a name or `Unknown`.
 
-Only the logistic regression head is trained on the pet dataset; the CNN backbone remains frozen. The backbone and classification head are exported together as a TorchScript model in `petpass-cnn.pt` (approximately 4.12 MB).
+The classifier now includes five wildlife classes, trained using a reproducible public dataset subset (see [Wildlife data](WILDLIFE_DATA.md)). Only the logistic regression head is trained on the combined pet and wildlife dataset; the CNN backbone remains frozen. The backbone and classification head are exported together as a TorchScript model in `petpass-cnn.pt` (approximately 4.12 MB).
 
-`model.json` records labels, architecture, input size, and thresholds. Recognition currently hardcodes preprocessing and threshold values, so changes to those settings must also be reflected in the code until configuration is centralized.
+`model.json` records labels, architecture, input size, and thresholds. Recognition reads acceptance thresholds and allowed pet labels from metadata and verifies the model checksum before loading. Preprocessing is still defined in code. Deploy the model and metadata together.
 
 ## Retraining
 
 ```powershell
+.\.venv\Scripts\python.exe prepare_wildlife.py
 .\.venv\Scripts\python.exe train.py
 ```
 
 Training uses the photographs and annotations listed in `dataset.json`. Each annotation specifies the pet name, photo path, normalized head bounding box, and scene group. Copying a photograph into `photos/` does not add it to training; add its annotation too.
 
-The script downloads official pretrained CNN weights if they are not cached, extracts features, and runs leave-one-scene-out evaluation. It then fits a final classifier on all annotated photographs and exports the combined model. An assertion checks that the exported model reproduces the trained classifier's probabilities.
+First run `prepare_wildlife.py` to download the 600-image public wildlife subset (cached locally and ignored by Git). The training script downloads official pretrained CNN weights if they are not cached, extracts features, and runs pet leave-one-scene-out evaluation with wildlife training images included in each fold. Wildlife evaluation uses 200 images from camera locations excluded from training. It then fits a final classifier on all annotated photographs and exports the combined model. An assertion checks that the exported model reproduces the trained classifier's probabilities.
 
 Retraining overwrites `evaluation.json`, `petpass-cnn.pt`, and `model.json`. Review and commit them together. The current prediction code assumes at least two registered classes.
 
 ## Development evaluation
 
-The committed evaluation uses **60 photographs across 47 manually assigned scene groups**. Each fold trains the classification head on other groups and predicts the held-out group.
+Model version `v2-wildlife` uses the original 60 pet photographs plus 400 wildlife training images. Pet evaluation holds out one of 47 manually grouped scenes per fold. Wildlife evaluation uses 40 images per species from separate camera locations, with no camera or capture-sequence overlap with wildlife training. Thresholds remain unchanged from the original model.
 
-| Metric | Recorded result |
+| Pet development metric | Recorded result |
 | --- | --- |
-| Correct highest-scoring identity | 59 / 60 (98.3%) |
-| Correct identity accepted | 58 / 60 (96.7%) |
-| Wrong identity accepted | 0 / 60 |
-| Returned `Unknown` | 2 / 60 |
+| Correct highest-scoring identity | 57 / 60 (95.0%) |
+| Correct identity accepted | 57 / 60 (95.0%) |
+| Wrong pet identity accepted | 0 / 60 |
+| Returned `Unknown` | 3 / 60 |
 
-These are saved development results, not full-system acceptance results. Scene grouping reduces overlap between related photographs, but the manually assigned groups may miss related capture sessions. Inputs use manually selected head crops, and the evaluation contains registered pets only.
+Per-pet correct accepted results: Benny 14/14, Emma 20/21, Milo 15/16, Murphy 8/9. These are development observations, not the required 20 independent acceptance observations per pet. Murphy's development result is below 90%; fresh capture sessions and additional training examples are needed.
 
-**Unfamiliar-animal rejection has not been established.** Zero wrong identities accepted in this dataset does not demonstrate that unfamiliar animals will be denied access. Fresh camera observations and separate unfamiliar-animal testing are required.
+| Wildlife species | Correctly named | Denied identity-based access | False pet accepts |
+| --- | --- | --- | --- |
+| Squirrel | 28 / 40 | 40 / 40 | 0 |
+| Rabbit | 26 / 40 | 40 / 40 | 0 |
+| Raccoon | 17 / 40 | 40 / 40 | 0 |
+| Skunk | 31 / 40 | 40 / 40 | 0 |
+| Opossum | 18 / 40 | 40 / 40 | 0 |
+
+All 200 wildlife test observations were denied access, including examples returned as `Unknown` or another wildlife species. Species naming is less reliable than rejection. Pet accepted accuracy decreased from 58/60 in the original four-class model to 57/60.
+
+These are saved development results, not full-system acceptance results. Wildlife inputs use annotated whole-animal boxes while household pet inputs use manually selected heads. Crop, camera, background, and lighting differences may bias performance. The public subset does not cover every unfamiliar animal or unfamiliar household pet. Doorway testing is still required; zero false accepts in this set does not guarantee zero false accepts in deployment. This program classifies supplied crops and does not detect every animal in a full scene or prevent tailgating.
 
 ## Repository contents
 
@@ -102,6 +117,11 @@ These are saved development results, not full-system acceptance results. Scene g
 | --- | --- |
 | `recognize.py` | Image preprocessing and command-line recognition. |
 | `train.py` | Feature extraction, training, evaluation, and export. |
+| `access_policy.py` | Pet allowlist, wildlife denial, and threshold decisions. |
+| `prepare_wildlife.py` | Reproducible public wildlife subset download. |
+| `wildlife_dataset.json` | Wildlife annotations, source credits, and training/test partitions. |
+| `WILDLIFE_DATA.md` | Source, license, split design, and reproduction instructions. |
+| `test_access_policy.py` | Policy regression tests. |
 | `petpass-cnn.pt` | Exported CNN and classification head. |
 | `model.json` | Labels and model settings. |
 | `dataset.json` | Photo paths, pet names, crops, and scene groups. |
@@ -131,10 +151,18 @@ Key recognition acceptance targets from the Milestone 2 report are:
 | --- | --- | --- |
 | Model file size | No larger than 5 MB | Bundled model is approximately 4.12 MB. |
 | Registered pets | At least 18/20 correct per pet on held-out capture sessions | Separate acceptance testing remains. |
-| Unfamiliar animals | Zero automatic unlocks in 40 observations | Not yet established. |
+| Unfamiliar animals | Zero automatic unlocks in 40 observations | All 200 public wildlife test crops denied identity access; full doorway acceptance remains. |
 | Preprocessing and inference | At most 500 ms per frame on Pi 5 | Hardware measurement remains. |
 | Capture to decision | At most 5 seconds in at least 18/20 trials | Integrated testing remains. |
 | Recognition memory | Below 256 MB peak process memory | Hardware measurement remains. |
+
+## Policy tests
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest -v test_access_policy.py
+```
+
+These tests check that wildlife is denied even at high confidence, uncertain pets are denied, a missing allowlist fails closed, and conflicting configuration is rejected. Training also verifies predictions after saving and reloading the exported model.
 
 ## Team
 
@@ -143,6 +171,8 @@ Key recognition acceptance targets from the Milestone 2 report are:
 - **Thy Tran:** hardware and GPIO integration.
 
 ## References
+
+- [Caltech Camera Traps](https://lila.science/datasets/caltech-camera-traps): public wildlife data. Source attribution and license are documented in [WILDLIFE_DATA.md](WILDLIFE_DATA.md).
 
 - [MobileNetV3 Small documentation](https://docs.pytorch.org/vision/stable/models/generated/torchvision.models.mobilenet_v3_small.html): architecture and pretrained weights used by the training script.
 - Team PetPass Milestone 2 report, November 19, 2026: planned system, responsibilities, and acceptance criteria. The report is not currently included in this repository.
