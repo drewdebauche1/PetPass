@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PetPass</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; color: #222; }
+  header { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 12px; border: 1px solid #ddd; border-radius: 8px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: #bbb; display: inline-block; }
+  .on { background: #2a9d4b; } .off { background: #d33; }
+  .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  button { padding: 10px 14px; font-size: 15px; border: 1px solid #888; border-radius: 6px; background: #f5f5f5; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: wait; }
+  #msg { min-height: 1.3em; color: #444; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { padding: 6px; border-bottom: 1px solid #eee; text-align: left; }
+  tr.ev { cursor: pointer; } tr.ev:hover { background: #f7f7f7; }
+  tr.uncertain { background: #fff6cc; }
+  #snap { max-width: 100%; margin-top: 12px; border-radius: 6px; }
+</style>
+</head>
+<body>
+<h2>PetPass</h2>
+
+<header>
+  <span><span class="dot" id="dot"></span> <strong id="online">Loading…</strong></span>
+  <span>Lock: <strong id="lock">–</strong></span>
+  <span>Flap: <strong id="flap">–</strong></span>
+  <span id="age"></span>
+</header>
+
+<div class="buttons">
+  <button data-name="lock">Lock</button>
+  <button data-name="unlockTemporary">Unlock 10 s</button>
+  <button data-name="setGlobalLock" data-on="true">Global lock ON</button>
+  <button data-name="setGlobalLock" data-on="false">Global lock OFF</button>
+</div>
+<div id="msg"></div>
+
+<h3>Recent events</h3>
+<table>
+  <thead><tr><th>Time (UTC)</th><th>Pet</th><th>Dir</th><th>Decision</th><th>Conf.</th><th></th></tr></thead>
+  <tbody id="events"></tbody>
+</table>
+<p id="snapnote"></p>
+<img id="snap" alt="Snapshot" hidden>
+
+<script>
+const $ = id => document.getElementById(id);
+
+async function getJSON(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return r.json();
+}
+
+// Rows that need an owner's decision. Match these to the field values in MS2 Section 9.
+function isUncertain(r) {
+  return r.decision === "review" || r.result === "uncertain";
+}
+
+async function loadStatus() {
+  try {
+    const s = await getJSON("/api/status");
+    $("dot").className = "dot " + (s.online ? "on" : "off");
+    $("online").textContent = s.online ? "Online" : "Offline";
+    $("lock").textContent = s.lock ?? "–";
+    $("flap").textContent = s.flap ?? "–";
+    $("age").textContent = s.age_s != null ? `last update ${s.age_s} s ago` : (s.reason || "");
+  } catch (e) {
+    $("online").textContent = "Page error (" + e.message + ")";
+  }
+}
+
+async function loadEvents() {
+  try {
+    const rows = await getJSON("/api/events");
+    const tbody = $("events");
+    tbody.innerHTML = "";
+    for (const r of rows) {
+      const tr = document.createElement("tr");
+      tr.className = "ev" + (isUncertain(r) ? " uncertain" : "");
+      const cells = [
+        (r.ts || "").replace("T", " ").replace("Z", ""),
+        r.pet_id, r.direction, r.decision,
+        r.confidence != null ? Number(r.confidence).toFixed(2) : ""
+      ];
+      for (const c of cells) {
+        const td = document.createElement("td");
+        td.textContent = c ?? "";          // textContent: data is shown as text, never run as code
+        tr.appendChild(td);
+      }
+      const action = document.createElement("td");
+      if (isUncertain(r)) {
+        const b = document.createElement("button");
+        b.textContent = "Approve unlock";
+        b.onclick = ev => { ev.stopPropagation(); sendCommand("unlockTemporary", {}, b); };
+        action.appendChild(b);
+      }
+      tr.appendChild(action);
+      tr.onclick = () => showSnapshot(r);
+      tbody.appendChild(tr);
+    }
+  } catch (e) { /* the status bar already shows page errors */ }
+}
+
+function showSnapshot(r) {
+  if (!r.snapshot_blob) {
+    $("snap").hidden = true;
+    $("snapnote").textContent = "No snapshot for this event.";
+    return;
+  }
+  $("snapnote").textContent = "";
+  $("snap").src = "/api/snapshot/" + encodeURI(r.snapshot_blob);   // encodeURI keeps the "/"
+  $("snap").hidden = false;
+}
+
+async function sendCommand(name, payload, button) {
+  button.disabled = true;
+  $("msg").textContent = "Sending…";
+  try {
+    const r = await fetch("/api/command", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name, payload })
+    });
+    const j = await r.json();
+    if (j.status === 200) {
+      $("msg").textContent = "Done" + (j.reply && j.reply.lock ? ": lock is " + j.reply.lock : "");
+    } else {
+      $("msg").textContent = "Refused: " + ((j.reply && j.reply.reason) || ("status " + j.status));
+    }
+  } catch (e) {
+    $("msg").textContent = "Error: " + e.message;
+  } finally {
+    button.disabled = false;
+    loadStatus();
+  }
+}
+
+document.querySelectorAll("button[data-name]").forEach(b => {
+  b.onclick = () => {
+    const payload = b.dataset.on ? { on: b.dataset.on === "true" } : {};
+    sendCommand(b.dataset.name, payload, b);
+  };
+});
+
+loadStatus(); loadEvents();
+setInterval(loadStatus, 5000);   // status every 5 s
+setInterval(loadEvents, 3000);   // events every 3 s, to meet the 10 s target
+</script>
+</body>
+</html>
