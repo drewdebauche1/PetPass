@@ -1,0 +1,148 @@
+{
+  "source_video": "IMG_7083.mov",
+  "sha256": "c35303c07fbb4c083ca279c9623f499e409234169ba0af6c3a39fd7c74215115",
+  "scene": "milo_IMG_7083",
+  "method": "Manually selected head boxes; all frames one capture session",
+  "rows": [
+    {
+      "pet": "Milo",
+      "photo": "photos/milo_video/IMG_7083_00.jpg",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "scene": "milo_IMG_7083",
+      "source_video": "IMG_7083.mov",
+      "source_video_sha256": "c35303c07fbb4c083ca279c9623f499e409234169ba0af6c3a39fd7c74215115",
+      "source_timestamp_s": 0.0,
+      "source_box": [
+        0.69,
+        0.3,
+        0.78,
+        0.49
+      ]
+    },
+    {
+      "pet": "Milo",
+      "photo": "photos/milo_video/IMG_7083_02.jpg",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "scene": "milo_IMG_7083",
+      "source_video": "IMG_7083.mov",
+      "source_video_sha256": "c35303c07fbb4c083ca279c9623f499e409234169ba0af6c3a39fd7c74215115",
+      "source_timestamp_s": 2.895,
+      "source_box": [
+        0.68,
+        0.36,
+        0.78,
+        0.53
+      ]
+    },
+    {
+      "pet": "Milo",
+      "photo": "photos/milo_video/IMG_7083_04.jpg",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "scene": "milo_IMG_7083",
+      "source_video": "IMG_7083.mov",
+      "source_video_sha256": "c35303c07fbb4c083ca279c9623f499e409234169ba0af6c3a39fd7c74215115",
+      "source_timestamp_s": 5.789,
+      "source_box": [
+        0.605,
+        0.665,
+        0.695,
+        0.815
+      ]
+    },
+    {
+      "pet": "Milo",
+      "photo": "photos/milo_video/IMG_7083_05.jpg",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "scene": "milo_IMG_7083",
+      "source_video": "IMG_7083.mov",
+      "source_video_sha256": "c35303c07fbb4c083ca279c9623f499e409234169ba0af6c3a39fd7c74215115",
+      "source_timestamp_s": 7.237,
+      "source_box": [
+        0.585,
+        0.645,
+        0.68,
+        0.8
+      ]
+    },
+    {
+      "pet": "Milo",
+      "photo": "photos/milo_video/IMG_7083_09.jpg",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "scene": "milo_IMG_7083",
+      "source_video": "IMG_7083.mov",
+      "source_video_sha256": "c35303c07fbb4c083ca279c9623f499e409234169ba0af6c3a39fd7c74215115",
+      "source_timestamp_s": 13.026,
+      "source_box": [
+        0.335,
+        0.65,
+        0.405,
+        0.79
+      ]
+    },
+    {
+      "pet": "Milo",
+      "photo": "photos/milo_video/IMG_7083_10.jpg",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "scene": "milo_IMG_7083",
+      "source_video": "IMG_7083.mov",
+      "source_video_sha256": "c35303c07fbb4c083ca279c9623f499e409234169ba0af6c3a39fd7c74215115",
+      "source_timestamp_s": 14.474,
+      "source_box": [
+        0.27,
+        0.59,
+        0.35,
+        0.735
+      ]
+    },
+    {
+      "pet": "Milo",
+      "photo": "photos/milo_video/IMG_7083_11.jpg",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "scene": "milo_IMG_7083",
+      "source_video": "IMG_7083.mov",
+      "source_video_sha256": "c35303c07fbb4c083ca279c9623f499e409234169ba0af6c3a39fd7c74215115",
+      "source_timestamp_s": 15.921,
+      "source_box": [
+        0.315,
+        0.46,
+        0.405,
+        0.62
+      ]
+    }
+  ]
+}

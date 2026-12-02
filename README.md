@@ -4,6 +4,18 @@ PetPass is a student smart pet door project that aims to recognize registered pe
 
 This repository currently contains the **pet recognition prototype**: training scripts, a saved model, a photo dataset, and development evaluation results. It recognizes **Benny, Emma, Milo, and Murphy**, plus **squirrels, rabbits, raccoons, skunks, and opossums**, from supplied animal crops. Wildlife classes are always denied identity-based access. Camera, door, cloud, and web integration remain planned work.
 
+## Optional Milo-only mode
+
+The default command continues to use the all-pet CNN. To use the separate Milo-specific CNN plus color/pattern classifier:
+
+```powershell
+python recognize.py path/to/bird-crop.jpg --bird-only
+```
+
+Only a confident Milo identity can be eligible in that mode. It reports crop color fractions and denies dogs, wildlife, and uncertain predictions. See [BIRD_MODE.md](BIRD_MODE.md) for deployment, integration, and measured development results. Bird mode is selected explicitly; copying its weights alone does not activate it in a running door service.
+
+The bird model is trained separately with `python train_bird.py`, using `bird-dataset.json` and the wildlife training subset. `python train.py` continues to train the normal all-pet model using `dataset.json`. Neither command switches modes automatically.
+
 ## Current capabilities
 
 - Run local recognition on a photograph using the bundled model.

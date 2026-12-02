@@ -31,8 +31,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('image', type=Path)
     parser.add_argument('--box', nargs=4, type=float)
+    parser.add_argument('--bird-only', action='store_true',
+                        help='Use the separate Milo-only CNN plus color model.')
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
+    if args.bird_only:
+        from bird_recognize import predict_image
+        metadata = json.loads((root / 'bird-model.json').read_text())
+        print(json.dumps(predict_image(metadata, args.image, args.box, bird_only=True), indent=2))
+        return
     metadata = json.loads((root/'model.json').read_text())
     model_path = root / 'petpass-cnn.pt'
     if metadata.get('model_sha256') != hashlib.sha256(model_path.read_bytes()).hexdigest():

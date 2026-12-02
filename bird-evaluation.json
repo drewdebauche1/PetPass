@@ -1,0 +1,1136 @@
+{
+  "method": "Leave one whole capture session out at a time; all IMG_7083 frames in one session. Equal session weight within each pet.",
+  "photos": 39,
+  "groups": 23,
+  "wildlife_training_observations": 400,
+  "closest_label_correct": 35,
+  "accepted_correct": 19,
+  "accepted_incorrect": 0,
+  "rejected": 20,
+  "bird_mode": {
+    "milo_observations": 23,
+    "milo_accepted": 19,
+    "other_pet_observations": 16,
+    "other_pets_falsely_accepted_as_milo": 0,
+    "video_observations": 7,
+    "video_accepted_with_whole_clip_withheld": 4
+  },
+  "by_pet": {
+    "Benny": {
+      "observations": 5,
+      "accepted_correct": 0
+    },
+    "Emma": {
+      "observations": 6,
+      "accepted_correct": 0
+    },
+    "Milo": {
+      "observations": 23,
+      "accepted_correct": 19
+    },
+    "Murphy": {
+      "observations": 5,
+      "accepted_correct": 0
+    },
+    "Opossum": {
+      "observations": 0,
+      "accepted_correct": 0
+    },
+    "Rabbit": {
+      "observations": 0,
+      "accepted_correct": 0
+    },
+    "Raccoon": {
+      "observations": 0,
+      "accepted_correct": 0
+    },
+    "Skunk": {
+      "observations": 0,
+      "accepted_correct": 0
+    },
+    "Squirrel": {
+      "observations": 0,
+      "accepted_correct": 0
+    }
+  },
+  "limitations": "Development cross-validation and wildlife challenge results informed model development; neither is a final acceptance set. Same-video frames are one session. No unfamiliar-bird acceptance test. Non-Milo labels are deliberately denied in bird mode.",
+  "held_out": [
+    {
+      "scene": "benny_bandana",
+      "photo": "photos/IMG_7810.jpeg",
+      "box": [
+        0.18,
+        0.175,
+        1,
+        0.74
+      ],
+      "pet": "Benny",
+      "prediction": "Unknown",
+      "closest_label": "Benny",
+      "scores": {
+        "Benny": 0.9984511531190731,
+        "Emma": 0.0003869783081004499,
+        "Milo": 0.00020772764805893475,
+        "Murphy": 0.0008735547052515106,
+        "Opossum": 8.881438144460288e-07,
+        "Rabbit": 4.785337613602822e-05,
+        "Raccoon": 2.6354714224070168e-05,
+        "Skunk": 1.3199679158459768e-07,
+        "Squirrel": 5.357988549964719e-06
+      },
+      "raw_prediction": "Benny",
+      "identity_allows_access": false
+    },
+    {
+      "scene": "benny_bandana",
+      "photo": "photos/IMG_7811.jpeg",
+      "box": [
+        0.26,
+        0.31,
+        0.465,
+        0.435
+      ],
+      "pet": "Benny",
+      "prediction": "Unknown",
+      "closest_label": "Benny",
+      "scores": {
+        "Benny": 0.9971604063144,
+        "Emma": 0.0004922451562989064,
+        "Milo": 0.00025154547081600656,
+        "Murphy": 0.0018220322312761284,
+        "Opossum": 8.773532193871589e-06,
+        "Rabbit": 3.130978244863221e-05,
+        "Raccoon": 5.5010123312641406e-05,
+        "Skunk": 2.1556301464124123e-06,
+        "Squirrel": 0.00017652175910738008
+      },
+      "raw_prediction": "Benny",
+      "identity_allows_access": false
+    },
+    {
+      "scene": "benny_couch",
+      "photo": "photos/IMG_1437.jpeg",
+      "box": [
+        0.48,
+        0.3,
+        0.88,
+        0.63
+      ],
+      "pet": "Benny",
+      "prediction": "Unknown",
+      "closest_label": "Benny",
+      "scores": {
+        "Benny": 0.9348179921599524,
+        "Emma": 0.018461163682856288,
+        "Milo": 0.013718653099057867,
+        "Murphy": 0.03133393073728849,
+        "Opossum": 0.00021204881890345815,
+        "Rabbit": 9.979061883060554e-05,
+        "Raccoon": 7.516470209548655e-05,
+        "Skunk": 8.374481941341114e-07,
+        "Squirrel": 0.001280418732821354
+      },
+      "raw_prediction": "Benny",
+      "identity_allows_access": false
+    },
+    {
+      "scene": "benny_indoor_stairs",
+      "photo": "photos/IMG_5844.jpeg",
+      "box": [
+        0.56,
+        0.13,
+        1,
+        0.505
+      ],
+      "pet": "Benny",
+      "prediction": "Unknown",
+      "closest_label": "Benny",
+      "scores": {
+        "Benny": 0.5068669700847235,
+        "Emma": 0.0452353544154167,
+        "Milo": 0.008298828843580932,
+        "Murphy": 0.05730740908274542,
+        "Opossum": 0.0039157117986673385,
+        "Rabbit": 0.011724827010305677,
+        "Raccoon": 0.12612317860201358,
+        "Skunk": 0.0025963426655396097,
+        "Squirrel": 0.2379313774970072
+      },
+      "raw_prediction": "Unknown",
+      "identity_allows_access": false
+    },
+    {
+      "scene": "emma_bandana",
+      "photo": "photos/F857A250-A14C-4BF8-9201-95F9AE6B9144.jpeg",
+      "box": [
+        0.065,
+        0.275,
+        0.79,
+        0.685
+      ],
+      "pet": "Emma",
+      "prediction": "Unknown",
+      "closest_label": "Emma",
+      "scores": {
+        "Benny": 0.02360579981575552,
+        "Emma": 0.9442579169518925,
+        "Milo": 0.011345853380027504,
+        "Murphy": 0.005232635508250539,
+        "Opossum": 0.0005573820011295633,
+        "Rabbit": 6.550053035690993e-06,
+        "Raccoon": 0.014849772774853864,
+        "Skunk": 9.32941215645028e-05,
+        "Squirrel": 5.0795393490348545e-05
+      },
+      "raw_prediction": "Emma",
+      "identity_allows_access": false
+    },
+    {
+      "scene": "emma_chair",
+      "photo": "photos/F84F58E0-A4CA-4C1D-985E-2C9E90FE82E6.jpeg",
+      "box": [
+        0.15,
+        0.34,
+        0.56,
+        0.65
+      ],
+      "pet": "Emma",
+      "prediction": "Unknown",
+      "closest_label": "Emma",
+      "scores": {
+        "Benny": 0.0007050322513345249,
+        "Emma": 0.9852801014905536,
+        "Milo": 0.0015712418535767994,
+        "Murphy": 0.0009969848343009367,
+        "Opossum": 8.503125094203503e-05,
+        "Rabbit": 7.254246735355353e-07,
+        "Raccoon": 0.011189440537808315,
+        "Skunk": 5.794250465661395e-05,
+        "Squirrel": 0.00011349985215376126
+      },
+      "raw_prediction": "Emma",
+      "identity_allows_access": false
+    },
+    {
+      "scene": "emma_kennel",
+      "photo": "photos/2527DAF6-D70C-4115-AD94-3BB2682EFF76.jpeg",
+      "box": [
+        0.41,
+        0.25,
+        0.67,
+        0.45
+      ],
+      "pet": "Emma",
+      "prediction": "Unknown",
+      "closest_label": "Emma",
+      "scores": {
+        "Benny": 0.0011521492565129909,
+        "Emma": 0.9978989309033461,
+        "Milo": 0.0005252062113836523,
+        "Murphy": 0.00013833469496092637,
+        "Opossum": 9.466316917262712e-05,
+        "Rabbit": 5.6708295025951e-06,
+        "Raccoon": 0.0001433747571180381,
+        "Skunk": 8.728416952040294e-07,
+        "Squirrel": 4.079733630772105e-05
+      },
+      "raw_prediction": "Emma",
+      "identity_allows_access": false
+    },
+    {
+      "scene": "emma_living_room",
+      "photo": "photos/50E93D02-AD0F-49FA-A528-0CC2FDED7496.jpeg",
+      "box": [
+        0.23,
+        0.12,
+        0.78,
+        0.47
+      ],
+      "pet": "Emma",
+      "prediction": "Unknown",
+      "closest_label": "Emma",
+      "scores": {
+        "Benny": 0.0032021246833025064,
+        "Emma": 0.988817264108646,
+        "Milo": 0.00495960169252244,
+        "Murphy": 0.0025248013436770817,
+        "Opossum": 4.13450204139533e-05,
+        "Rabbit": 2.010471955718347e-06,
+        "Raccoon": 0.00017885140939299834,
+        "Skunk": 2.3898953189112553e-06,
+        "Squirrel": 0.0002716113747703805
+      },
+      "raw_prediction": "Emma",
+      "identity_allows_access": false
+    },
+    {
+      "scene": "emma_toy",
+      "photo": "photos/68226E0A-B737-422B-877D-48EEC6CFD31B.jpeg",
+      "box": [
+        0.56,
+        0.21,
+        1,
+        0.48
+      ],
+      "pet": "Emma",
+      "prediction": "Unknown",
+      "closest_label": "Emma",
+      "scores": {
+        "Benny": 0.00015827916674050917,
+        "Emma": 0.9995282411332962,
+        "Milo": 7.917541439614725e-05,
+        "Murphy": 0.00017214290070863202,
+        "Opossum": 1.3755503824706899e-06,
+        "Rabbit": 2.841062416396357e-07,
+        "Raccoon": 5.815023616734035e-05,
+        "Skunk": 2.0155243965711933e-08,
+        "Squirrel": 2.331336823255862e-06
+      },
+      "raw_prediction": "Emma",
+      "identity_allows_access": false
+    },
+    {
+      "scene": "emma_toy",
+      "photo": "photos/D211B7C8-9D98-4421-90F5-F890CEF1FE74.jpeg",
+      "box": [
+        0.25,
+        0.015,
+        1,
+        0.565
+      ],
+      "pet": "Emma",
+      "prediction": "Unknown",
+      "closest_label": "Emma",
+      "scores": {
+        "Benny": 0.0013680956790479673,
+        "Emma": 0.9958892873902402,
+        "Milo": 0.002082738111193023,
+        "Murphy": 0.0003879996103739103,
+        "Opossum": 7.345435607544576e-05,
+        "Rabbit": 1.4047683851598132e-06,
+        "Raccoon": 0.00016745902039016691,
+        "Skunk": 2.350105040411825e-06,
+        "Squirrel": 2.7210959253664093e-05
+      },
+      "raw_prediction": "Emma",
+      "identity_allows_access": false
+    },
+    {
+      "pet": "Milo",
+      "photo": "photos/milo_video/IMG_7083_00.jpg",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "scene": "milo_IMG_7083",
+      "source_video": "IMG_7083.mov",
+      "source_video_sha256": "c35303c07fbb4c083ca279c9623f499e409234169ba0af6c3a39fd7c74215115",
+      "source_timestamp_s": 0.0,
+      "source_box": [
+        0.69,
+        0.3,
+        0.78,
+        0.49
+      ],
+      "prediction": "Milo",
+      "closest_label": "Milo",
+      "scores": {
+        "Benny": 0.005272125190030246,
+        "Emma": 0.004355972548639428,
+        "Milo": 0.9776482496556818,
+        "Murphy": 0.0012984866342201256,
+        "Opossum": 0.0004952237787500352,
+        "Rabbit": 0.0003630206540168916,
+        "Raccoon": 0.00020270267543293771,
+        "Skunk": 1.1345100100055913e-05,
+        "Squirrel": 0.010352873763128592
+      },
+      "raw_prediction": "Milo",
+      "identity_allows_access": true
+    },
+    {
+      "pet": "Milo",
+      "photo": "photos/milo_video/IMG_7083_02.jpg",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "scene": "milo_IMG_7083",
+      "source_video": "IMG_7083.mov",
+      "source_video_sha256": "c35303c07fbb4c083ca279c9623f499e409234169ba0af6c3a39fd7c74215115",
+      "source_timestamp_s": 2.895,
+      "source_box": [
+        0.68,
+        0.36,
+        0.78,
+        0.53
+      ],
+      "prediction": "Milo",
+      "closest_label": "Milo",
+      "scores": {
+        "Benny": 0.0033779485487060246,
+        "Emma": 0.0027810006320813227,
+        "Milo": 0.9432371199362434,
+        "Murphy": 0.004798174653722582,
+        "Opossum": 0.00021775183392838197,
+        "Rabbit": 7.4485420678639e-05,
+        "Raccoon": 0.0008843430928996128,
+        "Skunk": 6.930299736479154e-05,
+        "Squirrel": 0.04455987288437551
+      },
+      "raw_prediction": "Milo",
+      "identity_allows_access": true
+    },
+    {
+      "pet": "Milo",
+      "photo": "photos/milo_video/IMG_7083_04.jpg",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "scene": "milo_IMG_7083",
+      "source_video": "IMG_7083.mov",
+      "source_video_sha256": "c35303c07fbb4c083ca279c9623f499e409234169ba0af6c3a39fd7c74215115",
+      "source_timestamp_s": 5.789,
+      "source_box": [
+        0.605,
+        0.665,
+        0.695,
+        0.815
+      ],
+      "prediction": "Milo",
+      "closest_label": "Milo",
+      "scores": {
+        "Benny": 0.0020923730210976065,
+        "Emma": 0.003289983178981779,
+        "Milo": 0.9824714009904933,
+        "Murphy": 0.00043492996812605125,
+        "Opossum": 0.00021501978979056462,
+        "Rabbit": 0.0006147563836078158,
+        "Raccoon": 0.0004582396879533312,
+        "Skunk": 7.969982625740389e-07,
+        "Squirrel": 0.010422499981686774
+      },
+      "raw_prediction": "Milo",
+      "identity_allows_access": true
+    },
+    {
+      "pet": "Milo",
+      "photo": "photos/milo_video/IMG_7083_05.jpg",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "scene": "milo_IMG_7083",
+      "source_video": "IMG_7083.mov",
+      "source_video_sha256": "c35303c07fbb4c083ca279c9623f499e409234169ba0af6c3a39fd7c74215115",
+      "source_timestamp_s": 7.237,
+      "source_box": [
+        0.585,
+        0.645,
+        0.68,
+        0.8
+      ],
+      "prediction": "Milo",
+      "closest_label": "Milo",
+      "scores": {
+        "Benny": 0.005171595709095984,
+        "Emma": 0.007224010041113746,
+        "Milo": 0.8160291527493817,
+        "Murphy": 0.001603424013199901,
+        "Opossum": 0.0013847640730474532,
+        "Rabbit": 0.009503957780756652,
+        "Raccoon": 0.0011896702808727858,
+        "Skunk": 1.2228762029219726e-05,
+        "Squirrel": 0.15788119659050248
+      },
+      "raw_prediction": "Milo",
+      "identity_allows_access": true
+    },
+    {
+      "pet": "Milo",
+      "photo": "photos/milo_video/IMG_7083_09.jpg",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "scene": "milo_IMG_7083",
+      "source_video": "IMG_7083.mov",
+      "source_video_sha256": "c35303c07fbb4c083ca279c9623f499e409234169ba0af6c3a39fd7c74215115",
+      "source_timestamp_s": 13.026,
+      "source_box": [
+        0.335,
+        0.65,
+        0.405,
+        0.79
+      ],
+      "prediction": "Unknown",
+      "closest_label": "Milo",
+      "scores": {
+        "Benny": 0.01920036804198697,
+        "Emma": 0.07904738086594865,
+        "Milo": 0.5115897148143865,
+        "Murphy": 0.020293590946311845,
+        "Opossum": 0.013265852855183979,
+        "Rabbit": 0.04145777567356257,
+        "Raccoon": 0.01882307435168992,
+        "Skunk": 0.003191438259934417,
+        "Squirrel": 0.29313080419099524
+      },
+      "raw_prediction": "Unknown",
+      "identity_allows_access": false
+    },
+    {
+      "pet": "Milo",
+      "photo": "photos/milo_video/IMG_7083_10.jpg",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "scene": "milo_IMG_7083",
+      "source_video": "IMG_7083.mov",
+      "source_video_sha256": "c35303c07fbb4c083ca279c9623f499e409234169ba0af6c3a39fd7c74215115",
+      "source_timestamp_s": 14.474,
+      "source_box": [
+        0.27,
+        0.59,
+        0.35,
+        0.735
+      ],
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.007013224458195418,
+        "Emma": 0.019662365707698318,
+        "Milo": 0.29874168038724574,
+        "Murphy": 0.0344739452500864,
+        "Opossum": 0.021900316456199435,
+        "Rabbit": 0.00451080382471151,
+        "Raccoon": 0.011563680494887317,
+        "Skunk": 0.007820804709823118,
+        "Squirrel": 0.5943131787111527
+      },
+      "raw_prediction": "Unknown",
+      "identity_allows_access": false
+    },
+    {
+      "pet": "Milo",
+      "photo": "photos/milo_video/IMG_7083_11.jpg",
+      "box": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "scene": "milo_IMG_7083",
+      "source_video": "IMG_7083.mov",
+      "source_video_sha256": "c35303c07fbb4c083ca279c9623f499e409234169ba0af6c3a39fd7c74215115",
+      "source_timestamp_s": 15.921,
+      "source_box": [
+        0.315,
+        0.46,
+        0.405,
+        0.62
+      ],
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.0031960698098499564,
+        "Emma": 0.03909675746951094,
+        "Milo": 0.23159724423341516,
+        "Murphy": 0.011157521564140628,
+        "Opossum": 0.0022536252598453835,
+        "Rabbit": 0.008967798571814201,
+        "Raccoon": 0.034179557756240576,
+        "Skunk": 0.0009137597774156017,
+        "Squirrel": 0.6686376655577675
+      },
+      "raw_prediction": "Squirrel",
+      "identity_allows_access": false
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_cage",
+      "photo": "photos/milo/IMG_6631.jpeg",
+      "box": [
+        0.4251968503937008,
+        0.36444444444444446,
+        0.9763779527559056,
+        0.6666666666666666
+      ],
+      "prediction": "Milo",
+      "closest_label": "Milo",
+      "scores": {
+        "Benny": 0.00032479775265397613,
+        "Emma": 0.0002697518437114293,
+        "Milo": 0.9987536197283872,
+        "Murphy": 6.875457080752383e-05,
+        "Opossum": 2.9298504596857953e-05,
+        "Rabbit": 0.0005068298638455442,
+        "Raccoon": 1.2757939295835292e-05,
+        "Skunk": 3.3251837290042103e-06,
+        "Squirrel": 3.086461297257446e-05
+      },
+      "raw_prediction": "Milo",
+      "identity_allows_access": true
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_car",
+      "photo": "photos/milo/IMG_6953.jpeg",
+      "box": [
+        0.3937007874015748,
+        0.28888888888888886,
+        0.8740157480314961,
+        0.5555555555555556
+      ],
+      "prediction": "Milo",
+      "closest_label": "Milo",
+      "scores": {
+        "Benny": 0.00010119498153794746,
+        "Emma": 0.00011603034827960782,
+        "Milo": 0.9984028982199021,
+        "Murphy": 0.0001186765851093463,
+        "Opossum": 2.7775886822855775e-05,
+        "Rabbit": 0.0010390306323865754,
+        "Raccoon": 3.898977879769859e-06,
+        "Skunk": 6.939195934285017e-06,
+        "Squirrel": 0.00018355517214723875
+      },
+      "raw_prediction": "Milo",
+      "identity_allows_access": true
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_closeup",
+      "photo": "photos/milo/IMG_6779.jpeg",
+      "box": [
+        0.3700787401574803,
+        0.17777777777777778,
+        1.0,
+        0.5777777777777777
+      ],
+      "prediction": "Milo",
+      "closest_label": "Milo",
+      "scores": {
+        "Benny": 0.00030845493864413827,
+        "Emma": 0.0014089456607405593,
+        "Milo": 0.9958386061638274,
+        "Murphy": 0.00044614470017304177,
+        "Opossum": 0.0005847728433708027,
+        "Rabbit": 5.430038986593485e-07,
+        "Raccoon": 0.00021758249376994335,
+        "Skunk": 0.0011716330129974719,
+        "Squirrel": 2.331718257771011e-05
+      },
+      "raw_prediction": "Milo",
+      "identity_allows_access": true
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_closeup",
+      "photo": "photos/milo/IMG_6782.jpeg",
+      "box": [
+        0.07692307692307693,
+        0.37333333333333335,
+        0.8816568047337278,
+        0.8
+      ],
+      "prediction": "Milo",
+      "closest_label": "Milo",
+      "scores": {
+        "Benny": 0.0027613161276543712,
+        "Emma": 0.0028612044967156938,
+        "Milo": 0.9922825802321562,
+        "Murphy": 0.00048199547981455347,
+        "Opossum": 0.00033442653477406176,
+        "Rabbit": 0.0005025744115713463,
+        "Raccoon": 0.00014662283136388448,
+        "Skunk": 3.207672759786476e-06,
+        "Squirrel": 0.0006260722131901084
+      },
+      "raw_prediction": "Milo",
+      "identity_allows_access": true
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_closeup",
+      "photo": "photos/milo/IMG_6786.jpeg",
+      "box": [
+        0.3076923076923077,
+        0.17777777777777778,
+        0.9644970414201184,
+        0.7733333333333333
+      ],
+      "prediction": "Milo",
+      "closest_label": "Milo",
+      "scores": {
+        "Benny": 0.02914637008019838,
+        "Emma": 0.006967730521800159,
+        "Milo": 0.9394880319736941,
+        "Murphy": 0.0033789318819314974,
+        "Opossum": 0.002625314110098278,
+        "Rabbit": 2.3568899382779655e-05,
+        "Raccoon": 0.0009536921087054202,
+        "Skunk": 0.005102634627885688,
+        "Squirrel": 0.012313725796303743
+      },
+      "raw_prediction": "Milo",
+      "identity_allows_access": true
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_couch",
+      "photo": "photos/milo/IMG_6877.jpeg",
+      "box": [
+        0.25196850393700787,
+        0.4666666666666667,
+        0.6929133858267716,
+        0.7466666666666667
+      ],
+      "prediction": "Milo",
+      "closest_label": "Milo",
+      "scores": {
+        "Benny": 0.0003112779802866668,
+        "Emma": 0.0010987370396679402,
+        "Milo": 0.991308407728765,
+        "Murphy": 0.0007846563749589934,
+        "Opossum": 2.465253428948454e-05,
+        "Rabbit": 0.00124216692495123,
+        "Raccoon": 3.9440995510695256e-05,
+        "Skunk": 0.000247098090217849,
+        "Squirrel": 0.004943562331352246
+      },
+      "raw_prediction": "Milo",
+      "identity_allows_access": true
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_deck",
+      "photo": "photos/milo/IMG_6863.jpeg",
+      "box": [
+        0.2992125984251969,
+        0.4444444444444444,
+        0.5590551181102362,
+        0.5955555555555555
+      ],
+      "prediction": "Milo",
+      "closest_label": "Milo",
+      "scores": {
+        "Benny": 8.209338530177523e-05,
+        "Emma": 7.141998527218841e-05,
+        "Milo": 0.9995848268896578,
+        "Murphy": 5.64761167140404e-05,
+        "Opossum": 9.612852049360401e-07,
+        "Rabbit": 4.451923686024039e-05,
+        "Raccoon": 1.688623188234198e-05,
+        "Skunk": 1.99927857191755e-05,
+        "Squirrel": 0.00012282408338730935
+      },
+      "raw_prediction": "Milo",
+      "identity_allows_access": true
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_kitchen_hand",
+      "photo": "photos/milo/IMG_6668.jpeg",
+      "box": [
+        0.40236686390532544,
+        0.3511111111111111,
+        0.6390532544378699,
+        0.5066666666666667
+      ],
+      "prediction": "Milo",
+      "closest_label": "Milo",
+      "scores": {
+        "Benny": 0.00012145903057561282,
+        "Emma": 0.000358062598450947,
+        "Milo": 0.9988022394910282,
+        "Murphy": 0.0003725197769420123,
+        "Opossum": 6.7113405383269665e-06,
+        "Rabbit": 1.261316760118645e-06,
+        "Raccoon": 9.786524657241933e-05,
+        "Skunk": 2.2543227518105878e-05,
+        "Squirrel": 0.00021733797161440144
+      },
+      "raw_prediction": "Milo",
+      "identity_allows_access": true
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_kitchen_hand",
+      "photo": "photos/milo/IMG_6961.jpeg",
+      "box": [
+        0.41732283464566927,
+        0.39555555555555555,
+        0.7480314960629921,
+        0.5733333333333334
+      ],
+      "prediction": "Milo",
+      "closest_label": "Milo",
+      "scores": {
+        "Benny": 4.158436048866848e-05,
+        "Emma": 6.762286056547618e-05,
+        "Milo": 0.9996036122736868,
+        "Murphy": 5.230819145972137e-05,
+        "Opossum": 3.141758573466924e-06,
+        "Rabbit": 0.00010509107733906609,
+        "Raccoon": 5.161250574717381e-06,
+        "Skunk": 2.8614379197212446e-06,
+        "Squirrel": 0.00011861678939238646
+      },
+      "raw_prediction": "Milo",
+      "identity_allows_access": true
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_lap",
+      "photo": "photos/milo/IMG_6866.jpeg",
+      "box": [
+        0.3464566929133858,
+        0.30666666666666664,
+        0.7716535433070866,
+        0.5333333333333333
+      ],
+      "prediction": "Milo",
+      "closest_label": "Milo",
+      "scores": {
+        "Benny": 0.00042997448894398037,
+        "Emma": 0.0006359742026876527,
+        "Milo": 0.9973721032815458,
+        "Murphy": 0.0003467460548857962,
+        "Opossum": 1.926599570763944e-06,
+        "Rabbit": 7.336273465406211e-06,
+        "Raccoon": 0.00029667584247718105,
+        "Skunk": 0.000292708314920074,
+        "Squirrel": 0.0006165549415032155
+      },
+      "raw_prediction": "Milo",
+      "identity_allows_access": true
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_outdoors_hand",
+      "photo": "photos/milo/IMG_6740.jpeg",
+      "box": [
+        0.5354330708661418,
+        0.4,
+        0.7952755905511811,
+        0.5244444444444445
+      ],
+      "prediction": "Milo",
+      "closest_label": "Milo",
+      "scores": {
+        "Benny": 0.0004017577269151606,
+        "Emma": 0.000484395516009134,
+        "Milo": 0.9985103664447792,
+        "Murphy": 0.00031969333852283413,
+        "Opossum": 1.3527939127924926e-05,
+        "Rabbit": 1.5740237681976607e-05,
+        "Raccoon": 0.00014162918488289393,
+        "Skunk": 5.693091751572142e-06,
+        "Squirrel": 0.00010719652032909683
+      },
+      "raw_prediction": "Milo",
+      "identity_allows_access": true
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_table",
+      "photo": "photos/milo/IMG_6552.jpeg",
+      "box": [
+        0.2992125984251969,
+        0.3422222222222222,
+        0.5748031496062992,
+        0.49777777777777776
+      ],
+      "prediction": "Milo",
+      "closest_label": "Milo",
+      "scores": {
+        "Benny": 4.2609054102934994e-05,
+        "Emma": 6.544900209284643e-05,
+        "Milo": 0.9993099483429209,
+        "Murphy": 7.345584621134535e-05,
+        "Opossum": 1.0135741942447018e-06,
+        "Rabbit": 2.793627842862602e-05,
+        "Raccoon": 4.488544900103091e-05,
+        "Skunk": 1.2487817599955592e-05,
+        "Squirrel": 0.0004222146354483203
+      },
+      "raw_prediction": "Milo",
+      "identity_allows_access": true
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_table",
+      "photo": "photos/milo/IMG_6751.jpeg",
+      "box": [
+        0.48031496062992124,
+        0.4488888888888889,
+        0.7795275590551181,
+        0.6088888888888889
+      ],
+      "prediction": "Milo",
+      "closest_label": "Milo",
+      "scores": {
+        "Benny": 0.0007057921516164648,
+        "Emma": 0.00015331574869383832,
+        "Milo": 0.997033217364286,
+        "Murphy": 0.0004009255060731274,
+        "Opossum": 2.380533528090045e-05,
+        "Rabbit": 0.00048388270370926977,
+        "Raccoon": 0.00045044604566195655,
+        "Skunk": 0.0001230074135332277,
+        "Squirrel": 0.0006256077311452908
+      },
+      "raw_prediction": "Milo",
+      "identity_allows_access": true
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_tree",
+      "photo": "photos/milo/IMG_6589.jpeg",
+      "box": [
+        0.2677165354330709,
+        0.41333333333333333,
+        0.5196850393700787,
+        0.5466666666666666
+      ],
+      "prediction": "Milo",
+      "closest_label": "Milo",
+      "scores": {
+        "Benny": 0.00011429580398736498,
+        "Emma": 0.00022144189587153417,
+        "Milo": 0.9986409467673275,
+        "Murphy": 0.0001643889847658399,
+        "Opossum": 4.0354052141412485e-05,
+        "Rabbit": 9.61674766996504e-07,
+        "Raccoon": 0.0006892801109678581,
+        "Skunk": 7.52592709300499e-05,
+        "Squirrel": 5.3071439241547106e-05
+      },
+      "raw_prediction": "Milo",
+      "identity_allows_access": true
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_window",
+      "photo": "photos/milo/IMG_6857.jpeg",
+      "box": [
+        0.25196850393700787,
+        0.3466666666666667,
+        0.7165354330708661,
+        0.6044444444444445
+      ],
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.001790749081078582,
+        "Emma": 0.0212328138666767,
+        "Milo": 0.3384935267470488,
+        "Murphy": 0.04351611425764579,
+        "Opossum": 0.0007325613716729038,
+        "Rabbit": 0.004165095413532828,
+        "Raccoon": 0.5216655420671469,
+        "Skunk": 0.05193436042291424,
+        "Squirrel": 0.016469236772283194
+      },
+      "raw_prediction": "Unknown",
+      "identity_allows_access": false
+    },
+    {
+      "pet": "Milo",
+      "scene": "milo_window",
+      "photo": "photos/milo/IMG_6860.jpeg",
+      "box": [
+        0.11811023622047244,
+        0.3333333333333333,
+        0.7637795275590551,
+        0.6577777777777778
+      ],
+      "prediction": "Milo",
+      "closest_label": "Milo",
+      "scores": {
+        "Benny": 0.0014358893875957722,
+        "Emma": 0.005899116678971947,
+        "Milo": 0.9756427156379218,
+        "Murphy": 0.0065538704361963835,
+        "Opossum": 1.540978650983684e-05,
+        "Rabbit": 0.006134934333871519,
+        "Raccoon": 0.0030807092166887555,
+        "Skunk": 0.0004956811954692712,
+        "Squirrel": 0.0007416733267747055
+      },
+      "raw_prediction": "Milo",
+      "identity_allows_access": true
+    },
+    {
+      "scene": "murphy_couch",
+      "photo": "photos/8B1CCBC2-6FE9-4B4A-A2C4-73E8D148C204.jpeg",
+      "box": [
+        0.49,
+        0.45,
+        0.85,
+        0.73
+      ],
+      "pet": "Murphy",
+      "prediction": "Unknown",
+      "closest_label": "Murphy",
+      "scores": {
+        "Benny": 0.008723969212201805,
+        "Emma": 0.000965611370645968,
+        "Milo": 0.002616547323934022,
+        "Murphy": 0.7009465613490287,
+        "Opossum": 0.00015896663166555135,
+        "Rabbit": 5.34192474216485e-06,
+        "Raccoon": 0.11408989304763213,
+        "Skunk": 0.1721839949859969,
+        "Squirrel": 0.00030911415415276036
+      },
+      "raw_prediction": "Murphy",
+      "identity_allows_access": false
+    },
+    {
+      "scene": "murphy_couch",
+      "photo": "photos/D3149A6C-5004-4892-ACE9-67A0B1FE27CC.jpeg",
+      "box": [
+        0.48,
+        0.45,
+        0.84,
+        0.71
+      ],
+      "pet": "Murphy",
+      "prediction": "Unknown",
+      "closest_label": "Murphy",
+      "scores": {
+        "Benny": 0.00196981128908357,
+        "Emma": 0.0011076915233947356,
+        "Milo": 0.0005970208450420523,
+        "Murphy": 0.9938935698572652,
+        "Opossum": 1.1266763340318964e-05,
+        "Rabbit": 2.658299628139816e-07,
+        "Raccoon": 0.0012469039330516725,
+        "Skunk": 0.0008198815005526863,
+        "Squirrel": 0.00035358845830694844
+      },
+      "raw_prediction": "Murphy",
+      "identity_allows_access": false
+    },
+    {
+      "scene": "murphy_couch",
+      "photo": "photos/4A37C797-DCFC-413C-A591-CFB875250E54.jpeg",
+      "box": [
+        0.39,
+        0.4,
+        1,
+        0.65
+      ],
+      "pet": "Murphy",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.0927015809011627,
+        "Emma": 0.003598172210548665,
+        "Milo": 0.018682845040438857,
+        "Murphy": 0.09285050649379786,
+        "Opossum": 6.310466732929444e-05,
+        "Rabbit": 0.001328522575738534,
+        "Raccoon": 0.44793887867615123,
+        "Skunk": 0.22035550968390316,
+        "Squirrel": 0.12248087975092956
+      },
+      "raw_prediction": "Unknown",
+      "identity_allows_access": false
+    },
+    {
+      "scene": "murphy_rug",
+      "photo": "photos/35091689-51C7-4F3F-87B2-DC81CECE6869.jpeg",
+      "box": [
+        0.08,
+        0.12,
+        0.76,
+        0.51
+      ],
+      "pet": "Murphy",
+      "prediction": "Unknown",
+      "closest_label": "Murphy",
+      "scores": {
+        "Benny": 0.0187488661515869,
+        "Emma": 0.001983237830078196,
+        "Milo": 0.0037133978318662614,
+        "Murphy": 0.975403957055982,
+        "Opossum": 4.6696839569329545e-06,
+        "Rabbit": 2.678497026619738e-06,
+        "Raccoon": 8.178848516999138e-05,
+        "Skunk": 3.419006080813784e-05,
+        "Squirrel": 2.7214403524717517e-05
+      },
+      "raw_prediction": "Murphy",
+      "identity_allows_access": false
+    },
+    {
+      "scene": "outdoor_stairs",
+      "photo": "photos/9859E38C-2F86-4EC9-9B0B-6428E55FBA61.jpeg",
+      "box": [
+        0.51,
+        0.125,
+        0.74,
+        0.365
+      ],
+      "pet": "Murphy",
+      "prediction": "Unknown",
+      "closest_label": "Murphy",
+      "scores": {
+        "Benny": 0.0054771285205601535,
+        "Emma": 0.013582753986064832,
+        "Milo": 0.0031207533472148333,
+        "Murphy": 0.9509068929464176,
+        "Opossum": 0.00021239084854553109,
+        "Rabbit": 1.4784240810733094e-05,
+        "Raccoon": 0.005309923489116543,
+        "Skunk": 2.8669451243665094e-05,
+        "Squirrel": 0.021346703170026234
+      },
+      "raw_prediction": "Murphy",
+      "identity_allows_access": false
+    },
+    {
+      "scene": "outdoor_stairs",
+      "photo": "photos/IMG_3604.jpeg",
+      "box": [
+        0.17,
+        0.145,
+        0.91,
+        0.432
+      ],
+      "pet": "Benny",
+      "prediction": "Unknown",
+      "closest_label": "Benny",
+      "scores": {
+        "Benny": 0.9941146176583079,
+        "Emma": 0.00048175825649204103,
+        "Milo": 0.00033983593675466947,
+        "Murphy": 0.001846841324987562,
+        "Opossum": 1.400457606459606e-06,
+        "Rabbit": 0.0007720232700734614,
+        "Raccoon": 0.00018010792408572335,
+        "Skunk": 1.6962818938020962e-07,
+        "Squirrel": 0.0022632455435027386
+      },
+      "raw_prediction": "Benny",
+      "identity_allows_access": false
+    }
+  ]
+}

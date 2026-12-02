@@ -1,0 +1,6079 @@
+{
+  "model_version": "v3-milo-cnn-color-2026-12-02",
+  "observations": 200,
+  "false_milo_accepts": 0,
+  "by_species": {
+    "Opossum": {
+      "observations": 40,
+      "false_milo_accepts": 0
+    },
+    "Rabbit": {
+      "observations": 40,
+      "false_milo_accepts": 0
+    },
+    "Raccoon": {
+      "observations": 40,
+      "false_milo_accepts": 0
+    },
+    "Skunk": {
+      "observations": 40,
+      "false_milo_accepts": 0
+    },
+    "Squirrel": {
+      "observations": 40,
+      "false_milo_accepts": 0
+    }
+  },
+  "video_replay": {
+    "observations": 7,
+    "accepted": 7,
+    "note": "Same-session training replay, not independent validation",
+    "results": [
+      {
+        "photo": "photos/milo_video/IMG_7083_00.jpg",
+        "prediction": "Milo",
+        "closest_label": "Milo",
+        "scores": {
+          "Benny": 0.0008250523872291463,
+          "Emma": 0.0006264894761263908,
+          "Milo": 0.9974837813221085,
+          "Murphy": 0.00020135765831109882,
+          "Opossum": 7.161646082692449e-05,
+          "Rabbit": 5.054576563580873e-05,
+          "Raccoon": 3.072172774488025e-05,
+          "Skunk": 1.7526112383103224e-06,
+          "Squirrel": 0.0007086825907786683
+        },
+        "reason": "recognized_pet",
+        "identity_allows_access": true,
+        "mode": "milo_only",
+        "model_version": "v3-milo-cnn-color-2026-12-02",
+        "color_fractions": {
+          "green": 0.0432,
+          "yellow": 0.2629,
+          "red": 0.0466,
+          "pale": 0.3416,
+          "dark": 0.0845
+        }
+      },
+      {
+        "photo": "photos/milo_video/IMG_7083_02.jpg",
+        "prediction": "Milo",
+        "closest_label": "Milo",
+        "scores": {
+          "Benny": 0.000454235559872945,
+          "Emma": 0.0003350107427390874,
+          "Milo": 0.9960260620925793,
+          "Murphy": 0.0006254076361090281,
+          "Opossum": 2.7267428407956183e-05,
+          "Rabbit": 8.930219761733048e-06,
+          "Raccoon": 0.00011572910701695101,
+          "Skunk": 9.637651243173967e-06,
+          "Squirrel": 0.0023977195622700074
+        },
+        "reason": "recognized_pet",
+        "identity_allows_access": true,
+        "mode": "milo_only",
+        "model_version": "v3-milo-cnn-color-2026-12-02",
+        "color_fractions": {
+          "green": 0.0906,
+          "yellow": 0.2339,
+          "red": 0.0137,
+          "pale": 0.3647,
+          "dark": 0.0698
+        }
+      },
+      {
+        "photo": "photos/milo_video/IMG_7083_04.jpg",
+        "prediction": "Milo",
+        "closest_label": "Milo",
+        "scores": {
+          "Benny": 0.00038540638364929314,
+          "Emma": 0.0005648634001519196,
+          "Milo": 0.9979123557563753,
+          "Murphy": 8.120794298367732e-05,
+          "Opossum": 3.564815748757434e-05,
+          "Rabbit": 9.980854200057633e-05,
+          "Raccoon": 7.944558314841894e-05,
+          "Skunk": 1.3984120987517904e-07,
+          "Squirrel": 0.000841124392993253
+        },
+        "reason": "recognized_pet",
+        "identity_allows_access": true,
+        "mode": "milo_only",
+        "model_version": "v3-milo-cnn-color-2026-12-02",
+        "color_fractions": {
+          "green": 0.0376,
+          "yellow": 0.2539,
+          "red": 0.168,
+          "pale": 0.1406,
+          "dark": 0.0242
+        }
+      },
+      {
+        "photo": "photos/milo_video/IMG_7083_05.jpg",
+        "prediction": "Milo",
+        "closest_label": "Milo",
+        "scores": {
+          "Benny": 0.0009356840426012445,
+          "Emma": 0.001208872521709204,
+          "Milo": 0.9836738606899176,
+          "Murphy": 0.0002933366003422222,
+          "Opossum": 0.00023353009246874723,
+          "Rabbit": 0.0015523434559009811,
+          "Raccoon": 0.00020592778156816257,
+          "Skunk": 2.1934847500103925e-06,
+          "Squirrel": 0.011894251330741871
+        },
+        "reason": "recognized_pet",
+        "identity_allows_access": true,
+        "mode": "milo_only",
+        "model_version": "v3-milo-cnn-color-2026-12-02",
+        "color_fractions": {
+          "green": 0.0122,
+          "yellow": 0.3914,
+          "red": 0.0679,
+          "pale": 0.1399,
+          "dark": 0.0198
+        }
+      },
+      {
+        "photo": "photos/milo_video/IMG_7083_09.jpg",
+        "prediction": "Milo",
+        "closest_label": "Milo",
+        "scores": {
+          "Benny": 0.001176629027889163,
+          "Emma": 0.0036662534018530872,
+          "Milo": 0.9850214327399294,
+          "Murphy": 0.0011356490619802743,
+          "Opossum": 0.00076796823169948,
+          "Rabbit": 0.002099324326538797,
+          "Raccoon": 0.0011208000313966068,
+          "Skunk": 0.00020649968537424156,
+          "Squirrel": 0.004805443493338946
+        },
+        "reason": "recognized_pet",
+        "identity_allows_access": true,
+        "mode": "milo_only",
+        "model_version": "v3-milo-cnn-color-2026-12-02",
+        "color_fractions": {
+          "green": 0.1836,
+          "yellow": 0.2451,
+          "red": 0.0042,
+          "pale": 0.2998,
+          "dark": 0.1099
+        }
+      },
+      {
+        "photo": "photos/milo_video/IMG_7083_10.jpg",
+        "prediction": "Milo",
+        "closest_label": "Milo",
+        "scores": {
+          "Benny": 0.0008431949526649033,
+          "Emma": 0.0018846653079743463,
+          "Milo": 0.9696065574307035,
+          "Murphy": 0.0036926730516603085,
+          "Opossum": 0.0025084571506137298,
+          "Rabbit": 0.00045794808188198986,
+          "Raccoon": 0.0013241808282334648,
+          "Skunk": 0.0009837197392861317,
+          "Squirrel": 0.018698603456981662
+        },
+        "reason": "recognized_pet",
+        "identity_allows_access": true,
+        "mode": "milo_only",
+        "model_version": "v3-milo-cnn-color-2026-12-02",
+        "color_fractions": {
+          "green": 0.1145,
+          "yellow": 0.2366,
+          "red": 0.0076,
+          "pale": 0.2747,
+          "dark": 0.0903
+        }
+      },
+      {
+        "photo": "photos/milo_video/IMG_7083_11.jpg",
+        "prediction": "Milo",
+        "closest_label": "Milo",
+        "scores": {
+          "Benny": 0.00040534578215375007,
+          "Emma": 0.003869937466169137,
+          "Milo": 0.9690815402673788,
+          "Murphy": 0.0012798258243322113,
+          "Opossum": 0.00026616836157758754,
+          "Rabbit": 0.0009224682582242874,
+          "Raccoon": 0.003863149870048931,
+          "Skunk": 0.0001156051086752618,
+          "Squirrel": 0.02019595906143981
+        },
+        "reason": "recognized_pet",
+        "identity_allows_access": true,
+        "mode": "milo_only",
+        "model_version": "v3-milo-cnn-color-2026-12-02",
+        "color_fractions": {
+          "green": 0.0818,
+          "yellow": 0.1816,
+          "red": 0.032,
+          "pale": 0.3254,
+          "dark": 0.0806
+        }
+      }
+    ]
+  },
+  "limitations": "The wildlife challenge set informed development, so a fresh acceptance set is still required. No unfamiliar birds tested.",
+  "results": [
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/58ff0c9c-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.0001348219068490272,
+        "Emma": 4.8619531531092974e-05,
+        "Milo": 0.00028843896182744556,
+        "Murphy": 6.222261438032898e-05,
+        "Opossum": 0.000825566055902742,
+        "Rabbit": 0.6514403487598638,
+        "Raccoon": 4.898976018705256e-05,
+        "Skunk": 0.00021286226124661166,
+        "Squirrel": 0.346938130148212
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.166,
+        "yellow": 0.1152,
+        "red": 0.0208,
+        "pale": 0.3066,
+        "dark": 0.0745
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/58c4d8f8-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.0011973653253726842,
+        "Emma": 0.000469198368340537,
+        "Milo": 0.0019392075322987603,
+        "Murphy": 0.0017194686792869013,
+        "Opossum": 0.002477298455614412,
+        "Rabbit": 0.062415261364494594,
+        "Raccoon": 0.016844105196437188,
+        "Skunk": 0.00542976985277256,
+        "Squirrel": 0.9075083252253824
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.135,
+        "yellow": 0.0295,
+        "red": 0.0002,
+        "pale": 0.0432,
+        "dark": 0.1318
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/59ac6ab4-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.0008188686376908854,
+        "Emma": 0.001299868628911426,
+        "Milo": 0.0007383113275725371,
+        "Murphy": 0.006089195548102034,
+        "Opossum": 0.0007171193752080002,
+        "Rabbit": 0.009319242040349394,
+        "Raccoon": 0.001774106671178116,
+        "Skunk": 0.0025319659483723157,
+        "Squirrel": 0.9767113218226153
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.1443,
+        "red": 0.062,
+        "pale": 0.1189,
+        "dark": 0.1001
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/59f5fce6-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.004135799113803824,
+        "Emma": 0.0003993026045917979,
+        "Milo": 0.015713858576141812,
+        "Murphy": 0.02566369930362243,
+        "Opossum": 0.03417703654339178,
+        "Rabbit": 0.37603554384540167,
+        "Raccoon": 0.03073493729165954,
+        "Skunk": 0.0008261168310479105,
+        "Squirrel": 0.5123137058903392
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.7141,
+        "yellow": 0.0027,
+        "red": 0.0,
+        "pale": 0.1375,
+        "dark": 0.0698
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/5a164187-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.00279393663810945,
+        "Emma": 0.00031170697704634533,
+        "Milo": 0.0033116009527460063,
+        "Murphy": 0.000895883528409341,
+        "Opossum": 0.0002282530620385344,
+        "Rabbit": 0.8538212892549712,
+        "Raccoon": 0.00029527793891574245,
+        "Skunk": 0.0033530334728319802,
+        "Squirrel": 0.13498901817493136
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.4094,
+        "yellow": 0.0537,
+        "red": 0.0,
+        "pale": 0.0037,
+        "dark": 0.0654
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/59849771-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 7.864284334672359e-05,
+        "Emma": 2.1972472818273272e-05,
+        "Milo": 7.510063562641603e-05,
+        "Murphy": 3.649232087383371e-05,
+        "Opossum": 0.0012649214185676075,
+        "Rabbit": 0.07073141810946637,
+        "Raccoon": 0.0002981880261237791,
+        "Skunk": 0.0011188080505405138,
+        "Squirrel": 0.9263744561226365
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.7456,
+        "yellow": 0.1899,
+        "red": 0.0,
+        "pale": 0.0068,
+        "dark": 0.0359
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/5976a1f4-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.0032227006552247137,
+        "Emma": 0.0005852029800723616,
+        "Milo": 0.0012860340672397072,
+        "Murphy": 0.001926499695156359,
+        "Opossum": 0.015451958212902406,
+        "Rabbit": 0.0006525158444971556,
+        "Raccoon": 0.00043280646079304694,
+        "Skunk": 0.0035534795379964907,
+        "Squirrel": 0.9728888025461178
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0029,
+        "yellow": 0.9568,
+        "red": 0.0002,
+        "pale": 0.0,
+        "dark": 0.0195
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/595defb4-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.006891420200099077,
+        "Emma": 0.0005423419891450971,
+        "Milo": 0.00199505944872273,
+        "Murphy": 0.003921818694352554,
+        "Opossum": 5.2389187287939026e-05,
+        "Rabbit": 0.007285877100532045,
+        "Raccoon": 0.04132110049253583,
+        "Skunk": 0.0011031665574055547,
+        "Squirrel": 0.9368868263299192
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0474,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.5049
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/58857c88-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 0.00048250302623861676,
+        "Emma": 0.00028030997992097516,
+        "Milo": 0.0010543987205483447,
+        "Murphy": 0.000963404941716932,
+        "Opossum": 0.005158954162637262,
+        "Rabbit": 0.21754789372062303,
+        "Raccoon": 0.24842246217871058,
+        "Skunk": 0.3746055612970637,
+        "Squirrel": 0.15148451197254056
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0491,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.9829
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/58c97abd-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.0006067397194113284,
+        "Emma": 0.000167730809515953,
+        "Milo": 0.0004420620927407041,
+        "Murphy": 0.0006040163414148351,
+        "Opossum": 0.0038268333720477476,
+        "Rabbit": 0.2136763011398861,
+        "Raccoon": 0.004807008739443011,
+        "Skunk": 0.0006581390394811446,
+        "Squirrel": 0.7752111687460592
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0957,
+        "yellow": 0.0071,
+        "red": 0.0,
+        "pale": 0.0732,
+        "dark": 0.0894
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/59cb373b-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.0001722725699968012,
+        "Emma": 0.00026184822262290727,
+        "Milo": 0.0004844777968759106,
+        "Murphy": 0.002217033768163785,
+        "Opossum": 0.0002077314233402485,
+        "Rabbit": 0.00196153496219523,
+        "Raccoon": 0.0005789780397031349,
+        "Skunk": 0.010720388815172718,
+        "Squirrel": 0.9833957344019293
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.2842,
+        "red": 0.0315,
+        "pale": 0.0706,
+        "dark": 0.2544
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/59b61409-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.00033795049184938907,
+        "Emma": 7.433251168415641e-05,
+        "Milo": 0.0003577683049274359,
+        "Murphy": 0.00017986805691924408,
+        "Opossum": 3.5300108380997998e-06,
+        "Rabbit": 0.00470714821616233,
+        "Raccoon": 0.00040746747219445954,
+        "Skunk": 0.0001270238728769175,
+        "Squirrel": 0.9938049110625479
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0654,
+        "yellow": 0.1465,
+        "red": 0.0,
+        "pale": 0.5015,
+        "dark": 0.0005
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/59f46461-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.00017723880066777795,
+        "Emma": 3.5573604319437434e-05,
+        "Milo": 0.00019254448067609485,
+        "Murphy": 3.2673846415833036e-05,
+        "Opossum": 0.0006278836459159973,
+        "Rabbit": 0.21821731366912178,
+        "Raccoon": 0.0025142595425521066,
+        "Skunk": 7.76630725682013e-06,
+        "Squirrel": 0.7781947461030742
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0173,
+        "yellow": 0.147,
+        "red": 0.002,
+        "pale": 0.0149,
+        "dark": 0.0161
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/5a07cbce-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.0029584714535748806,
+        "Emma": 5.1731647574907126e-05,
+        "Milo": 0.0007454561639004834,
+        "Murphy": 0.0006574691180802203,
+        "Opossum": 2.8756615584772312e-05,
+        "Rabbit": 0.0009332710160670103,
+        "Raccoon": 3.6252271151578334e-05,
+        "Skunk": 0.0006039333945977092,
+        "Squirrel": 0.9939846583194684
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.1663,
+        "yellow": 0.3115,
+        "red": 0.0005,
+        "pale": 0.0078,
+        "dark": 0.3779
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/595df023-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.022332182155311072,
+        "Emma": 0.0026473756718151135,
+        "Milo": 0.010664099602535811,
+        "Murphy": 0.014453688629863426,
+        "Opossum": 0.0014390327576220578,
+        "Rabbit": 0.051337145387840614,
+        "Raccoon": 0.25182172058832986,
+        "Skunk": 0.013542371233295911,
+        "Squirrel": 0.6317623839733861
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.2341,
+        "yellow": 0.011,
+        "red": 0.0,
+        "pale": 0.3149,
+        "dark": 0.3694
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/58732d6e-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 4.5365146853239594e-05,
+        "Emma": 6.787009301828813e-05,
+        "Milo": 7.302960177714483e-05,
+        "Murphy": 6.514585545706627e-05,
+        "Opossum": 0.0007520653256376312,
+        "Rabbit": 0.037401334709134496,
+        "Raccoon": 0.0011651853276406336,
+        "Skunk": 0.00012143115218094543,
+        "Squirrel": 0.9603085727883005
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0098,
+        "yellow": 0.1819,
+        "red": 0.0181,
+        "pale": 0.562,
+        "dark": 0.0134
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/59104aee-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 2.9051230555599965e-05,
+        "Emma": 7.591709292942277e-06,
+        "Milo": 3.592151839883229e-05,
+        "Murphy": 4.6851846758831335e-05,
+        "Opossum": 0.0003359016430163676,
+        "Rabbit": 0.010090279402590982,
+        "Raccoon": 0.0002385384093968685,
+        "Skunk": 0.0022668995922052013,
+        "Squirrel": 0.9869489646477844
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.2944,
+        "yellow": 0.0125,
+        "red": 0.0,
+        "pale": 0.001,
+        "dark": 0.2522
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/598c5ab3-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.0002982108097730197,
+        "Emma": 0.0003041754667249935,
+        "Milo": 0.0009251438710030293,
+        "Murphy": 7.890604014335149e-05,
+        "Opossum": 0.0002185240754592439,
+        "Rabbit": 0.031017347763288645,
+        "Raccoon": 0.0007494523654436682,
+        "Skunk": 0.002398276115402043,
+        "Squirrel": 0.9640099634927619
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0664,
+        "yellow": 0.3801,
+        "red": 0.0015,
+        "pale": 0.3271,
+        "dark": 0.0
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/59ac6a96-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 8.370624659933716e-05,
+        "Emma": 3.843243293590668e-05,
+        "Milo": 9.770762969457669e-05,
+        "Murphy": 0.00011814807291872108,
+        "Opossum": 2.846723253275693e-05,
+        "Rabbit": 0.0020220687108262474,
+        "Raccoon": 0.00015383325829961683,
+        "Skunk": 8.926305734232458e-05,
+        "Squirrel": 0.9973683733588504
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0098,
+        "yellow": 0.3066,
+        "red": 0.0005,
+        "pale": 0.0859,
+        "dark": 0.002
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/59adfc53-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.0016154040305657023,
+        "Emma": 0.0006964980180310908,
+        "Milo": 0.001017032190592218,
+        "Murphy": 0.0002653035920623784,
+        "Opossum": 0.2015606795602422,
+        "Rabbit": 0.06767809799414912,
+        "Raccoon": 0.0071356653018058375,
+        "Skunk": 0.009053348223642817,
+        "Squirrel": 0.7109779710889086
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.8643,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.2566
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/595ade4b-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.001936686316431548,
+        "Emma": 0.00019974920649300958,
+        "Milo": 0.0004063885255624278,
+        "Murphy": 0.0010106431928693417,
+        "Opossum": 0.0013860474532328265,
+        "Rabbit": 0.04670605847054927,
+        "Raccoon": 0.010027046826698399,
+        "Skunk": 0.0717362469120708,
+        "Squirrel": 0.8665911330960924
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0007,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.6619
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/58693780-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.002388920404692249,
+        "Emma": 0.0030779409365617534,
+        "Milo": 0.01564697748723561,
+        "Murphy": 0.005225589396411124,
+        "Opossum": 0.3393382848563495,
+        "Rabbit": 0.2409486309426959,
+        "Raccoon": 0.008029976951375754,
+        "Skunk": 0.0013971812951142598,
+        "Squirrel": 0.38394649772956396
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0354,
+        "yellow": 0.2266,
+        "red": 0.0195,
+        "pale": 0.438,
+        "dark": 0.0068
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/58e93bbe-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.00017183534307935563,
+        "Emma": 7.481153683580126e-05,
+        "Milo": 0.0016292709801051335,
+        "Murphy": 0.000578673662081539,
+        "Opossum": 0.0008317069776782746,
+        "Rabbit": 0.015661455349916156,
+        "Raccoon": 0.0006848666429542809,
+        "Skunk": 0.001106382770256224,
+        "Squirrel": 0.9792609967370933
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.1594,
+        "yellow": 0.5378,
+        "red": 0.0012,
+        "pale": 0.0972,
+        "dark": 0.1038
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/5976a398-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.00017102196536560366,
+        "Emma": 9.877447816128807e-05,
+        "Milo": 0.000413476715392928,
+        "Murphy": 0.00012365286958959516,
+        "Opossum": 0.005254711139626677,
+        "Rabbit": 0.18867494626923004,
+        "Raccoon": 0.0011426425087641963,
+        "Skunk": 0.33360766852145674,
+        "Squirrel": 0.47051310553241305
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.3303,
+        "yellow": 0.0583,
+        "red": 0.0,
+        "pale": 0.228,
+        "dark": 0.0713
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/59f5fcf9-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.0004201822567806303,
+        "Emma": 0.0014302699962684489,
+        "Milo": 0.008875119041263955,
+        "Murphy": 0.0007590312019126091,
+        "Opossum": 0.12015506274652259,
+        "Rabbit": 0.009575420112514502,
+        "Raccoon": 0.003069322188804527,
+        "Skunk": 0.004068410871750326,
+        "Squirrel": 0.8516471815841825
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0032,
+        "yellow": 0.0623,
+        "red": 0.0032,
+        "pale": 0.2183,
+        "dark": 0.0352
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/5954a94f-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.05341140972118698,
+        "Emma": 0.0019932465793439953,
+        "Milo": 0.0034601584521570476,
+        "Murphy": 0.05345089692446565,
+        "Opossum": 0.003413760510064302,
+        "Rabbit": 0.03289087577713935,
+        "Raccoon": 0.1228733970483404,
+        "Skunk": 0.0455392427106853,
+        "Squirrel": 0.6829670122766169
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0042,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0137,
+        "dark": 0.7087
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/58910db7-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.00010945652883794389,
+        "Emma": 2.0842027740831782e-05,
+        "Milo": 0.00042375634857972695,
+        "Murphy": 0.00010516401335879715,
+        "Opossum": 1.2636827824052833e-06,
+        "Rabbit": 0.027728814698988927,
+        "Raccoon": 0.0005837916756798197,
+        "Skunk": 9.071266425479592e-06,
+        "Squirrel": 0.9710178397576061
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.01,
+        "yellow": 0.0298,
+        "red": 0.0,
+        "pale": 0.4353,
+        "dark": 0.0005
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/586ae085-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.00033104631966187134,
+        "Emma": 6.471935727043452e-05,
+        "Milo": 0.000272328263549566,
+        "Murphy": 0.00025462736648639657,
+        "Opossum": 0.00010468733824365164,
+        "Rabbit": 0.06129872967263938,
+        "Raccoon": 0.0033054981998192853,
+        "Skunk": 0.0003546105896425291,
+        "Squirrel": 0.934013752892687
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0222,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0173,
+        "dark": 0.0
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/59fe233d-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.005054547928070276,
+        "Emma": 0.0012672996283213233,
+        "Milo": 0.005571336809881678,
+        "Murphy": 0.001822009631014235,
+        "Opossum": 0.0005614574348410743,
+        "Rabbit": 0.013678277657049645,
+        "Raccoon": 0.000540340436687878,
+        "Skunk": 0.004575102223258898,
+        "Squirrel": 0.966929628250875
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.177,
+        "yellow": 0.009,
+        "red": 0.0,
+        "pale": 0.5039,
+        "dark": 0.0
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/59df5b62-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.00011999730635331043,
+        "Emma": 5.365609480597617e-05,
+        "Milo": 0.00021214472117942783,
+        "Murphy": 5.058790281688766e-05,
+        "Opossum": 0.006735259088472132,
+        "Rabbit": 0.35251533105796734,
+        "Raccoon": 0.0018969939073358174,
+        "Skunk": 0.003904428757485823,
+        "Squirrel": 0.6345116011635833
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.5046,
+        "yellow": 0.429,
+        "red": 0.0,
+        "pale": 0.0559,
+        "dark": 0.0
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/595adc44-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.002835430192886921,
+        "Emma": 0.0001766118124767093,
+        "Milo": 0.0023064739687012475,
+        "Murphy": 0.00398831563271319,
+        "Opossum": 0.00021650387917467558,
+        "Rabbit": 0.06331872816396147,
+        "Raccoon": 0.006122620727518348,
+        "Skunk": 0.013876207306386147,
+        "Squirrel": 0.9071591083161813
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0002,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.5134
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/593ef51b-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 0.0009958361458586504,
+        "Emma": 0.00019648917142977627,
+        "Milo": 0.000981705159522072,
+        "Murphy": 0.0033298971882523665,
+        "Opossum": 0.0018621734260620296,
+        "Rabbit": 0.09487170272714114,
+        "Raccoon": 0.024071413321306242,
+        "Skunk": 0.6356405991571631,
+        "Squirrel": 0.23805018370326478
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.1221,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.9675
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/58adc43d-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.0001164101616699587,
+        "Emma": 9.352181826819224e-06,
+        "Milo": 2.6018012984106124e-05,
+        "Murphy": 0.00010959036886808552,
+        "Opossum": 0.00020565998287659466,
+        "Rabbit": 0.0007203078330454989,
+        "Raccoon": 2.94930829080337e-05,
+        "Skunk": 0.004644827425420501,
+        "Squirrel": 0.9941383409504005
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0073,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.3545
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/5a197b45-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.000459508692932346,
+        "Emma": 0.0007119782195976868,
+        "Milo": 0.0012494902898135237,
+        "Murphy": 0.00027167725969018034,
+        "Opossum": 0.04140102996536314,
+        "Rabbit": 0.0651074982421902,
+        "Raccoon": 0.00027035314714689344,
+        "Skunk": 0.011890394547081311,
+        "Squirrel": 0.8786380696361847
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.2769,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0005,
+        "dark": 0.0
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/59fc7f25-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.00025893243517831886,
+        "Emma": 2.8806415545856685e-05,
+        "Milo": 0.0002741892064370467,
+        "Murphy": 7.774545661086615e-05,
+        "Opossum": 0.00043819583542454964,
+        "Rabbit": 0.002889327369870527,
+        "Raccoon": 4.334862974071485e-05,
+        "Skunk": 0.00016003602324042465,
+        "Squirrel": 0.9958294186279516
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0208,
+        "yellow": 0.1462,
+        "red": 0.002,
+        "pale": 0.0894,
+        "dark": 0.0215
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/594e7879-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.0011246093786457848,
+        "Emma": 0.0005815855385238805,
+        "Milo": 0.0005489366688068249,
+        "Murphy": 0.0013772512111393373,
+        "Opossum": 0.075997231734906,
+        "Rabbit": 0.5902995777395159,
+        "Raccoon": 0.28566776246693387,
+        "Skunk": 0.00975207834834882,
+        "Squirrel": 0.03465096691317947
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0073,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.8982
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/58d6158b-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.0003528588627689548,
+        "Emma": 0.00017492168793205288,
+        "Milo": 0.0003953448307027504,
+        "Murphy": 0.0002672771980639927,
+        "Opossum": 0.009198846301272582,
+        "Rabbit": 0.1429999967030235,
+        "Raccoon": 0.009884654791854746,
+        "Skunk": 0.008147789785961364,
+        "Squirrel": 0.82857830983842
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.1816,
+        "yellow": 0.061,
+        "red": 0.0156,
+        "pale": 0.0796,
+        "dark": 0.6631
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/58f107dc-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 4.0798031121580056e-05,
+        "Emma": 1.6794806995323304e-05,
+        "Milo": 6.556302823671877e-05,
+        "Murphy": 4.372411263680958e-05,
+        "Opossum": 0.00016323747759669052,
+        "Rabbit": 0.02378951334755645,
+        "Raccoon": 5.4077144205018184e-05,
+        "Skunk": 0.004381377001608856,
+        "Squirrel": 0.9714449150500425
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.5964,
+        "yellow": 0.2637,
+        "red": 0.0,
+        "pale": 0.0388,
+        "dark": 0.041
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/5a1cb189-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 7.756664700973014e-05,
+        "Emma": 0.0001444871375267828,
+        "Milo": 0.00048000781319711464,
+        "Murphy": 0.00013388248398459322,
+        "Opossum": 0.0002498998332980381,
+        "Rabbit": 0.4802090422580242,
+        "Raccoon": 0.0015087244086412685,
+        "Skunk": 0.06449278581830814,
+        "Squirrel": 0.4527036036000103
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.2485,
+        "yellow": 0.1555,
+        "red": 0.0005,
+        "pale": 0.3391,
+        "dark": 0.0032
+      }
+    },
+    {
+      "species": "Squirrel",
+      "photo": "data/wildlife/59c4c005-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.00019800249100143482,
+        "Emma": 8.810483178099927e-05,
+        "Milo": 0.0007176190016392317,
+        "Murphy": 3.3695332089175876e-05,
+        "Opossum": 0.0003139786908125382,
+        "Rabbit": 0.09772049091213483,
+        "Raccoon": 0.0031233887105062193,
+        "Skunk": 0.0001254006947235279,
+        "Squirrel": 0.8976793193353121
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0032,
+        "yellow": 0.0166,
+        "red": 0.0,
+        "pale": 0.0549,
+        "dark": 0.0032
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/5940829a-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.0005995675676180976,
+        "Emma": 7.465067230508614e-05,
+        "Milo": 0.0005749858787863272,
+        "Murphy": 0.00017683536501427046,
+        "Opossum": 0.0006521361215822017,
+        "Rabbit": 0.015080588187791495,
+        "Raccoon": 5.74861626209876e-05,
+        "Skunk": 3.198801500326442e-05,
+        "Squirrel": 0.9827517620292783
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0105,
+        "yellow": 0.7134,
+        "red": 0.002,
+        "pale": 0.1404,
+        "dark": 0.0
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/586437b6-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.0005715057996440532,
+        "Emma": 0.0006756061571329796,
+        "Milo": 0.0010552293185885175,
+        "Murphy": 0.0004208901517376384,
+        "Opossum": 0.010231914614486408,
+        "Rabbit": 0.9789405640995549,
+        "Raccoon": 0.005322363526233762,
+        "Skunk": 0.0006006681191290448,
+        "Squirrel": 0.0021812582134928026
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0044,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0085,
+        "dark": 0.002
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/59ffb998-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.0016711104504005623,
+        "Emma": 0.00011498336678224053,
+        "Milo": 0.00022957103923551905,
+        "Murphy": 0.00039324257477140866,
+        "Opossum": 0.0016352888771868346,
+        "Rabbit": 0.972322935860927,
+        "Raccoon": 0.015299272946643397,
+        "Skunk": 0.0002437373402146341,
+        "Squirrel": 0.008089857543838676
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.1409,
+        "yellow": 0.0374,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.9851
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/59bca472-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.0013225151462726852,
+        "Emma": 0.0003159095042622561,
+        "Milo": 0.0008460010305815798,
+        "Murphy": 0.0006673092546997185,
+        "Opossum": 0.003950428093851801,
+        "Rabbit": 0.9512885519431695,
+        "Raccoon": 0.0391701305971389,
+        "Skunk": 7.328638760112252e-05,
+        "Squirrel": 0.002365868042422649
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0474,
+        "dark": 0.0
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/59f94477-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.0012002611050296432,
+        "Emma": 4.593330786394633e-05,
+        "Milo": 0.0002657373784988366,
+        "Murphy": 2.2120837374636792e-05,
+        "Opossum": 0.0002688671366037731,
+        "Rabbit": 0.9641352415833688,
+        "Raccoon": 6.508564596470022e-05,
+        "Skunk": 8.321697928246748e-06,
+        "Squirrel": 0.03398843130736751
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.4888,
+        "yellow": 0.0845,
+        "red": 0.0549,
+        "pale": 0.012,
+        "dark": 0.0005
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/5a24a775-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 3.6478925565727304e-05,
+        "Emma": 1.2528634336844273e-05,
+        "Milo": 3.338438717860341e-05,
+        "Murphy": 2.4156066225140023e-05,
+        "Opossum": 0.00016526009011045116,
+        "Rabbit": 0.8600246450047724,
+        "Raccoon": 5.207100859398796e-05,
+        "Skunk": 0.00017324770030675493,
+        "Squirrel": 0.13947822818291009
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.2888,
+        "dark": 0.0
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/5a164183-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.00011330116118956124,
+        "Emma": 3.088186309268074e-05,
+        "Milo": 8.362839094688578e-05,
+        "Murphy": 8.013833849905817e-05,
+        "Opossum": 0.04674638270807,
+        "Rabbit": 0.9433748170241004,
+        "Raccoon": 0.004283384666351876,
+        "Skunk": 0.0001424670887863437,
+        "Squirrel": 0.005144998758963293
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0024,
+        "dark": 0.394
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/59f462fb-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.0014661778906441406,
+        "Emma": 7.524962410654194e-05,
+        "Milo": 0.0003287104688322215,
+        "Murphy": 0.00011531701410992432,
+        "Opossum": 5.339372271993718e-05,
+        "Rabbit": 0.6555532219456494,
+        "Raccoon": 7.354853557338904e-05,
+        "Skunk": 1.036747089607813e-05,
+        "Squirrel": 0.3423240133274686
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.7615,
+        "red": 0.0022,
+        "pale": 0.0706,
+        "dark": 0.02
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/597fef24-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 0.0004979541113608128,
+        "Emma": 0.0007045594233965538,
+        "Milo": 0.0032081857396867295,
+        "Murphy": 0.002540666370523693,
+        "Opossum": 0.0003206215966002059,
+        "Rabbit": 0.001923964354290879,
+        "Raccoon": 0.09610226672529601,
+        "Skunk": 0.8238774372730968,
+        "Squirrel": 0.07082434440574824
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0056,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.3591,
+        "dark": 0.4414
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/59a7bb9f-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 1.3537301926628831e-05,
+        "Emma": 2.7662401800602434e-05,
+        "Milo": 3.762607037137999e-05,
+        "Murphy": 8.195562089089679e-05,
+        "Opossum": 0.00020739970799850895,
+        "Rabbit": 0.006921821424907383,
+        "Raccoon": 0.006112867415043854,
+        "Skunk": 0.9852292113467352,
+        "Squirrel": 0.0013679187103255222
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.2632
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/5a1b150c-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 3.852728458126365e-05,
+        "Emma": 1.3063900629495581e-05,
+        "Milo": 3.087007595979901e-05,
+        "Murphy": 1.748423558617914e-05,
+        "Opossum": 0.0004246615289453526,
+        "Rabbit": 0.9918289227286977,
+        "Raccoon": 5.2320559312430355e-05,
+        "Skunk": 0.00023499556226269392,
+        "Squirrel": 0.007359154124024946
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.166,
+        "yellow": 0.0605,
+        "red": 0.0063,
+        "pale": 0.0,
+        "dark": 0.2805
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/59595163-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.002058800505655737,
+        "Emma": 0.028345228120836653,
+        "Milo": 0.04184037081040164,
+        "Murphy": 0.002569764574266254,
+        "Opossum": 0.2462996857685353,
+        "Rabbit": 0.46497639213473074,
+        "Raccoon": 0.16243605175534484,
+        "Skunk": 0.046057151926437064,
+        "Squirrel": 0.005416554403791925
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0066,
+        "dark": 0.01
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/590d2be6-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.00030131918037910226,
+        "Emma": 7.1131806295916956e-06,
+        "Milo": 6.0532770695243534e-05,
+        "Murphy": 1.8229998736393708e-05,
+        "Opossum": 3.216934781399544e-05,
+        "Rabbit": 0.998315862131021,
+        "Raccoon": 9.453166410583174e-05,
+        "Skunk": 2.959991126758011e-07,
+        "Squirrel": 0.00116994572750639
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.1665,
+        "yellow": 0.082,
+        "red": 0.0032,
+        "pale": 0.0,
+        "dark": 0.1697
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/59328bbd-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 6.970900104925586e-05,
+        "Emma": 2.9211267404429896e-05,
+        "Milo": 3.824176578458545e-05,
+        "Murphy": 3.027059343876778e-05,
+        "Opossum": 0.007691924980369147,
+        "Rabbit": 0.9901081632936184,
+        "Raccoon": 0.0013310363464544433,
+        "Skunk": 0.0001957745510239326,
+        "Squirrel": 0.0005056682008571037
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0032,
+        "dark": 0.1167
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/5a2310b3-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 0.00018096231523521305,
+        "Emma": 0.0009469658487392725,
+        "Milo": 0.0022777878828707933,
+        "Murphy": 0.0006549211516615411,
+        "Opossum": 0.005387649052402777,
+        "Rabbit": 0.03707766306911,
+        "Raccoon": 0.043082734962982136,
+        "Skunk": 0.8904647951312922,
+        "Squirrel": 0.019926520585705994
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0034,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.1226,
+        "dark": 0.0022
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/59641e3f-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.0007402705792813678,
+        "Emma": 0.0006067836637917215,
+        "Milo": 0.0017802383311296536,
+        "Murphy": 0.0006710640877324723,
+        "Opossum": 0.09768400779467232,
+        "Rabbit": 0.7189182107466132,
+        "Raccoon": 0.008573576862266733,
+        "Skunk": 0.10505260135569457,
+        "Squirrel": 0.06597324657881797
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0159,
+        "dark": 0.0
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/59a30bdb-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.00018499928468613478,
+        "Emma": 7.068151871537467e-05,
+        "Milo": 0.0010174716233186097,
+        "Murphy": 0.0013138343856738486,
+        "Opossum": 0.0002267282073808985,
+        "Rabbit": 0.9659748326662517,
+        "Raccoon": 0.0004607666231270785,
+        "Skunk": 0.012977196754066904,
+        "Squirrel": 0.017773488936779273
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.3457,
+        "yellow": 0.0012,
+        "red": 0.0,
+        "pale": 0.0042,
+        "dark": 0.2371
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/5a27da66-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 2.3044974042853893e-05,
+        "Emma": 1.3013652364745629e-05,
+        "Milo": 1.3010940958938348e-05,
+        "Murphy": 1.563389696475766e-05,
+        "Opossum": 0.04776877594079662,
+        "Rabbit": 0.9447837183790261,
+        "Raccoon": 0.007038600324607512,
+        "Skunk": 4.354251749821599e-05,
+        "Squirrel": 0.0003006593737401977
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0015,
+        "dark": 0.2246
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/59b7a9b7-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.00015103824188160273,
+        "Emma": 3.638098696523814e-05,
+        "Milo": 0.00046333349487165214,
+        "Murphy": 0.00013678323597177152,
+        "Opossum": 0.019187669713379162,
+        "Rabbit": 0.9743742136330045,
+        "Raccoon": 0.003848098154925406,
+        "Skunk": 5.861928152173092e-05,
+        "Squirrel": 0.0017438632574791003
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0022,
+        "dark": 0.4207
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/59b9384a-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.0005890275204691062,
+        "Emma": 7.078201078977817e-05,
+        "Milo": 0.0003199470516315374,
+        "Murphy": 0.00010800189551846452,
+        "Opossum": 0.0017833338714132061,
+        "Rabbit": 0.2117368470268637,
+        "Raccoon": 0.019515163257419275,
+        "Skunk": 0.0002598832780322431,
+        "Squirrel": 0.7656170140878626
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.8831,
+        "red": 0.0,
+        "pale": 0.0015,
+        "dark": 0.0
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/59e77c8f-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 0.000944497950503503,
+        "Emma": 0.0021680184009680967,
+        "Milo": 0.004787315260528256,
+        "Murphy": 0.0012770072004933753,
+        "Opossum": 0.3019992020408872,
+        "Rabbit": 0.27215967018301424,
+        "Raccoon": 0.09940910439299466,
+        "Skunk": 0.3141359477154275,
+        "Squirrel": 0.003119236855183088
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0017,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.2832,
+        "dark": 0.1597
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/59bca5d0-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 9.397115234392224e-06,
+        "Emma": 2.1852047313356985e-05,
+        "Milo": 2.91034517147407e-05,
+        "Murphy": 2.6315802139844684e-05,
+        "Opossum": 0.0001670731022180715,
+        "Rabbit": 0.0003933717533410932,
+        "Raccoon": 0.002447880368124756,
+        "Skunk": 0.9964283556748652,
+        "Squirrel": 0.00047665068504861865
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.1575
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/5998cec6-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.0023064640097118587,
+        "Emma": 0.0016348193237986112,
+        "Milo": 0.0010113936126736787,
+        "Murphy": 0.0007493646023522244,
+        "Opossum": 0.2290680573477251,
+        "Rabbit": 0.3665649927366414,
+        "Raccoon": 0.04177796064779531,
+        "Skunk": 0.009713793406158395,
+        "Squirrel": 0.34717315431314355
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.5913,
+        "dark": 0.0
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/59518ec0-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.00033531303888891873,
+        "Emma": 0.00039776246173208515,
+        "Milo": 0.002160580458279407,
+        "Murphy": 0.00027793871863616157,
+        "Opossum": 0.03873320807969095,
+        "Rabbit": 0.9532389848725655,
+        "Raccoon": 0.004629538608762479,
+        "Skunk": 1.1266855803691944e-05,
+        "Squirrel": 0.00021540690564076382
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0034,
+        "dark": 0.053
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/591e4103-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 9.188965710683314e-05,
+        "Emma": 8.050078250256852e-06,
+        "Milo": 0.00016979228831133392,
+        "Murphy": 5.8817596561403605e-05,
+        "Opossum": 2.1262736585580952e-05,
+        "Rabbit": 0.9941638402665548,
+        "Raccoon": 1.3664992154645394e-05,
+        "Skunk": 0.00014197910161688708,
+        "Squirrel": 0.005330703282857965
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0396,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0317,
+        "dark": 0.0015
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/58c7f028-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.00018404412707935633,
+        "Emma": 8.006854277705318e-05,
+        "Milo": 0.0002475279385399565,
+        "Murphy": 6.763773814011079e-05,
+        "Opossum": 0.02721009804172025,
+        "Rabbit": 0.9715171217386408,
+        "Raccoon": 0.00034540680088453163,
+        "Skunk": 1.6642957079060482e-05,
+        "Squirrel": 0.0003314521151390048
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0039,
+        "dark": 0.0034
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/5a17df31-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.00017684383517442624,
+        "Emma": 0.0001598328654075931,
+        "Milo": 0.00011527880708727591,
+        "Murphy": 0.00017907112423163693,
+        "Opossum": 0.05322481963538688,
+        "Rabbit": 0.687238759486696,
+        "Raccoon": 0.24861612228427005,
+        "Skunk": 0.0018220299892960105,
+        "Squirrel": 0.008467241972450126
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0063,
+        "dark": 0.0
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/59f5fdd9-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 3.4943205942256853e-05,
+        "Emma": 1.8739057985499135e-05,
+        "Milo": 3.267157898416175e-05,
+        "Murphy": 5.50643022446297e-06,
+        "Opossum": 3.930056962481475e-05,
+        "Rabbit": 0.998467514091605,
+        "Raccoon": 4.67494344089699e-05,
+        "Skunk": 6.773159981287229e-06,
+        "Squirrel": 0.0013478024712437616
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.2236,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.1062
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/59e440c2-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.00011791021099305087,
+        "Emma": 2.8972366572255806e-05,
+        "Milo": 0.00023554560171727346,
+        "Murphy": 0.00010157088551573948,
+        "Opossum": 0.00016580118237079992,
+        "Rabbit": 0.7658180274395965,
+        "Raccoon": 0.0011324910864398425,
+        "Skunk": 0.00082600418507937,
+        "Squirrel": 0.2315736770417152
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.6648,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.002,
+        "dark": 0.0095
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/59e2a2ab-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.0020051418377373944,
+        "Emma": 0.0018180042234348728,
+        "Milo": 0.001233392959069837,
+        "Murphy": 0.0005253781862556772,
+        "Opossum": 0.07882142751007269,
+        "Rabbit": 0.6338359453227552,
+        "Raccoon": 0.04634414079003637,
+        "Skunk": 0.00010377493446885744,
+        "Squirrel": 0.23531279423616913
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0332,
+        "yellow": 0.6365,
+        "red": 0.0034,
+        "pale": 0.0466,
+        "dark": 0.0007
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/599be6de-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.0006443388744391265,
+        "Emma": 0.00020133286974836375,
+        "Milo": 7.82022976641151e-05,
+        "Murphy": 0.00012508242233113192,
+        "Opossum": 0.3926200716448906,
+        "Rabbit": 0.4857593005990791,
+        "Raccoon": 0.10483858238610683,
+        "Skunk": 0.009317611466516341,
+        "Squirrel": 0.006415477439224486
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.4089
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/59fae70d-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 8.025081677016693e-05,
+        "Emma": 1.2841369082238892e-05,
+        "Milo": 0.0005039919668523089,
+        "Murphy": 3.348766169349262e-05,
+        "Opossum": 1.0288231341283982e-06,
+        "Rabbit": 0.9939332993622111,
+        "Raccoon": 7.703789348105444e-05,
+        "Skunk": 1.0121129635567282e-06,
+        "Squirrel": 0.005357049993812046
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0054,
+        "red": 0.0,
+        "pale": 0.6396,
+        "dark": 0.0
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/59fae3af-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.004228956971033362,
+        "Emma": 0.0051437564984478015,
+        "Milo": 0.016508766503534642,
+        "Murphy": 0.005599992311394163,
+        "Opossum": 0.0016348975483034879,
+        "Rabbit": 0.27106039351057026,
+        "Raccoon": 0.6715857309376431,
+        "Skunk": 0.002483252883455572,
+        "Squirrel": 0.02175425283561756
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.2439,
+        "dark": 0.5669
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/59973cd1-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 7.2220131592261e-05,
+        "Emma": 2.4520479904674287e-05,
+        "Milo": 0.00012714475212207758,
+        "Murphy": 3.245874785560835e-05,
+        "Opossum": 4.601799506327186e-05,
+        "Rabbit": 0.9980580223791881,
+        "Raccoon": 0.0014534733866635773,
+        "Skunk": 4.340639713661132e-06,
+        "Squirrel": 0.00018180148789681335
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.1587,
+        "dark": 0.0
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/597516c4-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.0007217722258817698,
+        "Emma": 0.00014941455076876255,
+        "Milo": 0.0005133224620871667,
+        "Murphy": 0.0003236025365568455,
+        "Opossum": 0.0037564295479073882,
+        "Rabbit": 0.6543288654669023,
+        "Raccoon": 0.0035583098257929296,
+        "Skunk": 0.02026152818887214,
+        "Squirrel": 0.31638675519523085
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.022,
+        "yellow": 0.0415,
+        "red": 0.001,
+        "pale": 0.0,
+        "dark": 0.907
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/59594f8d-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.001616695824423341,
+        "Emma": 0.0027953090130793455,
+        "Milo": 0.006320643404757781,
+        "Murphy": 0.0022172104494259217,
+        "Opossum": 0.019711857863665836,
+        "Rabbit": 0.45722809024963185,
+        "Raccoon": 0.4277521646804963,
+        "Skunk": 0.020243352414243552,
+        "Squirrel": 0.06211467610027584
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0107,
+        "dark": 0.0071
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/59104a8b-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 8.062720348710324e-05,
+        "Emma": 3.1673476790019175e-05,
+        "Milo": 0.0001251724460438754,
+        "Murphy": 1.8350148441342794e-05,
+        "Opossum": 7.915991438882698e-05,
+        "Rabbit": 0.7904268853064171,
+        "Raccoon": 2.911725782587265e-05,
+        "Skunk": 4.350466164692616e-06,
+        "Squirrel": 0.2092046637804411
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0813,
+        "yellow": 0.1973,
+        "red": 0.0056,
+        "pale": 0.5085,
+        "dark": 0.0029
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/58a8a03c-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.0002096909380007353,
+        "Emma": 0.00015655451276710692,
+        "Milo": 0.00017174173565114484,
+        "Murphy": 0.00013539423626830047,
+        "Opossum": 0.005185547143094142,
+        "Rabbit": 0.9757106350904553,
+        "Raccoon": 0.0182940824502929,
+        "Skunk": 3.160938585152407e-05,
+        "Squirrel": 0.00010474450761877854
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0044,
+        "dark": 0.0
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/59f460cb-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.00025184543154265176,
+        "Emma": 9.845993412339454e-05,
+        "Milo": 8.060969830986283e-05,
+        "Murphy": 0.0001227103988688812,
+        "Opossum": 0.000500796840741618,
+        "Rabbit": 0.9876795667674543,
+        "Raccoon": 0.007434005626116468,
+        "Skunk": 0.001602562276418906,
+        "Squirrel": 0.002229443026424033
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0862,
+        "yellow": 0.0232,
+        "red": 0.001,
+        "pale": 0.0,
+        "dark": 0.9902
+      }
+    },
+    {
+      "species": "Rabbit",
+      "photo": "data/wildlife/59a49d1e-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.001105646961496807,
+        "Emma": 0.0014648374513032444,
+        "Milo": 0.0008585823420924058,
+        "Murphy": 0.00036153122798576097,
+        "Opossum": 0.06877830835686906,
+        "Rabbit": 0.8929402833690362,
+        "Raccoon": 0.0023157285358266196,
+        "Skunk": 0.028782420331095855,
+        "Squirrel": 0.0033926614242939836
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0085,
+        "dark": 0.0098
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/593a4d42-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 0.00034063227967840663,
+        "Emma": 0.00030135650047335326,
+        "Milo": 0.000182522200990211,
+        "Murphy": 0.0004898390543538574,
+        "Opossum": 0.0864833774718395,
+        "Rabbit": 0.22638665181973108,
+        "Raccoon": 0.255223274736298,
+        "Skunk": 0.4170471592254563,
+        "Squirrel": 0.013545186711179356
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0027,
+        "dark": 0.9917
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/58857bf0-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.00013155061391021764,
+        "Emma": 0.0003356147718830348,
+        "Milo": 0.0002168675130154038,
+        "Murphy": 0.0001472306968047476,
+        "Opossum": 0.10833560002867659,
+        "Rabbit": 0.0007733774803644397,
+        "Raccoon": 0.7461653450833943,
+        "Skunk": 0.12925804919617218,
+        "Squirrel": 0.014636364615779142
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.1643
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/5983071f-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 0.0003182134363584118,
+        "Emma": 0.00035103267894788525,
+        "Milo": 0.00041764845462879865,
+        "Murphy": 0.0006295158080093737,
+        "Opossum": 0.012591352983510598,
+        "Rabbit": 0.010162434689177845,
+        "Raccoon": 0.19410849619818082,
+        "Skunk": 0.7672618704984504,
+        "Squirrel": 0.014159435252735981
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0007,
+        "dark": 0.4268
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/59b937bd-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.00010759193580079456,
+        "Emma": 0.0005508625691944254,
+        "Milo": 0.0001670037233821996,
+        "Murphy": 0.00033019606811899254,
+        "Opossum": 0.1446431511205228,
+        "Rabbit": 0.0023400450221127663,
+        "Raccoon": 0.8099401367795545,
+        "Skunk": 0.03891543096345968,
+        "Squirrel": 0.003005581817853867
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.0225
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/5987b550-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 0.00016869834715396598,
+        "Emma": 5.256800818375117e-05,
+        "Milo": 4.6367767517229526e-05,
+        "Murphy": 0.00014634694858108336,
+        "Opossum": 0.69405521363407,
+        "Rabbit": 0.0052338898541163595,
+        "Raccoon": 0.0836043060966142,
+        "Skunk": 0.21166661500852252,
+        "Squirrel": 0.005025994335240771
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 1.0
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/5965ac1c-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.00011935553829759793,
+        "Emma": 6.070357074572013e-05,
+        "Milo": 3.221941490803513e-05,
+        "Murphy": 6.609210628026903e-05,
+        "Opossum": 0.4531318222106907,
+        "Rabbit": 0.006815860905397541,
+        "Raccoon": 0.5238959362595448,
+        "Skunk": 0.010512490536481588,
+        "Squirrel": 0.005365519457653752
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.8459
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/59f129b3-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 9.444469426383897e-07,
+        "Emma": 4.3529607539206536e-06,
+        "Milo": 9.642513704479135e-06,
+        "Murphy": 6.995857345187132e-06,
+        "Opossum": 2.5936589258984425e-05,
+        "Rabbit": 4.51559086195065e-05,
+        "Raccoon": 0.0003544104769081385,
+        "Skunk": 0.9994622996335875,
+        "Squirrel": 9.026161287963166e-05
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0112,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.2905,
+        "dark": 0.2534
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/5954ab06-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 5.504359564379142e-05,
+        "Emma": 8.295920089308097e-05,
+        "Milo": 3.2175936762687714e-05,
+        "Murphy": 4.212007143712585e-05,
+        "Opossum": 0.14047307380142113,
+        "Rabbit": 0.00323908657579874,
+        "Raccoon": 0.14640941371197178,
+        "Skunk": 0.7086592049982834,
+        "Squirrel": 0.0010069221077883773
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.8511
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/58cca73c-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.00013360038605863062,
+        "Emma": 6.613714188539706e-05,
+        "Milo": 4.497184706128734e-05,
+        "Murphy": 8.393830166115638e-05,
+        "Opossum": 0.4075696541674669,
+        "Rabbit": 0.004000226359553929,
+        "Raccoon": 0.5329287575897782,
+        "Skunk": 0.03401895855566516,
+        "Squirrel": 0.021153755650869414
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.999
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/58c03534-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.00018434788381247472,
+        "Emma": 0.0008967943714121103,
+        "Milo": 0.011415390896688636,
+        "Murphy": 0.0026590584116609854,
+        "Opossum": 0.12156926213444111,
+        "Rabbit": 0.003194906462410416,
+        "Raccoon": 0.8486584313397976,
+        "Skunk": 0.009401215599944708,
+        "Squirrel": 0.0020205928998318764
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0005,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0286,
+        "dark": 0.1335
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/5979bbf1-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 0.0013049260930378232,
+        "Emma": 0.0012526740216886843,
+        "Milo": 0.002832267003147798,
+        "Murphy": 0.0031124391192196214,
+        "Opossum": 0.0772339954358553,
+        "Rabbit": 0.022116117456479897,
+        "Raccoon": 0.32267482363805866,
+        "Skunk": 0.3874494070913048,
+        "Squirrel": 0.18202335014120744
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.042,
+        "dark": 0.4636
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/59a49a2a-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 0.00020986004416173736,
+        "Emma": 0.00014556817549859805,
+        "Milo": 0.00015157464989286784,
+        "Murphy": 0.00048009452749133314,
+        "Opossum": 0.7838521941462501,
+        "Rabbit": 0.003539971567522842,
+        "Raccoon": 0.08022615872404962,
+        "Skunk": 0.13065001470560933,
+        "Squirrel": 0.0007445634595235533
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.0
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/59673830-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 5.5366159758836787e-05,
+        "Emma": 4.619887988332344e-05,
+        "Milo": 2.9450976682776166e-05,
+        "Murphy": 4.1526850287020855e-05,
+        "Opossum": 0.8377987082503241,
+        "Rabbit": 0.01346363730658794,
+        "Raccoon": 0.1421573775710747,
+        "Skunk": 0.0028550920409297358,
+        "Squirrel": 0.0035526419644716766
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.209
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/59fc8001-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 0.00037954924729261165,
+        "Emma": 0.001209345731498961,
+        "Milo": 0.004010020889747426,
+        "Murphy": 0.0008855670612446379,
+        "Opossum": 0.002819919230090484,
+        "Rabbit": 0.027577143353322186,
+        "Raccoon": 0.09583480410219765,
+        "Skunk": 0.8367233259305044,
+        "Squirrel": 0.03056032445410159
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0017,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0386,
+        "dark": 0.3621
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/59ef8e7a-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.0002102353425954176,
+        "Emma": 0.00015431753907202224,
+        "Milo": 9.856620883273305e-05,
+        "Murphy": 0.00018083248712932892,
+        "Opossum": 0.05626147092057994,
+        "Rabbit": 0.3726337960845167,
+        "Raccoon": 0.5394125481007122,
+        "Skunk": 0.016319292612001646,
+        "Squirrel": 0.014728940704560036
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0032,
+        "dark": 0.3401
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/58c4d933-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.00022218532639223772,
+        "Emma": 8.129456447416791e-05,
+        "Milo": 9.628779994932546e-05,
+        "Murphy": 0.0002284331409701056,
+        "Opossum": 0.030437181322575797,
+        "Rabbit": 0.0797791392715494,
+        "Raccoon": 0.8886799427689439,
+        "Skunk": 4.808700214432943e-05,
+        "Squirrel": 0.00042744880300089156
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0017,
+        "dark": 0.4036
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/593bdb70-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 0.00012816339908942846,
+        "Emma": 7.788174283380487e-05,
+        "Milo": 5.263348469015677e-05,
+        "Murphy": 9.057930983358305e-05,
+        "Opossum": 0.5422105679684782,
+        "Rabbit": 0.003526759429241918,
+        "Raccoon": 0.37102344127651565,
+        "Skunk": 0.07575273955758637,
+        "Squirrel": 0.007137233831731014
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.9634
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/598f7846-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 0.0017132134259240771,
+        "Emma": 0.0021708183370315946,
+        "Milo": 0.003588231042243147,
+        "Murphy": 0.0016822311575534943,
+        "Opossum": 0.1955203910916817,
+        "Rabbit": 0.08408485294954875,
+        "Raccoon": 0.2787223693126994,
+        "Skunk": 0.3466987578298479,
+        "Squirrel": 0.08581913485346992
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0725,
+        "dark": 0.0171
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/59d5b695-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.0012539328348369115,
+        "Emma": 0.00030932634063656535,
+        "Milo": 0.0004971916848675473,
+        "Murphy": 0.00043495836434160706,
+        "Opossum": 0.07567356679836512,
+        "Rabbit": 0.21351290252121763,
+        "Raccoon": 0.661506108724113,
+        "Skunk": 0.0050711892654644085,
+        "Squirrel": 0.04174082346615709
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.0439
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/598942f6-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.0005325683406072125,
+        "Emma": 0.00038513772923541486,
+        "Milo": 0.00043827637218985167,
+        "Murphy": 0.00045688033912262305,
+        "Opossum": 0.021839395574701676,
+        "Rabbit": 0.00940814228507217,
+        "Raccoon": 0.9644258949556921,
+        "Skunk": 0.000663169974875828,
+        "Squirrel": 0.001850534428502998
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0017,
+        "dark": 0.6223
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/5a2af6af-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 1.9946345085848675e-05,
+        "Emma": 9.691858732633517e-06,
+        "Milo": 7.529251447528295e-06,
+        "Murphy": 1.5331519820894136e-05,
+        "Opossum": 0.9748797057793408,
+        "Rabbit": 0.014838375307374592,
+        "Raccoon": 0.007824363734519611,
+        "Skunk": 0.0016385683020956614,
+        "Squirrel": 0.000766487901582384
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.2581
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/59a62bd1-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.0013147912981952123,
+        "Emma": 0.0006163922671011066,
+        "Milo": 0.0011762124379268496,
+        "Murphy": 0.0009348660869665282,
+        "Opossum": 0.002365491154600101,
+        "Rabbit": 0.10617200139918194,
+        "Raccoon": 0.8010758503847195,
+        "Skunk": 0.07519695416323223,
+        "Squirrel": 0.011147440808076507
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0022,
+        "dark": 0.3677
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/5860f079-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.0012833519799358057,
+        "Emma": 0.00039156709483260287,
+        "Milo": 0.0003906111315281607,
+        "Murphy": 0.0017274953954402841,
+        "Opossum": 0.04873405141340326,
+        "Rabbit": 0.11328351642967326,
+        "Raccoon": 0.7417011781973338,
+        "Skunk": 0.09124437877652435,
+        "Squirrel": 0.0012438495813286035
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.002,
+        "dark": 0.9556
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/58c1c402-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.00017453141882290232,
+        "Emma": 0.0005186956254701998,
+        "Milo": 0.0005816022943745193,
+        "Murphy": 0.00018167981320625474,
+        "Opossum": 0.06885077532819775,
+        "Rabbit": 0.002934878049650832,
+        "Raccoon": 0.8580116442716244,
+        "Skunk": 0.06316853949371294,
+        "Squirrel": 0.0055776537049402955
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0022,
+        "dark": 0.2947
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/5a02fa47-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.0006200735735570581,
+        "Emma": 0.001123391004271267,
+        "Milo": 0.0037807227145917827,
+        "Murphy": 0.0009883324839319836,
+        "Opossum": 0.003999863836431209,
+        "Rabbit": 0.0012920229744938921,
+        "Raccoon": 0.8619494727027543,
+        "Skunk": 0.10636672660790553,
+        "Squirrel": 0.019879394102062947
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0068,
+        "dark": 0.2893
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/59b4865e-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.00014412295936570675,
+        "Emma": 8.750959656991697e-05,
+        "Milo": 5.840505412685221e-05,
+        "Murphy": 0.00020117905498205803,
+        "Opossum": 0.029329985131456984,
+        "Rabbit": 0.02230279548626489,
+        "Raccoon": 0.9370742506641173,
+        "Skunk": 0.009937652123150089,
+        "Squirrel": 0.000864099929966374
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0002,
+        "dark": 0.8179
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/59b4855d-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.00023688827768648013,
+        "Emma": 0.00011462358738316441,
+        "Milo": 8.244530253965269e-05,
+        "Murphy": 0.00030980280546831767,
+        "Opossum": 0.08138398076686086,
+        "Rabbit": 0.04806525944726646,
+        "Raccoon": 0.6165046627624067,
+        "Skunk": 0.24412343660373415,
+        "Squirrel": 0.009178900446654262
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0017,
+        "dark": 0.9917
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/59a62b83-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 2.638847881452469e-05,
+        "Emma": 2.3599929425295748e-05,
+        "Milo": 6.122907763444141e-06,
+        "Murphy": 3.293414613118934e-05,
+        "Opossum": 0.8246837563306104,
+        "Rabbit": 0.002300733568674946,
+        "Raccoon": 0.17186350920344035,
+        "Skunk": 0.00043505160384979443,
+        "Squirrel": 0.0006279038312900018
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.1941
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/59ef8cd4-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 5.3863684422525174e-05,
+        "Emma": 2.555119835000082e-05,
+        "Milo": 1.6605088463207413e-05,
+        "Murphy": 2.1876757868767612e-05,
+        "Opossum": 0.6574396487184808,
+        "Rabbit": 0.0020088061792141554,
+        "Raccoon": 0.022686163691719687,
+        "Skunk": 0.3156284678304625,
+        "Squirrel": 0.002119016851018351
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.8391
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/58ede165-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 9.213641973035521e-05,
+        "Emma": 8.59770153051843e-05,
+        "Milo": 8.315427336633462e-05,
+        "Murphy": 0.00020636898251217073,
+        "Opossum": 0.6833742062409269,
+        "Rabbit": 0.04467293718964664,
+        "Raccoon": 0.26960908125363936,
+        "Skunk": 0.0010615095242567675,
+        "Squirrel": 0.0008146291006164225
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0007,
+        "dark": 0.2078
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/58e40d49-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.00011829434825235671,
+        "Emma": 8.02013689284269e-05,
+        "Milo": 6.518316734009495e-05,
+        "Murphy": 0.00016505854084983222,
+        "Opossum": 0.11486596787925112,
+        "Rabbit": 0.017701348473313727,
+        "Raccoon": 0.8424143120249474,
+        "Skunk": 0.016785679166058796,
+        "Squirrel": 0.007803955031058136
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.8701
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/597b472a-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.0031075029974749336,
+        "Emma": 0.004612630476685085,
+        "Milo": 0.030558178782348445,
+        "Murphy": 0.02208572140130945,
+        "Opossum": 0.0003264421989836101,
+        "Rabbit": 0.13638130263096426,
+        "Raccoon": 0.0670944443489259,
+        "Skunk": 0.005314754954949689,
+        "Squirrel": 0.7305190222083586
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.2349,
+        "yellow": 0.6204,
+        "red": 0.0002,
+        "pale": 0.0232,
+        "dark": 0.0232
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/5979bd04-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.0007759723591586519,
+        "Emma": 0.0002909410228066523,
+        "Milo": 0.00043685641812043195,
+        "Murphy": 0.0009181587415633643,
+        "Opossum": 0.12453943269004653,
+        "Rabbit": 0.16458764631960146,
+        "Raccoon": 0.6148760720043857,
+        "Skunk": 0.006046657406378658,
+        "Squirrel": 0.0875282630379386
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.0369
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/5a07cd3d-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 8.192014458294933e-05,
+        "Emma": 3.627947772337444e-05,
+        "Milo": 1.3671691739285796e-05,
+        "Murphy": 5.668884363984915e-05,
+        "Opossum": 0.028830720711199517,
+        "Rabbit": 0.00022100252104134384,
+        "Raccoon": 0.900508424055983,
+        "Skunk": 0.06342963162478389,
+        "Squirrel": 0.00682166092930671
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.9919
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/5995ae8a-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.004055127794328493,
+        "Emma": 0.0047715360611922065,
+        "Milo": 0.0026856263570742256,
+        "Murphy": 0.003190999692680706,
+        "Opossum": 0.058410754234837034,
+        "Rabbit": 0.01941193622174373,
+        "Raccoon": 0.6104800300103221,
+        "Skunk": 0.28812114685063506,
+        "Squirrel": 0.008872842777186255
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0015,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0391,
+        "dark": 0.467
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/5a015b67-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 1.456391833043373e-05,
+        "Emma": 0.00015809136975876656,
+        "Milo": 0.0005930049875965874,
+        "Murphy": 0.0008478560973767094,
+        "Opossum": 0.001886905024010443,
+        "Rabbit": 0.0006562438962356301,
+        "Raccoon": 0.9679150791079686,
+        "Skunk": 0.027002428737190012,
+        "Squirrel": 0.0009258268615327214
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0027,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0171,
+        "dark": 0.4832
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/59341a9f-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.00024466865348530013,
+        "Emma": 7.797574332914258e-05,
+        "Milo": 5.6128738102163145e-05,
+        "Murphy": 0.00022852975852859274,
+        "Opossum": 0.16624056683407049,
+        "Rabbit": 0.08383546150038267,
+        "Raccoon": 0.6728964635959219,
+        "Skunk": 0.06851826478086905,
+        "Squirrel": 0.007901940395310685
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0012,
+        "dark": 0.9961
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/5892b417-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 4.61619477751152e-05,
+        "Emma": 3.3953651235502765e-05,
+        "Milo": 1.3932726935829867e-05,
+        "Murphy": 2.2493656523983903e-05,
+        "Opossum": 0.8943712696073617,
+        "Rabbit": 0.003230579612564643,
+        "Raccoon": 0.04748264277736032,
+        "Skunk": 0.05306349144690146,
+        "Squirrel": 0.0017354745733415456
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.4331
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/596ef07b-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 0.0007734084321057858,
+        "Emma": 0.0002820849298642381,
+        "Milo": 0.00018316756608494078,
+        "Murphy": 0.0006620944624292387,
+        "Opossum": 0.6597983356530145,
+        "Rabbit": 0.18325784958639746,
+        "Raccoon": 0.14969444023828007,
+        "Skunk": 0.003439903101722918,
+        "Squirrel": 0.0019087160301008684
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.1189
+      }
+    },
+    {
+      "species": "Raccoon",
+      "photo": "data/wildlife/5965a98a-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.001204609423426298,
+        "Emma": 0.0008207917278015865,
+        "Milo": 0.0007176249630990187,
+        "Murphy": 0.001289946617167069,
+        "Opossum": 0.2660974003356967,
+        "Rabbit": 0.16995797493422943,
+        "Raccoon": 0.46163540638665995,
+        "Skunk": 0.08161165547501638,
+        "Squirrel": 0.016664590136903558
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0024,
+        "dark": 0.7175
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/5914eff1-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 0.00014536937320673343,
+        "Emma": 4.6513007020191286e-05,
+        "Milo": 0.00017895849907981757,
+        "Murphy": 0.0003298089082807872,
+        "Opossum": 0.000726546013882115,
+        "Rabbit": 0.0004261918521701486,
+        "Raccoon": 0.019542916740065894,
+        "Skunk": 0.9759218000455329,
+        "Squirrel": 0.0026818955607615185
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.4521
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/5a07ceb8-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.0002221746844855883,
+        "Emma": 0.00017831603022620194,
+        "Milo": 0.00029012353048954903,
+        "Murphy": 0.00028778582636440923,
+        "Opossum": 0.06949457467736925,
+        "Rabbit": 0.011580042332911293,
+        "Raccoon": 0.34481983501873936,
+        "Skunk": 0.010965049775080086,
+        "Squirrel": 0.5621620981243343
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.7288
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/59e10304-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 1.537809634603995e-07,
+        "Emma": 3.742555835193266e-07,
+        "Milo": 4.657911142592454e-06,
+        "Murphy": 1.537875803103369e-06,
+        "Opossum": 1.6624105558719733e-07,
+        "Rabbit": 1.5013761731005488e-07,
+        "Raccoon": 3.8264169789257294e-07,
+        "Skunk": 0.9999906289308571,
+        "Squirrel": 1.948225279345254e-06
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0725,
+        "dark": 0.1973
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/5984969e-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 7.372739465595617e-05,
+        "Emma": 0.00016585072543312605,
+        "Milo": 0.002785055346639872,
+        "Murphy": 0.0011863760791341192,
+        "Opossum": 0.00016481986114879848,
+        "Rabbit": 7.307522789330866e-05,
+        "Raccoon": 0.0007350513408932072,
+        "Skunk": 0.9807454808652126,
+        "Squirrel": 0.014070563158989049
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.5332,
+        "yellow": 0.1333,
+        "red": 0.0,
+        "pale": 0.0681,
+        "dark": 0.1165
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/59fc7d49-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 0.0005522668419045359,
+        "Emma": 0.00048702915974167197,
+        "Milo": 0.00031293419302589075,
+        "Murphy": 0.00041905160919822755,
+        "Opossum": 0.04688567583057583,
+        "Rabbit": 0.08102277674865756,
+        "Raccoon": 0.3572815476080608,
+        "Skunk": 0.5078056021663828,
+        "Squirrel": 0.00523311584245274
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.342
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/59c1795e-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 1.0785779369109469e-05,
+        "Emma": 3.7645093065799827e-06,
+        "Milo": 6.507999309611227e-06,
+        "Murphy": 2.474798965798288e-05,
+        "Opossum": 0.0007070697055976847,
+        "Rabbit": 0.00010099411000065221,
+        "Raccoon": 0.00023999301961646482,
+        "Skunk": 0.9987427771740637,
+        "Squirrel": 0.00016335971307828706
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.7153
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/59f2c503-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 0.00015242506785145314,
+        "Emma": 8.281757136922677e-05,
+        "Milo": 3.7560622052311014e-05,
+        "Murphy": 7.214466681835984e-05,
+        "Opossum": 0.3623182530757855,
+        "Rabbit": 0.0014711245802414528,
+        "Raccoon": 0.24906028880935063,
+        "Skunk": 0.38219987635084757,
+        "Squirrel": 0.004605509255683424
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.9607
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/59c31b5e-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 4.433442452994435e-05,
+        "Emma": 2.7980982284663985e-05,
+        "Milo": 5.449360941128886e-05,
+        "Murphy": 8.706739916719825e-05,
+        "Opossum": 0.0012034315135480626,
+        "Rabbit": 6.26863174133996e-05,
+        "Raccoon": 0.004303763092872082,
+        "Skunk": 0.9939539368856194,
+        "Squirrel": 0.0002623057751540861
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.7937
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/59af9732-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 3.146121462927056e-07,
+        "Emma": 1.2807288963049953e-06,
+        "Milo": 5.578256570615207e-06,
+        "Murphy": 4.376952722026086e-06,
+        "Opossum": 5.110995755876101e-06,
+        "Rabbit": 1.018662345194198e-06,
+        "Raccoon": 0.00041046706535696146,
+        "Skunk": 0.9995714457069748,
+        "Squirrel": 4.0701923171122267e-07
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.1538,
+        "dark": 0.5361
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/59973e1d-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 0.0004155033972014015,
+        "Emma": 0.0008028508447727784,
+        "Milo": 0.00032374511086088645,
+        "Murphy": 0.00018806236357262813,
+        "Opossum": 0.10054410026995823,
+        "Rabbit": 0.009081389125115094,
+        "Raccoon": 0.05680009147759287,
+        "Skunk": 0.8242458135202168,
+        "Squirrel": 0.007598443890709252
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0002,
+        "dark": 0.0
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/5968c0e7-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 0.000379145369710356,
+        "Emma": 0.00023679540113619665,
+        "Milo": 0.00013215189224749768,
+        "Murphy": 0.000415953160330645,
+        "Opossum": 0.28704529137559126,
+        "Rabbit": 0.045281218989402995,
+        "Raccoon": 0.27926839772936535,
+        "Skunk": 0.37771754844250516,
+        "Squirrel": 0.009523497639710414
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.9524
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/595add94-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 0.0013926437061687381,
+        "Emma": 0.0011487960883687766,
+        "Milo": 0.0022439993544811627,
+        "Murphy": 0.0014499586945869363,
+        "Opossum": 0.021616406657026174,
+        "Rabbit": 0.012155774974753439,
+        "Raccoon": 0.04014460512362989,
+        "Skunk": 0.9175588494567624,
+        "Squirrel": 0.0022889659442225114
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0454,
+        "dark": 0.3271
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/596108c0-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 0.0002390562629939843,
+        "Emma": 7.000193365869e-05,
+        "Milo": 0.00026330203870803985,
+        "Murphy": 0.0010001136669900456,
+        "Opossum": 0.0013717086150545508,
+        "Rabbit": 0.001996446858163374,
+        "Raccoon": 2.848176998279532e-05,
+        "Skunk": 0.9734884302268441,
+        "Squirrel": 0.021542458627604663
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.3201
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/5888bc42-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 0.0005127416879704093,
+        "Emma": 0.00024505847057909103,
+        "Milo": 0.0005651072221394012,
+        "Murphy": 0.0008675096611704319,
+        "Opossum": 0.049608953959467114,
+        "Rabbit": 0.0705568374206619,
+        "Raccoon": 0.09623519788501063,
+        "Skunk": 0.7637663216741397,
+        "Squirrel": 0.01764227201886139
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.2703
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/5998cc4b-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 3.043943447120321e-05,
+        "Emma": 2.8423490816463592e-05,
+        "Milo": 2.3604135067556565e-05,
+        "Murphy": 6.825951557677363e-05,
+        "Opossum": 0.00042399307619268774,
+        "Rabbit": 0.00032825998976036185,
+        "Raccoon": 0.0006369037555242339,
+        "Skunk": 0.9976565847957948,
+        "Squirrel": 0.0008035318067957043
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0042,
+        "dark": 0.1892
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/599106c5-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 3.23724918002781e-05,
+        "Emma": 2.06125974775771e-05,
+        "Milo": 0.000300444832553666,
+        "Murphy": 0.0001596974426125281,
+        "Opossum": 4.927286324337495e-05,
+        "Rabbit": 0.003398188018544592,
+        "Raccoon": 1.8810961937566007e-05,
+        "Skunk": 0.9958934838033536,
+        "Squirrel": 0.0001271169884767408
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0586,
+        "dark": 0.2749
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/59641d4e-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 0.00038602966364985976,
+        "Emma": 0.00022596116752340026,
+        "Milo": 0.00015914038170968363,
+        "Murphy": 0.00031716068821276047,
+        "Opossum": 0.2132636518997525,
+        "Rabbit": 0.025297698536051638,
+        "Raccoon": 0.07467930048755697,
+        "Skunk": 0.6760979110124116,
+        "Squirrel": 0.009573146163131614
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.8999
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/598de79a-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 0.0007564774167712519,
+        "Emma": 0.0008974567416532908,
+        "Milo": 0.0006905297724258432,
+        "Murphy": 0.0006244875766596016,
+        "Opossum": 0.17089111887104808,
+        "Rabbit": 0.16809317412794156,
+        "Raccoon": 0.13230902526344018,
+        "Skunk": 0.4998728027207312,
+        "Squirrel": 0.025864927509329037
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0007,
+        "dark": 0.3621
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/59df5c35-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 0.0001588846720304596,
+        "Emma": 6.203227925771428e-05,
+        "Milo": 4.114778471582133e-05,
+        "Murphy": 0.0007749811785673368,
+        "Opossum": 0.09120040566737019,
+        "Rabbit": 0.00596271928750349,
+        "Raccoon": 0.13000479943843135,
+        "Skunk": 0.7708946062701734,
+        "Squirrel": 0.0009004234219502548
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.9834
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/5965ab40-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 7.013242692260916e-05,
+        "Emma": 4.174465723506334e-05,
+        "Milo": 3.563621029139723e-05,
+        "Murphy": 7.549667633055605e-05,
+        "Opossum": 0.10450878832107698,
+        "Rabbit": 0.0042515170092138534,
+        "Raccoon": 0.039667825148905024,
+        "Skunk": 0.8491680997120411,
+        "Squirrel": 0.0021807598379836083
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.8008
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/59d27b22-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 7.507021962912805e-05,
+        "Emma": 0.00015299623257407686,
+        "Milo": 0.0003680266453560628,
+        "Murphy": 0.00030623898797039334,
+        "Opossum": 0.028837475974402525,
+        "Rabbit": 0.00548712498832766,
+        "Raccoon": 0.12662983307741071,
+        "Skunk": 0.8293922131217152,
+        "Squirrel": 0.008751020752614342
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.7119
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/59eab6e2-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 1.8803177672040795e-06,
+        "Emma": 2.657169970548878e-06,
+        "Milo": 4.228058404520121e-06,
+        "Murphy": 2.2662501992056923e-06,
+        "Opossum": 0.0002579704474668754,
+        "Rabbit": 4.13947726346792e-05,
+        "Raccoon": 0.0001857489206650473,
+        "Skunk": 0.9994723322100714,
+        "Squirrel": 3.1521852820544515e-05
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.0061
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/59500484-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 0.0003492496376364338,
+        "Emma": 0.0004506158365528327,
+        "Milo": 0.0029631911780527145,
+        "Murphy": 0.0009504522249321806,
+        "Opossum": 0.0011745655185811331,
+        "Rabbit": 0.0017494301489772784,
+        "Raccoon": 0.0010610205530967463,
+        "Skunk": 0.9910002625522073,
+        "Squirrel": 0.0003012123499634785
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0671,
+        "dark": 0.2954
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/595c6a35-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 9.91090126061103e-05,
+        "Emma": 7.446378744920063e-05,
+        "Milo": 4.947123426863424e-05,
+        "Murphy": 0.00011749203846142008,
+        "Opossum": 0.17970471302373098,
+        "Rabbit": 0.06186596322356622,
+        "Raccoon": 0.05688277902175896,
+        "Skunk": 0.6983452239401882,
+        "Squirrel": 0.00286078471797046
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 1.0
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/58b4a9aa-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 3.9265492188879975e-05,
+        "Emma": 4.2712411929803805e-05,
+        "Milo": 7.163291625986829e-05,
+        "Murphy": 4.9639163725221725e-05,
+        "Opossum": 0.007032835354249923,
+        "Rabbit": 0.0007057850163156633,
+        "Raccoon": 0.012994385176437983,
+        "Skunk": 0.9786923270630427,
+        "Squirrel": 0.0003714174058501111
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.4819
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/59cb3a6c-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 0.00010389416895051949,
+        "Emma": 7.5204966590152e-05,
+        "Milo": 0.00010611216743633142,
+        "Murphy": 0.0006173083364949346,
+        "Opossum": 0.0007700849242144375,
+        "Rabbit": 0.001011180802704059,
+        "Raccoon": 0.0019782066119125074,
+        "Skunk": 0.9946283653528519,
+        "Squirrel": 0.0007096426688452241
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0466,
+        "dark": 0.0952
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/59fae612-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 5.646824501302842e-07,
+        "Emma": 9.754598846457408e-07,
+        "Milo": 3.8566283808944715e-06,
+        "Murphy": 1.1142125704238284e-05,
+        "Opossum": 1.7817204926222505e-05,
+        "Rabbit": 8.737328446364769e-06,
+        "Raccoon": 1.3487210249041635e-05,
+        "Skunk": 0.9999410866460419,
+        "Squirrel": 2.3327139167631786e-06
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.1475,
+        "dark": 0.2273
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/59c4c035-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 7.156909440835278e-06,
+        "Emma": 1.6887302047866898e-05,
+        "Milo": 0.00036731102765526414,
+        "Murphy": 0.00010836470438308048,
+        "Opossum": 0.00018106918629872394,
+        "Rabbit": 0.0038085428675227054,
+        "Raccoon": 0.00015237547208344458,
+        "Skunk": 0.9893568332509965,
+        "Squirrel": 0.006001459279571427
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.552,
+        "yellow": 0.0005,
+        "red": 0.0,
+        "pale": 0.1157,
+        "dark": 0.1028
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/5a0c9b87-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 0.0002657052642725041,
+        "Emma": 0.0002992674669567566,
+        "Milo": 6.0839494374017463e-05,
+        "Murphy": 0.00014409890304201942,
+        "Opossum": 0.40121564148013833,
+        "Rabbit": 0.07796054949169269,
+        "Raccoon": 0.11681604552067923,
+        "Skunk": 0.39268787963081137,
+        "Squirrel": 0.010549972748033003
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.2258
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/5a2c8507-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 3.730293215345977e-06,
+        "Emma": 2.7311438503526875e-05,
+        "Milo": 2.740343908343954e-05,
+        "Murphy": 3.7467166599657896e-05,
+        "Opossum": 0.0003409443191575291,
+        "Rabbit": 0.00010093941886404408,
+        "Raccoon": 0.0025413284595015755,
+        "Skunk": 0.9968172963122509,
+        "Squirrel": 0.00010357915282384835
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0002,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0679,
+        "dark": 0.5251
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/59cb36bc-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 1.607868170450911e-05,
+        "Emma": 2.4551412561858204e-05,
+        "Milo": 2.5094290522080287e-05,
+        "Murphy": 4.100564191997069e-05,
+        "Opossum": 0.022061070524785783,
+        "Rabbit": 0.0001580174932726431,
+        "Raccoon": 0.14385017326714505,
+        "Skunk": 0.8335408874002013,
+        "Squirrel": 0.00028312128788673735
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.8955
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/5957c259-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 2.2734858957707475e-05,
+        "Emma": 9.510489585190861e-05,
+        "Milo": 0.00025248326580960514,
+        "Murphy": 0.00037206173527242517,
+        "Opossum": 0.000579683553757317,
+        "Rabbit": 0.0011844929614505811,
+        "Raccoon": 0.04389545888844039,
+        "Skunk": 0.9508710244961417,
+        "Squirrel": 0.0027269553443186154
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0442,
+        "dark": 0.4124
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/594e79be-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 1.3698447314682035e-05,
+        "Emma": 2.2453803300248318e-05,
+        "Milo": 3.34917515091037e-05,
+        "Murphy": 3.5922099259173525e-05,
+        "Opossum": 0.0005146025024930829,
+        "Rabbit": 0.0011940030373698992,
+        "Raccoon": 0.014068138913713928,
+        "Skunk": 0.9833750231024438,
+        "Squirrel": 0.0007426663425958643
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.728
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/5858bf7c-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 1.0274852554808831e-05,
+        "Emma": 7.1171523352224256e-06,
+        "Milo": 3.021130933297732e-05,
+        "Murphy": 3.073613135216393e-05,
+        "Opossum": 0.0018782102757499343,
+        "Rabbit": 0.0002293293377868162,
+        "Raccoon": 0.0022861381371804797,
+        "Skunk": 0.9948547338022048,
+        "Squirrel": 0.0006732490015028215
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.6704
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/599a59f2-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 5.323181360090911e-05,
+        "Emma": 4.830465503206851e-05,
+        "Milo": 0.00019743549953149872,
+        "Murphy": 0.00012741570043009663,
+        "Opossum": 0.004031458066806919,
+        "Rabbit": 0.0012721686990464175,
+        "Raccoon": 0.0006026726577439773,
+        "Skunk": 0.9927147586393548,
+        "Squirrel": 0.0009525542684531966
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0483,
+        "dark": 0.252
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/599d7e5b-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.002755348145527135,
+        "Emma": 0.0006023937656044429,
+        "Milo": 0.001173740787859752,
+        "Murphy": 0.00907627523457588,
+        "Opossum": 0.012079367720331904,
+        "Rabbit": 0.012109713585253154,
+        "Raccoon": 0.48076321897669544,
+        "Skunk": 0.468635127456281,
+        "Squirrel": 0.012804814327871422
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.6516
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/5968bf5e-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 0.0007045678165148901,
+        "Emma": 0.00035671278572719237,
+        "Milo": 0.00013808463550466133,
+        "Murphy": 0.0005919764414594274,
+        "Opossum": 0.06737464142683507,
+        "Rabbit": 0.0018984262982286,
+        "Raccoon": 0.09313421970787644,
+        "Skunk": 0.8303053674719361,
+        "Squirrel": 0.005496003415917606
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.4155
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/5a063220-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 7.638190955695045e-05,
+        "Emma": 0.00010601778210635528,
+        "Milo": 6.268728704191357e-05,
+        "Murphy": 6.302269119460591e-05,
+        "Opossum": 0.003861952359833649,
+        "Rabbit": 0.007880151696741472,
+        "Raccoon": 0.057273638014274736,
+        "Skunk": 0.925130671391433,
+        "Squirrel": 0.005545476867817467
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0007,
+        "dark": 0.3633
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/591cb395-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.0018915157254976347,
+        "Emma": 0.00047059033322446186,
+        "Milo": 0.0013952684949646173,
+        "Murphy": 0.0010222432123676072,
+        "Opossum": 0.05609449237642504,
+        "Rabbit": 0.017524382296964323,
+        "Raccoon": 0.6466867861262228,
+        "Skunk": 0.26845076598972506,
+        "Squirrel": 0.0064639554446084355
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.5686
+      }
+    },
+    {
+      "species": "Skunk",
+      "photo": "data/wildlife/5a263a32-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 0.00012329849981191967,
+        "Emma": 0.00010084981952248355,
+        "Milo": 0.00024112319941672875,
+        "Murphy": 0.0006872747764925228,
+        "Opossum": 0.001265657582108473,
+        "Rabbit": 0.0004961552232896558,
+        "Raccoon": 0.0022210084457634947,
+        "Skunk": 0.9940849305698332,
+        "Squirrel": 0.0007797018837614839
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0024,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.1003,
+        "dark": 0.3799
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/58a1cb72-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.0002461002735104626,
+        "Emma": 0.00014955068573282583,
+        "Milo": 0.0003149413321489982,
+        "Murphy": 0.000803410622043909,
+        "Opossum": 0.27771685419956305,
+        "Rabbit": 0.03880125314269588,
+        "Raccoon": 0.5814882749338537,
+        "Skunk": 0.0680175436443581,
+        "Squirrel": 0.0324620711660931
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.7737
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/589e66ab-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 0.0034862930587156752,
+        "Emma": 0.005009764902162327,
+        "Milo": 0.0003771671037329005,
+        "Murphy": 0.0009457462607346661,
+        "Opossum": 0.4998551849728207,
+        "Rabbit": 0.024782035066143772,
+        "Raccoon": 0.35128029459372623,
+        "Skunk": 0.038689236694966135,
+        "Squirrel": 0.07557427734699773
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.1104
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/597386a8-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 0.00018076861430928675,
+        "Emma": 0.00012358404714094744,
+        "Milo": 0.00023234259890204815,
+        "Murphy": 0.00026416368577855724,
+        "Opossum": 0.9155029590372534,
+        "Rabbit": 0.03848789357750577,
+        "Raccoon": 0.04023133451124384,
+        "Skunk": 0.0003693292092472468,
+        "Squirrel": 0.004607624718618916
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.001,
+        "dark": 0.0
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/5989427d-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 0.0001591271236274485,
+        "Emma": 6.512162751132556e-05,
+        "Milo": 5.3300750714786404e-05,
+        "Murphy": 0.00011422428071627807,
+        "Opossum": 0.7225128820968548,
+        "Rabbit": 0.03289777460550544,
+        "Raccoon": 0.12294670222625279,
+        "Skunk": 0.10460907642137024,
+        "Squirrel": 0.016641790867446864
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.9312
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/5989441b-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 2.077672759628376e-05,
+        "Emma": 1.2911655726335281e-05,
+        "Milo": 6.535884110008237e-06,
+        "Murphy": 1.4543436073561737e-05,
+        "Opossum": 0.9648338424807418,
+        "Rabbit": 0.010574329276738997,
+        "Raccoon": 0.02191296598017608,
+        "Skunk": 0.0021322389589205166,
+        "Squirrel": 0.000491855599916164
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.5249
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/585dabe5-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.00023238544723735394,
+        "Emma": 0.00017353848531124035,
+        "Milo": 0.0006822627542876588,
+        "Murphy": 0.001583147946559308,
+        "Opossum": 0.05768638468202762,
+        "Rabbit": 0.01121324896685752,
+        "Raccoon": 0.8606492148268474,
+        "Skunk": 0.04493290936180527,
+        "Squirrel": 0.022846907529066745
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.769
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/58c34eab-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 0.0007463744911438575,
+        "Emma": 0.00052483432600169,
+        "Milo": 0.001207264439202491,
+        "Murphy": 0.0008698606676305759,
+        "Opossum": 0.7620110473699637,
+        "Rabbit": 0.11766340433821493,
+        "Raccoon": 0.10699779596548249,
+        "Skunk": 0.0029970543996711645,
+        "Squirrel": 0.006982364002689019
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0017,
+        "dark": 0.0435
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/5a2af400-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.0008763289886616189,
+        "Emma": 0.00033862984645181273,
+        "Milo": 0.0002754282840464935,
+        "Murphy": 0.0005723691317528029,
+        "Opossum": 0.3453036162656258,
+        "Rabbit": 0.486581518303007,
+        "Raccoon": 0.08013054806141554,
+        "Skunk": 0.006618994256982117,
+        "Squirrel": 0.07930256686205668
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0002,
+        "dark": 0.0
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/59941f16-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 2.590416520388839e-05,
+        "Emma": 1.165466925704528e-05,
+        "Milo": 6.290594482851134e-06,
+        "Murphy": 1.4303429113545079e-05,
+        "Opossum": 0.986481417855827,
+        "Rabbit": 0.0010784379921196586,
+        "Raccoon": 0.01162103211658683,
+        "Skunk": 0.0006042364547122955,
+        "Squirrel": 0.00015672272269709572
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0002,
+        "dark": 0.7188
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/5a0e3462-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 2.969935595344141e-05,
+        "Emma": 1.5652279283901454e-05,
+        "Milo": 3.8627082538981265e-06,
+        "Murphy": 1.432243288144328e-05,
+        "Opossum": 0.9522200962163222,
+        "Rabbit": 0.0020401816406916628,
+        "Raccoon": 0.04270310660606743,
+        "Skunk": 0.0018810296083374724,
+        "Squirrel": 0.0010920491522084384
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.7639
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/58946298-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.00016997366674472114,
+        "Emma": 0.00011134948401631072,
+        "Milo": 0.00012117191666465084,
+        "Murphy": 0.00023907161628329142,
+        "Opossum": 0.12731897785891183,
+        "Rabbit": 0.032445324584744924,
+        "Raccoon": 0.7616721305763511,
+        "Skunk": 0.05776092647587956,
+        "Squirrel": 0.020161073820403694
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.9976
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/590ebdc0-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.0057519324786173805,
+        "Emma": 0.006633302060086262,
+        "Milo": 0.0030279386990823285,
+        "Murphy": 0.0013655090277792888,
+        "Opossum": 0.24556599472292476,
+        "Rabbit": 0.04660875025855339,
+        "Raccoon": 0.6896221641023671,
+        "Skunk": 0.0003747038918445984,
+        "Squirrel": 0.001049704758744888
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0007,
+        "dark": 0.2209
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/59c4c0d0-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.0002675894011317763,
+        "Emma": 0.0007050962279313799,
+        "Milo": 0.001359879247026982,
+        "Murphy": 0.0009316453686278329,
+        "Opossum": 0.1875902611548328,
+        "Rabbit": 0.22693706950126316,
+        "Raccoon": 0.5544782297059357,
+        "Skunk": 0.025463089332253473,
+        "Squirrel": 0.0022671400609968052
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.0115
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/59b2eafa-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Skunk",
+      "scores": {
+        "Benny": 0.0007183063270933881,
+        "Emma": 0.00021512642416533667,
+        "Milo": 0.00014706246343571813,
+        "Murphy": 0.0003755712415944654,
+        "Opossum": 0.35365492232024487,
+        "Rabbit": 0.023400865406370958,
+        "Raccoon": 0.12708909304643978,
+        "Skunk": 0.4853354841290748,
+        "Squirrel": 0.009063568641580666
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.8489
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/59894444-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 0.00021062282285405073,
+        "Emma": 0.00021598151669598777,
+        "Milo": 7.782754118663529e-05,
+        "Murphy": 0.00023946167071892702,
+        "Opossum": 0.5415008532991159,
+        "Rabbit": 0.20443876812386427,
+        "Raccoon": 0.241836046184356,
+        "Skunk": 0.00246224219509957,
+        "Squirrel": 0.009018196646108713
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0005,
+        "dark": 0.0437
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/59279eb4-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 9.318665638952474e-05,
+        "Emma": 2.8337251368833866e-05,
+        "Milo": 2.2867510849150267e-05,
+        "Murphy": 5.7983550390107036e-05,
+        "Opossum": 0.8724133149607156,
+        "Rabbit": 0.04249434449367029,
+        "Raccoon": 0.07444203216748081,
+        "Skunk": 0.007106825092659602,
+        "Squirrel": 0.003341108316476041
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.9102
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/591fd279-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 2.1410331735274365e-05,
+        "Emma": 2.005703673016067e-05,
+        "Milo": 1.2704608822605397e-05,
+        "Murphy": 2.804491278844208e-05,
+        "Opossum": 0.8898075320178626,
+        "Rabbit": 0.0012996020999660313,
+        "Raccoon": 0.10781713024610606,
+        "Skunk": 0.0006834131718197723,
+        "Squirrel": 0.0003101055741689216
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.8218
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/5a130853-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.0004778004618051278,
+        "Emma": 0.00022037585363980484,
+        "Milo": 0.00041832897093596665,
+        "Murphy": 0.00038706659910829074,
+        "Opossum": 0.11271156083437452,
+        "Rabbit": 0.8094659191673188,
+        "Raccoon": 0.056925792544029706,
+        "Skunk": 0.0010097068505062227,
+        "Squirrel": 0.01838344871828157
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0042,
+        "dark": 0.0
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/5979bec6-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 4.748477064180131e-05,
+        "Emma": 1.7863819549074616e-05,
+        "Milo": 1.5612409480707763e-05,
+        "Murphy": 2.584810607295791e-05,
+        "Opossum": 0.9394473949083304,
+        "Rabbit": 0.03221007833236314,
+        "Raccoon": 0.02022632695583285,
+        "Skunk": 0.00589098909236211,
+        "Squirrel": 0.002118401605366907
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.001,
+        "dark": 0.9324
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/597fedb0-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 8.168511389124649e-06,
+        "Emma": 4.650923608742842e-06,
+        "Milo": 1.6340945554719934e-06,
+        "Murphy": 8.755549584237218e-06,
+        "Opossum": 0.9917594980344119,
+        "Rabbit": 0.000916869006312328,
+        "Raccoon": 0.0071266566788186145,
+        "Skunk": 8.98554197817772e-05,
+        "Squirrel": 8.39117815376369e-05
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.0154
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/5865e536-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 2.4414385102476492e-05,
+        "Emma": 2.2550143655677715e-05,
+        "Milo": 0.00019149730938627672,
+        "Murphy": 0.0003371230909301379,
+        "Opossum": 0.0010492301351730411,
+        "Rabbit": 0.0012524599714042928,
+        "Raccoon": 0.9843158366110638,
+        "Skunk": 0.012276949473175897,
+        "Squirrel": 0.0005299388801083893
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0007,
+        "dark": 0.9043
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/587b7d78-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.0011471118319578706,
+        "Emma": 0.0005832081669004625,
+        "Milo": 0.0008066849108527921,
+        "Murphy": 0.0005790421560675603,
+        "Opossum": 0.009189595680007271,
+        "Rabbit": 0.0025142953183233353,
+        "Raccoon": 0.9352016165502068,
+        "Skunk": 0.017652888294773916,
+        "Squirrel": 0.032325557090909826
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0002,
+        "dark": 0.134
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/59817968-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.0008491851583536639,
+        "Emma": 0.00016604806854200507,
+        "Milo": 0.0002540845323613621,
+        "Murphy": 0.00045677978536836397,
+        "Opossum": 0.09380171768123753,
+        "Rabbit": 0.7024115925042728,
+        "Raccoon": 0.01705781920371979,
+        "Skunk": 0.005022117718274731,
+        "Squirrel": 0.1799806553478699
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.0
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/5a2639f8-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 7.025841363753174e-05,
+        "Emma": 3.494822285270651e-05,
+        "Milo": 2.2420030839712046e-05,
+        "Murphy": 4.28360627709258e-05,
+        "Opossum": 0.8699260023958729,
+        "Rabbit": 0.002638046950126573,
+        "Raccoon": 0.09496274628410825,
+        "Skunk": 0.02761946326729798,
+        "Squirrel": 0.004683278372493554
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.9236
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/59af9862-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 0.0002464304727565573,
+        "Emma": 0.00028162917841803185,
+        "Milo": 0.00010458475417731007,
+        "Murphy": 0.00023590245107921274,
+        "Opossum": 0.44416143189702156,
+        "Rabbit": 0.40366832216344734,
+        "Raccoon": 0.1387988553671922,
+        "Skunk": 0.003565639276470998,
+        "Squirrel": 0.008937204439436833
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0012,
+        "dark": 0.2361
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/58bd1db6-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 0.0003123999321322172,
+        "Emma": 0.00011812471193853557,
+        "Milo": 0.00014891987867694621,
+        "Murphy": 0.00018398197497079225,
+        "Opossum": 0.6703162619425063,
+        "Rabbit": 0.048305194493490786,
+        "Raccoon": 0.08407972801349795,
+        "Skunk": 0.13185990452848015,
+        "Squirrel": 0.06467548452430627
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.8333
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/58a8a246-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 0.000445383026888569,
+        "Emma": 0.0003080946101348193,
+        "Milo": 0.0002548979995315892,
+        "Murphy": 0.0003574207369299881,
+        "Opossum": 0.8136831476524982,
+        "Rabbit": 0.029558059950669985,
+        "Raccoon": 0.11977656731172145,
+        "Skunk": 0.024392880667689607,
+        "Squirrel": 0.011223548043935829
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.5544
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/59bfdf4e-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 0.002085316692667846,
+        "Emma": 0.0013086434239332923,
+        "Milo": 0.001311560849150633,
+        "Murphy": 0.002306270689937941,
+        "Opossum": 0.5897167920680204,
+        "Rabbit": 0.20890824934079974,
+        "Raccoon": 0.18373474300631865,
+        "Skunk": 0.0038152089845659076,
+        "Squirrel": 0.006813214944605538
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0012,
+        "dark": 0.2478
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/5a217682-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 0.00021037186494315185,
+        "Emma": 9.187824116229783e-05,
+        "Milo": 5.936753401089646e-05,
+        "Murphy": 0.00014032025611144692,
+        "Opossum": 0.5779917706334735,
+        "Rabbit": 0.10221077892200478,
+        "Raccoon": 0.2246100902217385,
+        "Skunk": 0.08427190605047245,
+        "Squirrel": 0.010413516276082835
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.9858
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/5a1b1512-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 2.775146820231027e-05,
+        "Emma": 1.357806420652666e-05,
+        "Milo": 8.581175254370411e-06,
+        "Murphy": 2.5166148964832537e-05,
+        "Opossum": 0.9702989410794236,
+        "Rabbit": 0.0029919754528083134,
+        "Raccoon": 0.02230203929769882,
+        "Skunk": 0.0034971804419659225,
+        "Squirrel": 0.0008347868714752492
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.3047
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/590b9c7b-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.000164684909070125,
+        "Emma": 8.746558405218844e-05,
+        "Milo": 0.0001239262148189201,
+        "Murphy": 0.00041439142048733826,
+        "Opossum": 0.4753905759832089,
+        "Rabbit": 0.0042807799002884004,
+        "Raccoon": 0.4989558589172018,
+        "Skunk": 0.014035303170400214,
+        "Squirrel": 0.006547013900472281
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.8589
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/593a4e28-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 0.0005593097192278591,
+        "Emma": 0.000990465624754808,
+        "Milo": 0.0010618241587461185,
+        "Murphy": 0.0008662727278566244,
+        "Opossum": 0.4175940058088286,
+        "Rabbit": 0.021456659257351476,
+        "Raccoon": 0.17057495254075927,
+        "Skunk": 0.35138320513881244,
+        "Squirrel": 0.03551330502366266
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.011,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.3022
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/59eab8fc-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 0.009911685056830814,
+        "Emma": 0.000610612126758663,
+        "Milo": 0.0009450965312484498,
+        "Murphy": 0.0062280486351519145,
+        "Opossum": 0.7418691943076416,
+        "Rabbit": 0.04079794319371949,
+        "Raccoon": 0.047719214628093067,
+        "Skunk": 0.007773913231157527,
+        "Squirrel": 0.14414429228939837
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0015,
+        "dark": 0.0
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/5a07cccd-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 0.0013415475268934106,
+        "Emma": 0.00035652330220921645,
+        "Milo": 0.0003076090554405055,
+        "Murphy": 0.00036654786149244606,
+        "Opossum": 0.905636722957175,
+        "Rabbit": 0.04136354674586917,
+        "Raccoon": 0.004658233750017469,
+        "Skunk": 0.006082533812171591,
+        "Squirrel": 0.039886734988731194
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0007,
+        "dark": 0.656
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/59adfc83-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 4.443926880596828e-05,
+        "Emma": 3.438318684576786e-05,
+        "Milo": 1.0883735335072205e-05,
+        "Murphy": 4.118255829942108e-05,
+        "Opossum": 0.8756215924766713,
+        "Rabbit": 0.017147207609695934,
+        "Raccoon": 0.10316304461404852,
+        "Skunk": 0.000967393636304453,
+        "Squirrel": 0.0029698729139933963
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.4622
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/59216363-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Rabbit",
+      "scores": {
+        "Benny": 0.00018234469959913454,
+        "Emma": 0.00010789343456630337,
+        "Milo": 0.00014264930919407357,
+        "Murphy": 0.00017149814705912474,
+        "Opossum": 0.24161133409484742,
+        "Rabbit": 0.7424714352760218,
+        "Raccoon": 0.011197901498552189,
+        "Skunk": 0.0014345705756177549,
+        "Squirrel": 0.0026803729645421344
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0022,
+        "dark": 0.5034
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/593a508e-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 2.1472600619993418e-05,
+        "Emma": 1.6079900994045793e-05,
+        "Milo": 2.4404847614030686e-05,
+        "Murphy": 6.34380966745276e-05,
+        "Opossum": 0.03051655445765977,
+        "Rabbit": 0.00019905241121860498,
+        "Raccoon": 0.9651433001883628,
+        "Skunk": 0.0031155420394993107,
+        "Squirrel": 0.0009001554573566913
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0002,
+        "dark": 0.7549
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/5979bb61-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.00419692654551059,
+        "Emma": 0.0030734009784667143,
+        "Milo": 0.0011570069101665146,
+        "Murphy": 0.0044257797571480625,
+        "Opossum": 0.07168824835554996,
+        "Rabbit": 0.05651420684663194,
+        "Raccoon": 0.8268384828999635,
+        "Skunk": 0.012323475825521088,
+        "Squirrel": 0.01978247188104149
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0012,
+        "dark": 0.0911
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/5a0e3781-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Opossum",
+      "scores": {
+        "Benny": 0.0004183174841843874,
+        "Emma": 8.670008712426441e-05,
+        "Milo": 0.00011921786999391385,
+        "Murphy": 0.00018116820923275815,
+        "Opossum": 0.7107169960444661,
+        "Rabbit": 0.00735871170511826,
+        "Raccoon": 0.27989920658033784,
+        "Skunk": 0.0007738528908305172,
+        "Squirrel": 0.0004458291287119506
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.593
+      }
+    },
+    {
+      "species": "Opossum",
+      "photo": "data/wildlife/5a27d9b2-23d2-11e8-a6a3-ec086b02610b.jpg",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.00034529092190827953,
+        "Emma": 0.00016000504594321783,
+        "Milo": 0.0001062298525303907,
+        "Murphy": 0.00022076131097376753,
+        "Opossum": 0.2871253946204792,
+        "Rabbit": 0.021249667283919527,
+        "Raccoon": 0.6623632083545946,
+        "Skunk": 0.011130847908074238,
+        "Squirrel": 0.01729859470157684
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.9106
+      }
+    }
+  ],
+  "background_and_solid_colors": [
+    {
+      "name": "green",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.000443768088412128,
+        "Emma": 0.0002659995818340837,
+        "Milo": 0.00047662361906957015,
+        "Murphy": 0.00013581886546120347,
+        "Opossum": 0.05369211097805013,
+        "Rabbit": 0.15741770757297757,
+        "Raccoon": 0.09200478288917031,
+        "Skunk": 0.022474477775667075,
+        "Squirrel": 0.6730887106293578
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 1.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.0
+      }
+    },
+    {
+      "name": "yellow",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.0001546929932544985,
+        "Emma": 0.00010102076089133638,
+        "Milo": 0.00019878269330627618,
+        "Murphy": 3.39439268567001e-05,
+        "Opossum": 0.02300819436855456,
+        "Rabbit": 0.008768112479333406,
+        "Raccoon": 0.07043327862740872,
+        "Skunk": 0.004379898642050222,
+        "Squirrel": 0.8929220755083443
+      },
+      "reason": "not_milo",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 1.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.0
+      }
+    },
+    {
+      "name": "red",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.0008255153466348582,
+        "Emma": 0.000332780116659604,
+        "Milo": 0.0007703159206490789,
+        "Murphy": 0.0001398227806578798,
+        "Opossum": 0.1407797325491575,
+        "Rabbit": 0.25544024951981936,
+        "Raccoon": 0.09733941560245007,
+        "Skunk": 0.0722595877554112,
+        "Squirrel": 0.4321125804085604
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 1.0,
+        "pale": 0.0,
+        "dark": 0.0
+      }
+    },
+    {
+      "name": "white",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.0002308984545059091,
+        "Emma": 0.00025669576822629853,
+        "Milo": 0.00046431553499181303,
+        "Murphy": 0.0001333718611375091,
+        "Opossum": 0.1064313183404205,
+        "Rabbit": 0.10957791703686004,
+        "Raccoon": 0.12072511168126857,
+        "Skunk": 0.022538836597020447,
+        "Squirrel": 0.639641534725569
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 1.0,
+        "dark": 0.0
+      }
+    },
+    {
+      "name": "gray",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.000524676733412649,
+        "Emma": 0.0002827272239590322,
+        "Milo": 0.00043343485822688806,
+        "Murphy": 0.00022897436213172555,
+        "Opossum": 0.25226282349847373,
+        "Rabbit": 0.13313502343598377,
+        "Raccoon": 0.2543593099310984,
+        "Skunk": 0.03289473659851032,
+        "Squirrel": 0.3258782933582035
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.0,
+        "dark": 0.0
+      }
+    },
+    {
+      "name": "wall",
+      "prediction": "Unknown",
+      "closest_label": "Squirrel",
+      "scores": {
+        "Benny": 0.00022416878593303652,
+        "Emma": 0.0012736095753686399,
+        "Milo": 0.0006789879047525189,
+        "Murphy": 0.0001617607890328702,
+        "Opossum": 0.23604066064694415,
+        "Rabbit": 0.05508506092895241,
+        "Raccoon": 0.10462600720277354,
+        "Skunk": 0.03585232624063459,
+        "Squirrel": 0.5660574179256083
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 1.0,
+        "dark": 0.0
+      }
+    },
+    {
+      "name": "wood",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.0005923611583773667,
+        "Emma": 0.0022612208539098105,
+        "Milo": 0.002395842736758344,
+        "Murphy": 0.0006486316558114283,
+        "Opossum": 0.13371546781615284,
+        "Rabbit": 0.06901120588295592,
+        "Raccoon": 0.5459414569225739,
+        "Skunk": 0.022196293108547344,
+        "Squirrel": 0.22323751986491314
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0261,
+        "red": 0.0,
+        "pale": 0.0132,
+        "dark": 0.0
+      }
+    },
+    {
+      "name": "floor",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.0004650724186726321,
+        "Emma": 0.00202291316045976,
+        "Milo": 0.0018011991589058822,
+        "Murphy": 0.000830565262891188,
+        "Opossum": 0.1461594372654653,
+        "Rabbit": 0.09474080857977828,
+        "Raccoon": 0.5126162487170126,
+        "Skunk": 0.05461107996207544,
+        "Squirrel": 0.1867526754747389
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 1.0,
+        "dark": 0.0
+      }
+    },
+    {
+      "name": "sleeve",
+      "prediction": "Unknown",
+      "closest_label": "Raccoon",
+      "scores": {
+        "Benny": 0.005939488293853421,
+        "Emma": 0.010534678373561692,
+        "Milo": 0.030151508053785376,
+        "Murphy": 0.010029931560391687,
+        "Opossum": 0.023029215678878622,
+        "Rabbit": 0.00652056446976453,
+        "Raccoon": 0.5333642412710488,
+        "Skunk": 0.16518413643158536,
+        "Squirrel": 0.21524623586713074
+      },
+      "reason": "uncertain",
+      "identity_allows_access": false,
+      "mode": "milo_only",
+      "model_version": "v3-milo-cnn-color-2026-12-02",
+      "color_fractions": {
+        "green": 0.0,
+        "yellow": 0.0,
+        "red": 0.0,
+        "pale": 0.1714,
+        "dark": 0.3174
+      }
+    }
+  ],
+  "compatibility": {
+    "legacy_observations_with_identical_predictions_and_scores": 39
+  },
+  "development_computer_warm_inference_ms": {
+    "median": 14.3,
+    "maximum": 15.6,
+    "note": "Development computer, cached backbone; excludes startup; not Pi measurements"
+  }
+}
