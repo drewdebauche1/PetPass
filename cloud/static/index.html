@@ -17,6 +17,7 @@
   th, td { padding: 6px; border-bottom: 1px solid #eee; text-align: left; }
   tr.ev { cursor: pointer; } tr.ev:hover { background: #f7f7f7; }
   tr.uncertain { background: #fff6cc; }
+  tr.fault { background: #fbebeb; }
   #snap { max-width: 100%; margin-top: 12px; border-radius: 6px; }
 </style>
 </head>
@@ -26,7 +27,7 @@
 <header>
   <span><span class="dot" id="dot"></span> <strong id="online">Loading…</strong></span>
   <span>Lock: <strong id="lock">–</strong></span>
-  <span>Flap: <strong id="flap">–</strong></span>
+  <span>Door: <strong id="doorstate">–</strong></span>
   <span id="age"></span>
 </header>
 
@@ -35,12 +36,13 @@
   <button data-name="unlockTemporary">Unlock 10 s</button>
   <button data-name="setGlobalLock" data-on="true">Global lock ON</button>
   <button data-name="setGlobalLock" data-on="false">Global lock OFF</button>
+  <button data-name="clearFault">Clear fault</button>
 </div>
 <div id="msg"></div>
 
 <h3>Recent events</h3>
 <table>
-  <thead><tr><th>Time (UTC)</th><th>Pet</th><th>Dir</th><th>Decision</th><th>Conf.</th><th></th></tr></thead>
+  <thead><tr><th>Time (UTC)</th><th>Pet</th><th>Dir</th><th>Result</th><th>Conf.</th><th></th></tr></thead>
   <tbody id="events"></tbody>
 </table>
 <p id="snapnote"></p>
@@ -66,7 +68,7 @@ async function loadStatus() {
     $("dot").className = "dot " + (s.online ? "on" : "off");
     $("online").textContent = s.online ? "Online" : "Offline";
     $("lock").textContent = s.lock ?? "–";
-    $("flap").textContent = s.flap ?? "–";
+    $("doorstate").textContent = (s.door_state ?? s.flap ?? "–") + (s.fault_code ? " (" + s.fault_code + ")" : "") + (s.global_lock ? ", global lock ON" : "");
     $("age").textContent = s.age_s != null ? `last update ${s.age_s} s ago` : (s.reason || "");
   } catch (e) {
     $("online").textContent = "Page error (" + e.message + ")";
@@ -80,10 +82,10 @@ async function loadEvents() {
     tbody.innerHTML = "";
     for (const r of rows) {
       const tr = document.createElement("tr");
-      tr.className = "ev" + (isUncertain(r) ? " uncertain" : "");
+      tr.className = "ev" + (isUncertain(r) ? " uncertain" : "") + (r.kind === "fault" ? " fault" : "");
       const cells = [
         (r.ts || "").replace("T", " ").replace("Z", ""),
-        r.pet_id, r.direction, r.decision,
+        r.pet_id, r.direction, r.kind === "fault" ? "FAULT " + (r.code || "") : (r.result || r.decision),
         r.confidence != null ? Number(r.confidence).toFixed(2) : ""
       ];
       for (const c of cells) {

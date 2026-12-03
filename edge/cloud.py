@@ -6,7 +6,7 @@ from azure.iot.device import IoTHubDeviceClient, Message, MethodResponse
 from azure.storage.blob import BlobClient
 
 DATA_DIR = Path.home() / "petpass-data"            # outside the repo
-METHODS = {"lock", "unlockTemporary", "setGlobalLock"}
+METHODS = {"lock", "unlockTemporary", "setGlobalLock", "clearFault"}
 
 
 class Cloud:

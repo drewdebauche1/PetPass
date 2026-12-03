@@ -52,6 +52,7 @@ PAYLOADS = {
     "lock": lambda p: {},
     "unlockTemporary": lambda p: {"seconds": 10},
     "setGlobalLock": lambda p: {"on": bool(p.get("on"))},
+    "clearFault": lambda p: {},
 }
 
 def setting(name):
