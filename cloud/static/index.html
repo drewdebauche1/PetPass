@@ -57,6 +57,22 @@ async function getJSON(url) {
   return r.json();
 }
 
+// What each door state means, in plain words
+const DOOR_TEXT = {
+  LOCKED: "Closed and locked",
+  UNLOCKED: "Unlocked, waiting for the pet",
+  PASSAGE: "Pet passing through",
+  WAIT_CLOSE: "Waiting for the flap to close",
+  FAULT: "FAULT"
+};
+// What to say when a command succeeds
+const DONE_TEXT = {
+  lock: "Lock: door is locked",
+  unlockTemporary: "Unlocked: the door relocks after the pet passes or after 10 s",
+  setGlobalLock: null,   // filled in below, depends on ON/OFF
+  clearFault: "Fault cleared: the door relocks once both beams are clear"
+};
+
 // Rows that need an owner's decision. Match these to the field values in MS2 Section 9.
 function isUncertain(r) {
   return r.decision === "review" || r.result === "uncertain";
@@ -68,7 +84,7 @@ async function loadStatus() {
     $("dot").className = "dot " + (s.online ? "on" : "off");
     $("online").textContent = s.online ? "Online" : "Offline";
     $("lock").textContent = s.lock ?? "–";
-    $("doorstate").textContent = (s.door_state ?? s.flap ?? "–") + (s.fault_code ? " (" + s.fault_code + ")" : "") + (s.global_lock ? ", global lock ON" : "");
+    $("doorstate").textContent = (DOOR_TEXT[s.door_state] || s.door_state || s.flap || "–") + (s.fault_code ? " (" + s.fault_code + ")" : "") + (s.global_lock ? " · global lock ON" : "");
     $("age").textContent = s.age_s != null ? `last update ${s.age_s} s ago` : (s.reason || "");
   } catch (e) {
     $("online").textContent = "Page error (" + e.message + ")";
@@ -129,7 +145,9 @@ async function sendCommand(name, payload, button) {
     });
     const j = await r.json();
     if (j.status === 200) {
-      $("msg").textContent = "Done" + (j.reply && j.reply.lock ? ": lock is " + j.reply.lock : "");
+      $("msg").textContent = name === "setGlobalLock"
+        ? "Global lock is now " + (payload.on ? "ON: remote and pet unlocks are blocked" : "OFF: pets can use the door again")
+        : (DONE_TEXT[name] || "Done");
     } else {
       $("msg").textContent = "Refused: " + ((j.reply && j.reply.reason) || ("status " + j.status));
     }
@@ -149,7 +167,7 @@ document.querySelectorAll("button[data-name]").forEach(b => {
 });
 
 loadStatus(); loadEvents();
-setInterval(loadStatus, 5000);   // status every 5 s
+setInterval(loadStatus, 2000);   // status every 2 s, so the bar follows the door as it opens and closes
 setInterval(loadEvents, 3000);   // events every 3 s, to meet the 10 s target
 </script>
 </body>

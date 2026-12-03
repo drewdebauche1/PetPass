@@ -48,6 +48,11 @@ def _iso(t):
     return datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
+def _iso_ms(t):
+    # status uses milliseconds, so two state changes in the same second are both kept
+    return datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%f")[:-3] + "Z"
+
+
 class CloudBridge:
     """Looks like a latch to cloud.Cloud (handle() and state()), but drives Thy's objects."""
 
@@ -194,13 +199,15 @@ class CloudBridge:
 
                 state = self.state()
                 if time.time() - last_status >= STATUS_EVERY or state != last_state:
-                    cloud.send_status({"ts": _iso(time.time()), **state, "sw_version": SW_VERSION})
+                    cloud.send_status({"ts": _iso_ms(time.time()), **state, "sw_version": SW_VERSION})
+                    if state != last_state:
+                        log.info("cloud status: door %s", state["door_state"])
                     last_status, last_state = time.time(), state
 
                 cloud.flush_outbox()
             except Exception:
                 log.exception("cloud link problem; continuing")
-            time.sleep(1)
+            time.sleep(0.5)                    # a door change reaches the cloud within ~0.5 s
 
 
 def start_cloud_bridge(door, decisions):
