@@ -16,10 +16,16 @@ them. After that:
                            own 10 s timeout and relocks after the passage
         setGlobalLock   -> decisions.set_global_lock(on)
         clearFault      -> door.acknowledge_fault()
+        setPetAccess    -> remembers "indoor_only" or "outdoor_allowed" for one pet
+                           (~/petpass-data/pet_access.json). The bridge only stores it:
+                           the decision code enforces it by asking
+                           bridge.keeps_indoors(pet_id) before unlocking for a pet
+                           that is on the indoor side.
 
 If anything here fails, it is logged and the door keeps running offline,
 exactly as before (the project's offline requirement).
 """
+import json
 import logging
 import queue
 import threading
@@ -39,6 +45,7 @@ UNLOCK_ARM_S = 2           # remote unlock is armed just long enough to open the
 PET_MEMORY_S = 30          # a recognition within this many seconds is attached to the crossing
 RETRY_S = 15               # wait between connection attempts while offline
 SNAP_DIR = DATA_DIR / "snapshots"
+ACCESS_FILE = DATA_DIR / "pet_access.json"
 
 # The door states from door_state_machine.py
 LOCKED, UNLOCKED, PASSAGE, WAIT_CLOSE, FAULT = "LOCKED", "UNLOCKED", "PASSAGE", "WAIT_CLOSE", "FAULT"
@@ -65,6 +72,14 @@ class CloudBridge:
         recognizer = getattr(decisions, "recognizer", None)
         self.model_version = (recognizer.metadata.get("model_version", "unknown")
                               if recognizer is not None else "none")
+        try:                       # pet_id -> "indoor_only" | "outdoor_allowed", set from the web page
+            self.pet_access = json.loads(ACCESS_FILE.read_text())
+        except (OSError, ValueError):
+            self.pet_access = {}
+
+    def keeps_indoors(self, pet_id):
+        """True if the owner set this pet to 'Keep indoors' on the web page."""
+        return self.pet_access.get(pet_id) == "indoor_only"
 
     # ---------- called from Thy's control loop: must be instant
     def put(self, ev):
@@ -123,6 +138,17 @@ class CloudBridge:
                 return False, self._lock_word(), "there is no fault to clear"
             self.door.acknowledge_fault()
             return True, "fault acknowledged; relocks once both beams are clear", ""
+        if name == "setPetAccess":
+            pet_id, access = str(payload.get("pet_id") or ""), payload.get("access")
+            if not pet_id or access not in ("indoor_only", "outdoor_allowed"):
+                return False, self._lock_word(), "bad pet access setting"
+            self.pet_access[pet_id] = access
+            try:
+                DATA_DIR.mkdir(exist_ok=True)
+                ACCESS_FILE.write_text(json.dumps(self.pet_access))
+            except OSError:
+                log.exception("could not save pet access; it is kept until restart")
+            return True, self._lock_word(), ""
         return False, self._lock_word(), "unknown command"
 
     def state(self):

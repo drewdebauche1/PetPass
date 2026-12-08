@@ -12,6 +12,7 @@ class FakeLatch:
         self.flap = "closed"
         self.global_lock = False
         self.relock_at = 0.0
+        self.pet_access = {}          # pet_id -> "indoor_only" | "outdoor_allowed"
 
     def handle(self, name, payload):
         if name == "lock":
@@ -25,6 +26,8 @@ class FakeLatch:
             self.global_lock = bool(payload.get("on"))
             if self.global_lock:
                 self.lock, self.relock_at = "locked", 0.0
+        elif name == "setPetAccess":
+            self.pet_access[str(payload.get("pet_id"))] = payload.get("access")
         return True, self.lock, ""
 
     def state(self):

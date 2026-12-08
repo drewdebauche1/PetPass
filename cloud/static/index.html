@@ -4,49 +4,180 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PetPass</title>
+<!-- Heading font. If it cannot load (no internet), the page falls back to the system font. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap" rel="stylesheet">
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 16px; color: #222; }
-  header { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; padding: 12px; border: 1px solid #ddd; border-radius: 8px; }
-  .dot { width: 12px; height: 12px; border-radius: 50%; background: #bbb; display: inline-block; }
-  .on { background: #2a9d4b; } .off { background: #d33; }
-  .buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
-  button { padding: 10px 14px; font-size: 15px; border: 1px solid #888; border-radius: 6px; background: #f5f5f5; cursor: pointer; }
-  button:disabled { opacity: .5; cursor: wait; }
-  #msg { min-height: 1.3em; color: #444; }
-  table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  th, td { padding: 6px; border-bottom: 1px solid #eee; text-align: left; }
-  tr.ev { cursor: pointer; } tr.ev:hover { background: #f7f7f7; }
-  tr.uncertain { background: #fff6cc; }
-  tr.fault { background: #fbebeb; }
-  #snap { max-width: 100%; margin-top: 12px; border-radius: 6px; }
+  :root {
+    --ink: #1c2b36;        /* text */
+    --soft: #5d6b75;       /* secondary text */
+    --mist: #edf1ef;       /* page background */
+    --card: #ffffff;
+    --line: #d7dfdb;
+    --indoor: #c97a12;     /* lamp amber: the pet is inside */
+    --indoor-tint: #fbeed6;
+    --outdoor: #23805e;    /* garden green: the pet is outside */
+    --outdoor-tint: #dcf0e7;
+    --unknown: #8a959d;
+    --alert: #b93a27;
+    --alert-tint: #fbe5e0;
+    --review-tint: #fff4c9;
+    --display: "Fredoka", ui-rounded, "Segoe UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--mist); color: var(--ink);
+         font: 16px/1.45 system-ui, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 20px 16px 48px; }
+  h1, h2, .pet-name, .door-state { font-family: var(--display); font-weight: 600; margin: 0; }
+  h1 { font-size: 1.7rem; letter-spacing: -.01em; }
+  h2 { font-size: 1.25rem; margin: 34px 0 12px; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:disabled { opacity: .55; cursor: wait; }
+  :focus-visible { outline: 3px solid #2f6fb3; outline-offset: 2px; }
+
+  /* ---------- top bar */
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 16px; }
+  .top .grow { flex: 1; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px;
+          background: var(--card); border: 1px solid var(--line); font-weight: 600; font-size: .92rem; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--unknown); }
+  .dot.on { background: var(--outdoor); } .dot.off { background: var(--alert); }
+  .age { color: var(--soft); font-size: .9rem; }
+
+  /* ---------- door panel */
+  .door { background: var(--ink); color: #fff; border-radius: 18px; padding: 20px;
+          display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: center; }
+  .door.fault { background: var(--alert); }
+  .door-icon { grid-row: span 2; width: 64px; height: 72px; }
+  .door-icon .frame { fill: none; stroke: #fff; stroke-width: 4; opacity: .55; }
+  .door-icon .flap { fill: #fff; transform-origin: 32px 30px; transition: transform .35s ease; }
+  .door.open .door-icon .flap { transform: skewX(-14deg) scaleY(.82); }
+  .door-state { font-size: 1.55rem; line-height: 1.2; }
+  .door-note { color: #c9d4da; font-size: .95rem; }
+  .door.fault .door-note { color: #ffe1da; }
+  .controls { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 12px; }
+  .btn { padding: 10px 16px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,.45);
+         background: transparent; color: #fff; font-weight: 600; }
+  .btn:hover:not(:disabled) { background: rgba(255,255,255,.12); }
+  .btn.main { background: #fff; color: var(--ink); border-color: #fff; }
+  .btn.main:hover:not(:disabled) { background: #e8eef0; }
+  .switch { display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; color: #fff;
+            font-weight: 600; padding: 8px 4px; margin-left: auto; }
+  .switch .track { width: 46px; height: 26px; border-radius: 999px; background: rgba(255,255,255,.28);
+                   position: relative; transition: background .2s; }
+  .switch .track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px;
+                          border-radius: 50%; background: #fff; transition: transform .2s; }
+  .switch[aria-checked="true"] .track { background: var(--indoor); }
+  .switch[aria-checked="true"] .track::after { transform: translateX(20px); }
+  #msg { grid-column: 1 / -1; min-height: 1.4em; font-size: .95rem; color: #dfe7ea; }
+
+  /* ---------- pets */
+  .pets { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+  .pet { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+  .pet-head { display: flex; align-items: center; gap: 14px; }
+  .avatar { flex: none; width: 76px; height: 76px; border-radius: 50%; padding: 3px;
+            border: 4px solid var(--unknown); background: var(--card); }
+  .avatar.indoor { border-color: var(--indoor); }
+  .avatar.outdoor { border-color: var(--outdoor); }
+  .avatar.unknown { border-style: dashed; }
+  .avatar > * { width: 100%; height: 100%; border-radius: 50%; display: grid; place-items: center; }
+  .avatar img { object-fit: cover; }
+  .avatar .initial { font-family: var(--display); font-size: 1.9rem; color: #fff; }
+  .pet-name { font-size: 1.4rem; line-height: 1.15; overflow-wrap: anywhere; }
+  .where { display: inline-block; margin-top: 5px; padding: 2px 10px; border-radius: 999px;
+           font-weight: 600; font-size: .9rem; background: #e7ebee; color: #4c5962; }
+  .where.indoor { background: var(--indoor-tint); color: #8a5208; }
+  .where.outdoor { background: var(--outdoor-tint); color: #185d44; }
+  .since { color: var(--soft); font-size: .88rem; margin-top: 3px; }
+
+  fieldset.access { border: 0; padding: 0; margin: 16px 0 0; }
+  .access legend { padding: 0; font-weight: 600; font-size: .9rem; margin-bottom: 6px; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; background: var(--mist); border-radius: 12px; padding: 4px; gap: 4px; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg label { text-align: center; padding: 8px 6px; border-radius: 9px; font-weight: 600; font-size: .93rem;
+               color: var(--soft); cursor: pointer; }
+  .seg input:checked + label { background: var(--card); color: var(--ink); box-shadow: 0 1px 3px rgba(28,43,54,.18); }
+  .seg input[value="indoor_only"]:checked + label { color: #8a5208; }
+  .seg input[value="outdoor_allowed"]:checked + label { color: #185d44; }
+  .seg input:focus-visible + label { outline: 3px solid #2f6fb3; outline-offset: 1px; }
+  .seg input:disabled + label { opacity: .6; cursor: wait; }
+  .access-note { min-height: 1.3em; margin-top: 6px; font-size: .86rem; color: var(--soft); }
+
+  .recent { list-style: none; margin: 10px 0 0; padding: 10px 0 0; border-top: 1px solid var(--line); }
+  .recent li { display: flex; align-items: center; gap: 10px; padding: 4px 0; font-size: .93rem; }
+  .recent time, .feed time { margin-left: auto; color: var(--soft); white-space: nowrap; font-size: .88rem; }
+  .mark { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--unknown); }
+  .mark.indoor { background: var(--indoor); } .mark.outdoor { background: var(--outdoor); }
+  .mark.fault { background: var(--alert); border-radius: 2px; }
+  .empty { color: var(--soft); background: var(--card); border: 1px dashed var(--line); border-radius: 18px; padding: 18px; }
+
+  /* ---------- activity */
+  .feed { list-style: none; margin: 0; padding: 4px 0; background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+  .feed li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; padding: 10px 16px; border-bottom: 1px solid var(--mist); }
+  .feed li:last-child { border-bottom: 0; }
+  .feed li.review { background: var(--review-tint); }
+  .feed li.fault { background: var(--alert-tint); }
+  .feed .who { font-weight: 600; }
+  .feed .conf { color: var(--soft); font-size: .85rem; }
+  .small { padding: 5px 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); font-size: .88rem; font-weight: 600; }
+  .small:hover:not(:disabled) { background: var(--mist); }
+  .small.go { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  dialog { border: 0; border-radius: 16px; padding: 14px; max-width: min(92vw, 680px); }
+  dialog::backdrop { background: rgba(28,43,54,.55); }
+  dialog img { display: block; max-width: 100%; border-radius: 10px; }
+  dialog p { margin: 0 0 10px; font-weight: 600; }
+  dialog form { margin-top: 10px; text-align: right; }
+
+  @media (max-width: 520px) {
+    .door { grid-template-columns: 1fr; } .door-icon { display: none; }
+    .switch { margin-left: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-<h2>PetPass</h2>
+<div class="wrap">
 
-<header>
-  <span><span class="dot" id="dot"></span> <strong id="online">Loading…</strong></span>
-  <span>Lock: <strong id="lock">–</strong></span>
-  <span>Door: <strong id="doorstate">–</strong></span>
-  <span id="age"></span>
-</header>
+  <div class="top">
+    <h1>PetPass</h1>
+    <span class="grow"></span>
+    <span class="age" id="age"></span>
+    <span class="pill"><span class="dot" id="dot"></span><span id="online">Loading…</span></span>
+  </div>
 
-<div class="buttons">
-  <button data-name="lock">Lock</button>
-  <button data-name="unlockTemporary">Unlock 10 s</button>
-  <button data-name="setGlobalLock" data-on="true">Global lock ON</button>
-  <button data-name="setGlobalLock" data-on="false">Global lock OFF</button>
-  <button data-name="clearFault">Clear fault</button>
+  <section class="door" id="door" aria-label="Door">
+    <svg class="door-icon" viewBox="0 0 64 72" aria-hidden="true">
+      <rect class="frame" x="6" y="4" width="52" height="64" rx="8"/>
+      <rect class="flap" x="16" y="30" width="32" height="30" rx="5"/>
+    </svg>
+    <div class="door-state" id="doorstate">Checking the door…</div>
+    <div class="door-note" id="doornote"></div>
+    <div class="controls">
+      <button class="btn main" data-name="unlockTemporary">Unlock for 10 s</button>
+      <button class="btn" data-name="lock">Lock</button>
+      <button class="btn" data-name="clearFault" id="clearfault" hidden>Clear fault</button>
+      <button class="switch" id="globallock" role="switch" aria-checked="false">
+        <span class="track"></span><span>Lock for all pets</span>
+      </button>
+    </div>
+    <div id="msg" role="status"></div>
+  </section>
+
+  <h2>Pets</h2>
+  <div class="pets" id="pets"><p class="empty">Loading pets…</p></div>
+
+  <h2>Door activity</h2>
+  <ul class="feed" id="events"><li>Loading…</li></ul>
+
 </div>
-<div id="msg"></div>
 
-<h3>Recent events</h3>
-<table>
-  <thead><tr><th>Time (UTC)</th><th>Pet</th><th>Dir</th><th>Result</th><th>Conf.</th><th></th></tr></thead>
-  <tbody id="events"></tbody>
-</table>
-<p id="snapnote"></p>
-<img id="snap" alt="Snapshot" hidden>
+<dialog id="snapdialog">
+  <p id="snaptitle"></p>
+  <img id="snap" alt="Camera snapshot">
+  <form method="dialog"><button class="small">Close</button></form>
+</dialog>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -57,81 +188,96 @@ async function getJSON(url) {
   return r.json();
 }
 
+// Small helper: el("span", {className: "x"}, "text", child...). Text always goes in as text, never as HTML.
+function el(tag, props, ...children) {
+  const node = Object.assign(document.createElement(tag), props || {});
+  for (const c of children) if (c != null) node.append(c);
+  return node;
+}
+
+// ---------------------------------------------------------------- wording
 // What each door state means, in plain words
 const DOOR_TEXT = {
   LOCKED: "Closed and locked",
   UNLOCKED: "Unlocked, waiting for the pet",
-  PASSAGE: "Pet passing through",
+  PASSAGE: "A pet is passing through",
   WAIT_CLOSE: "Waiting for the flap to close",
-  FAULT: "FAULT"
+  FAULT: "Door fault"
 };
 // What to say when a command succeeds
 const DONE_TEXT = {
-  lock: "Lock: door is locked",
-  unlockTemporary: "Unlocked: the door relocks after the pet passes or after 10 s",
-  setGlobalLock: null,   // filled in below, depends on ON/OFF
-  clearFault: "Fault cleared: the door relocks once both beams are clear"
+  lock: "Locked.",
+  unlockTemporary: "Unlocked. The door relocks after the pet passes or after 10 s.",
+  clearFault: "Fault cleared. The door relocks once both beams are clear."
 };
+const WHERE_TEXT = { indoor: "Indoors", outdoor: "Outdoors", unknown: "Location unknown" };
 
+// Same rule as side() in function_app.py
+function side(r) {
+  for (const v of [r.location, r.direction]) {
+    const t = String(v || "").toLowerCase();
+    if (/^(in|en)/.test(t)) return "indoor";
+    if (/^(out|ex)/.test(t)) return "outdoor";
+  }
+  return "unknown";
+}
 // Rows that need an owner's decision. Match these to the field values in MS2 Section 9.
 function isUncertain(r) {
   return r.decision === "review" || r.result === "uncertain";
 }
+// A crossing that did not finish (the result words come from the door's state machine)
+function notCrossed(r) {
+  return /den|reject|block|timeout|timed|fail|abort|uncertain|no_?pass/i.test(String(r.result || ""));
+}
+function crossingText(r) {
+  if (isUncertain(r)) return "Not sure which pet this is. The door stayed locked.";
+  if (notCrossed(r)) return "Did not cross (" + r.result + ")";
+  const s = side(r);
+  if (s === "indoor") return "Came inside";
+  if (s === "outdoor") return "Went outside";
+  return r.result || "Seen at the door";
+}
+
+function when(ts) {
+  if (!ts) return "";
+  const text = String(ts);
+  const d = new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(text) ? text : text + "Z");   // the door sends UTC
+  if (isNaN(d)) return text;
+  const time = d.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+  if (d.toDateString() === new Date().toDateString()) return time;
+  return d.toLocaleDateString([], { month: "short", day: "numeric" }) + ", " + time;
+}
+
+// ---------------------------------------------------------------- door status
+let globalLock = false;
 
 async function loadStatus() {
   try {
     const s = await getJSON("/api/status");
     $("dot").className = "dot " + (s.online ? "on" : "off");
     $("online").textContent = s.online ? "Online" : "Offline";
-    $("lock").textContent = s.lock ?? "–";
-    $("doorstate").textContent = (DOOR_TEXT[s.door_state] || s.door_state || s.flap || "–") + (s.fault_code ? " (" + s.fault_code + ")" : "") + (s.global_lock ? " · global lock ON" : "");
-    $("age").textContent = s.age_s != null ? `last update ${s.age_s} s ago` : (s.reason || "");
+    $("age").textContent = s.age_s != null ? "Updated " + agoText(s.age_s) : "";
+    const state = s.door_state || "";
+    $("doorstate").textContent = DOOR_TEXT[state] || state || (s.lock ? "Door " + s.lock : "No status from the door yet");
+    const notes = [];
+    if (s.fault_code) notes.push("Fault: " + s.fault_code + ". Check the sensor or latch, then clear the fault.");
+    if (s.global_lock) notes.push("Locked for all pets: the door will not open for any pet.");
+    if (!s.online && s.age_s != null) notes.push("The door is offline. It keeps working on its own; this page shows the last update.");
+    if (!notes.length && s.reason) notes.push(s.reason);
+    $("doornote").textContent = notes.join(" ");
+    $("door").className = "door" + (state === "FAULT" ? " fault" : "") + (["UNLOCKED", "PASSAGE", "WAIT_CLOSE"].includes(state) ? " open" : "");
+    $("clearfault").hidden = state !== "FAULT";
+    globalLock = !!s.global_lock;
+    $("globallock").setAttribute("aria-checked", String(globalLock));
   } catch (e) {
+    $("dot").className = "dot off";
     $("online").textContent = "Page error (" + e.message + ")";
   }
 }
-
-async function loadEvents() {
-  try {
-    const rows = await getJSON("/api/events");
-    const tbody = $("events");
-    tbody.innerHTML = "";
-    for (const r of rows) {
-      const tr = document.createElement("tr");
-      tr.className = "ev" + (isUncertain(r) ? " uncertain" : "") + (r.kind === "fault" ? " fault" : "");
-      const cells = [
-        (r.ts || "").replace("T", " ").replace("Z", ""),
-        r.pet_id, r.direction, r.kind === "fault" ? "FAULT " + (r.code || "") : (r.result || r.decision),
-        r.confidence != null ? Number(r.confidence).toFixed(2) : ""
-      ];
-      for (const c of cells) {
-        const td = document.createElement("td");
-        td.textContent = c ?? "";          // textContent: data is shown as text, never run as code
-        tr.appendChild(td);
-      }
-      const action = document.createElement("td");
-      if (isUncertain(r)) {
-        const b = document.createElement("button");
-        b.textContent = "Approve unlock";
-        b.onclick = ev => { ev.stopPropagation(); sendCommand("unlockTemporary", {}, b); };
-        action.appendChild(b);
-      }
-      tr.appendChild(action);
-      tr.onclick = () => showSnapshot(r);
-      tbody.appendChild(tr);
-    }
-  } catch (e) { /* the status bar already shows page errors */ }
-}
-
-function showSnapshot(r) {
-  if (!r.snapshot_blob) {
-    $("snap").hidden = true;
-    $("snapnote").textContent = "No snapshot for this event.";
-    return;
-  }
-  $("snapnote").textContent = "";
-  $("snap").src = "/api/snapshot/" + encodeURI(r.snapshot_blob);   // encodeURI keeps the "/"
-  $("snap").hidden = false;
+function agoText(seconds) {
+  if (seconds < 60) return seconds + " s ago";
+  if (seconds < 3600) return Math.round(seconds / 60) + " min ago";
+  return Math.round(seconds / 3600) + " h ago";
 }
 
 async function sendCommand(name, payload, button) {
@@ -146,13 +292,13 @@ async function sendCommand(name, payload, button) {
     const j = await r.json();
     if (j.status === 200) {
       $("msg").textContent = name === "setGlobalLock"
-        ? "Global lock is now " + (payload.on ? "ON: remote and pet unlocks are blocked" : "OFF: pets can use the door again")
-        : (DONE_TEXT[name] || "Done");
+        ? (payload.on ? "Locked for all pets. Remote and pet unlocks are blocked." : "Lock for all pets is off. Pets can use the door again.")
+        : (DONE_TEXT[name] || "Done.");
     } else {
-      $("msg").textContent = "Refused: " + ((j.reply && j.reply.reason) || ("status " + j.status));
+      $("msg").textContent = "Not done: " + ((j.reply && j.reply.reason) || ("status " + j.status)) + ".";
     }
   } catch (e) {
-    $("msg").textContent = "Error: " + e.message;
+    $("msg").textContent = "Could not send: " + e.message;
   } finally {
     button.disabled = false;
     loadStatus();
@@ -160,15 +306,162 @@ async function sendCommand(name, payload, button) {
 }
 
 document.querySelectorAll("button[data-name]").forEach(b => {
-  b.onclick = () => {
-    const payload = b.dataset.on ? { on: b.dataset.on === "true" } : {};
-    sendCommand(b.dataset.name, payload, b);
-  };
+  b.onclick = () => sendCommand(b.dataset.name, {}, b);
 });
+$("globallock").onclick = () => sendCommand("setGlobalLock", { on: !globalLock }, $("globallock"));
 
-loadStatus(); loadEvents();
-setInterval(loadStatus, 2000);   // status every 2 s, so the bar follows the door as it opens and closes
+// ---------------------------------------------------------------- pets
+let petNames = {};          // pet_id -> display name, also used by the activity list
+let lastPets = "";          // redraw only when something changed, so the page does not flicker
+let saving = 0;             // while an access setting is being saved, do not redraw the cards
+const AVATAR_COLORS = ["#5b7fa6", "#a0627e", "#6d8f4e", "#8a6fb0", "#b0793a", "#3f8c8c"];
+
+function avatar(p) {
+  const ring = el("div", { className: "avatar " + p.location });
+  const letter = () => {
+    let n = 0;
+    for (const ch of p.pet_id) n += ch.charCodeAt(0);
+    const initial = el("div", { className: "initial" }, (p.name || "?").trim().charAt(0).toUpperCase());
+    initial.style.background = AVATAR_COLORS[n % AVATAR_COLORS.length];
+    return initial;
+  };
+  if (p.photo) {
+    const img = el("img", { alt: "", src: "/api/snapshot/" + encodeURI(p.photo) });
+    img.onerror = () => img.replaceWith(letter());     // no picture yet: show the first letter
+    ring.append(img);
+  } else {
+    ring.append(letter());
+  }
+  return ring;
+}
+
+function accessControl(p) {
+  const note = el("div", { className: "access-note", role: "status" });
+  const seg = el("div", { className: "seg" });
+  const options = [["indoor_only", "Keep indoors"], ["outdoor_allowed", "Allow outdoors"]];
+  for (const [value, text] of options) {
+    const id = "access-" + p.pet_id + "-" + value;
+    const input = el("input", { type: "radio", name: "access-" + p.pet_id, id, value, checked: p.access === value });
+    input.onchange = () => saveAccess(p, value, seg, note);
+    seg.append(input, el("label", { htmlFor: id }, text));
+  }
+  return el("fieldset", { className: "access" }, el("legend", null, "Outdoor access"), seg, note);
+}
+
+async function saveAccess(p, value, seg, note) {
+  const inputs = seg.querySelectorAll("input");
+  inputs.forEach(i => i.disabled = true);
+  note.textContent = "Saving…";
+  saving++;
+  try {
+    const r = await fetch("/api/pets", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ pet_id: p.pet_id, access: value })
+    });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json();
+    const what = value === "indoor_only" ? p.name + " stays indoors." : p.name + " may go outdoors.";
+    note.textContent = j.door_status === 200
+      ? "Saved. " + what
+      : "Saved here, but the door did not confirm it. Save again when the door is online.";
+    p.access = value;
+    lastPets = "";
+  } catch (e) {
+    note.textContent = "Not saved (" + e.message + "). Try again.";
+    inputs.forEach(i => i.checked = i.value === p.access);     // put the old choice back
+  } finally {
+    inputs.forEach(i => i.disabled = false);
+    setTimeout(() => saving--, 4000);                          // keep the note readable for a moment
+  }
+}
+
+function petCard(p) {
+  const recent = el("ul", { className: "recent" });
+  if (!p.recent.length) recent.append(el("li", null, "No crossings yet."));
+  for (const r of p.recent) {
+    recent.append(el("li", null,
+      el("span", { className: "mark " + (notCrossed(r) ? "" : r.location) }),
+      crossingText(r), el("time", null, when(r.ts))));
+  }
+  return el("article", { className: "pet" },
+    el("div", { className: "pet-head" },
+      avatar(p),
+      el("div", null,
+        el("div", { className: "pet-name" }, p.name),
+        el("span", { className: "where " + p.location }, WHERE_TEXT[p.location]),
+        el("div", { className: "since" }, p.last_seen ? "Last seen " + when(p.last_seen) : "Not seen at the door yet"))),
+    accessControl(p),
+    recent);
+}
+
+async function loadPets() {
+  if (saving > 0) return;
+  try {
+    const pets = await getJSON("/api/pets");
+    petNames = Object.fromEntries(pets.map(p => [p.pet_id, p.name]));
+    const now = JSON.stringify(pets);
+    if (now === lastPets) return;
+    lastPets = now;
+    const box = $("pets");
+    box.replaceChildren(...(pets.length ? pets.map(petCard)
+      : [el("p", { className: "empty" }, "No pets yet. A pet shows up here the first time the door recognizes it.")]));
+  } catch (e) {
+    if (!lastPets) $("pets").replaceChildren(el("p", { className: "empty" }, "Could not load pets (" + e.message + ")."));
+  }
+}
+
+// ---------------------------------------------------------------- door activity
+let lastEvents = "";
+
+function whoText(r) {
+  if (r.kind === "fault") return "Door";
+  if (r.pet_id === "remote-unlock") return "Remote unlock";
+  if (!r.pet_id || r.pet_id === "unknown") return "Unknown animal";
+  return petNames[r.pet_id] || r.pet_id;
+}
+
+async function loadEvents() {
+  try {
+    const rows = await getJSON("/api/events");
+    const now = JSON.stringify(rows) + JSON.stringify(petNames);
+    if (now === lastEvents) return;
+    lastEvents = now;
+    const items = rows.map(r => {
+      const fault = r.kind === "fault";
+      const li = el("li", { className: fault ? "fault" : (isUncertain(r) ? "review" : "") },
+        el("span", { className: "mark " + (fault ? "fault" : (notCrossed(r) ? "" : side(r))) }),
+        el("span", { className: "who" }, whoText(r)),
+        el("span", null, fault ? "Fault" + (r.code ? ": " + r.code : "") : crossingText(r)),
+        r.confidence != null && !fault && r.pet_id !== "remote-unlock"
+          ? el("span", { className: "conf" }, Math.round(Number(r.confidence) * 100) + "% sure") : null);
+      if (isUncertain(r)) {
+        const b = el("button", { className: "small go" }, "Approve unlock");
+        b.onclick = () => sendCommand("unlockTemporary", {}, b);
+        li.append(b);
+      }
+      if (r.snapshot_blob) {
+        const b = el("button", { className: "small" }, "View photo");
+        b.onclick = () => showSnapshot(r);
+        li.append(b);
+      }
+      li.append(el("time", null, when(r.ts || r.received)));
+      return li;
+    });
+    $("events").replaceChildren(...(items.length ? items : [el("li", null, "Nothing has happened at the door yet.")]));
+  } catch (e) { /* the status pill already shows page errors */ }
+}
+
+function showSnapshot(r) {
+  $("snaptitle").textContent = whoText(r) + ", " + when(r.ts || r.received);
+  $("snap").src = "/api/snapshot/" + encodeURI(r.snapshot_blob);   // encodeURI keeps the "/"
+  $("snapdialog").showModal();
+}
+
+loadStatus(); loadPets().then(loadEvents);
+setInterval(loadStatus, 2000);   // status every 2 s, so the panel follows the door as it opens and closes
 setInterval(loadEvents, 3000);   // events every 3 s, to meet the 10 s target
+setInterval(loadPets, 5000);     // pet locations every 5 s
 </script>
 </body>
 </html>

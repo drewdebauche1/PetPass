@@ -1,9 +1,9 @@
 import azure.functions as func
-import base64, hashlib, hmac, json, logging, os, time
+import base64, hashlib, hmac, json, logging, os, re, time
 import urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from azure.core.exceptions import ResourceNotFoundError
+from azure.core.exceptions import ResourceExistsError, ResourceNotFoundError
 from azure.data.tables import TableClient, UpdateMode
 from azure.storage.blob import BlobSasPermissions, generate_blob_sas
 
@@ -11,6 +11,7 @@ app = func.FunctionApp()
 DEV = "petpass-01"
 events = TableClient.from_connection_string(os.environ["STORAGE_CONN"], "Events")
 commands = TableClient.from_connection_string(os.environ["STORAGE_CONN"], "Commands")
+pets = TableClient.from_connection_string(os.environ["STORAGE_CONN"], "Pets")   # created on first save
 PAGE = Path(__file__).parent / "static" / "index.html"
 
 
@@ -54,6 +55,11 @@ PAYLOADS = {
     "setGlobalLock": lambda p: {"on": bool(p.get("on"))},
     "clearFault": lambda p: {},
 }
+
+# Pet profiles
+ACCESS = ("outdoor_allowed", "indoor_only")          # default is outdoor_allowed
+NOT_A_PET = ("", "unknown", "remote-unlock")         # pet_id values that are not a real pet
+PET_ID = re.compile(r"^[A-Za-z0-9 _.-]{1,40}$")      # also keeps it a valid table RowKey
 
 def setting(name):
     value = os.environ.get(name, "")
@@ -126,9 +132,90 @@ def status(req: func.HttpRequest) -> func.HttpResponse:
 def recent(req: func.HttpRequest) -> func.HttpResponse:
     if not is_owner(req):
         return forbidden()
-    rows = [dict(r) for r in events.query_entities(f"PartitionKey eq '{DEV}' and RowKey ne '_status'")]
+    rows = all_events()
     rows.sort(key=lambda r: str(r.get("received", "")), reverse=True)
     return as_json(rows[:20])
+
+def all_events():
+    return [dict(r) for r in events.query_entities(f"PartitionKey eq '{DEV}' and RowKey ne '_status'")]
+
+def side(row):
+    """Where the pet is after this event: 'indoor', 'outdoor' or 'unknown'.
+    Uses the door's own location when it sent one, otherwise the direction of the crossing."""
+    for value in (row.get("location"), row.get("direction")):
+        text = str(value or "").lower()
+        if text.startswith(("in", "en")):         # inside, indoor, in, enter, entry
+            return "indoor"
+        if text.startswith(("out", "ex")):        # outside, outdoor, out, exit
+            return "outdoor"
+    return "unknown"
+
+def saved_pets():
+    try:
+        return {p["RowKey"]: dict(p) for p in pets.query_entities(f"PartitionKey eq '{DEV}'")}
+    except ResourceNotFoundError:                 # Pets table not created yet: nothing saved
+        return {}
+
+@app.route(route="pets", methods=["GET"], auth_level=ANON)
+def pet_list(req: func.HttpRequest) -> func.HttpResponse:
+    """One profile per pet: its access setting, where it is now, and its last crossings."""
+    if not is_owner(req):
+        return forbidden()
+    saved = saved_pets()
+    history = {}                                  # pet_id -> its events, newest first
+    rows = all_events()
+    rows.sort(key=lambda r: str(r.get("ts") or r.get("received", "")), reverse=True)
+    for r in rows:
+        pet_id = str(r.get("pet_id") or "")
+        if pet_id not in NOT_A_PET and r.get("kind") != "fault":
+            history.setdefault(pet_id, []).append(r)
+    out = []
+    for pet_id in sorted(set(saved) | set(history), key=str.lower):
+        mine = history.get(pet_id, [])
+        profile = saved.get(pet_id, {})
+        access = profile.get("access")
+        out.append({
+            "pet_id": pet_id,
+            "name": profile.get("name") or pet_id.replace("_", " ").replace("-", " ").title(),
+            "access": access if access in ACCESS else "outdoor_allowed",
+            "location": side(mine[0]) if mine else "unknown",
+            "last_seen": (mine[0].get("ts") or mine[0].get("received")) if mine else None,
+            "photo": next((r["snapshot_blob"] for r in mine if r.get("snapshot_blob")), None),
+            "recent": [{"ts": r.get("ts") or r.get("received"), "direction": r.get("direction"),
+                        "result": r.get("result") or r.get("decision"), "location": side(r),
+                        "snapshot_blob": r.get("snapshot_blob")} for r in mine[:5]],
+        })
+    return as_json(out)
+
+@app.route(route="pets", methods=["POST"], auth_level=ANON)
+def pet_save(req: func.HttpRequest) -> func.HttpResponse:
+    """Save a pet's access setting, then tell the door. The setting is kept even if the door is offline."""
+    if not is_owner(req):
+        return forbidden()
+    try:
+        body = req.get_json() or {}
+    except ValueError:
+        body = {}
+    pet_id, access = str(body.get("pet_id") or ""), body.get("access")
+    if not PET_ID.match(pet_id) or pet_id in NOT_A_PET or access not in ACCESS:
+        return func.HttpResponse("Bad pet or access value", status_code=400)
+    row = {"PartitionKey": DEV, "RowKey": pet_id, "access": access}
+    try:
+        pets.upsert_entity(row, mode=UpdateMode.MERGE)
+    except ResourceNotFoundError:                 # first save ever: make the table, then save
+        try:
+            pets.create_table()
+        except ResourceExistsError:
+            pass
+        pets.upsert_entity(row, mode=UpdateMode.MERGE)
+    payload = {"pet_id": pet_id, "access": access}
+    result = call_door("setPetAccess", payload)
+    commands.create_entity({
+        "PartitionKey": DEV, "RowKey": f"{9999999999 - int(time.time())}-{os.urandom(2).hex()}",
+        "user": req.headers.get("X-MS-CLIENT-PRINCIPAL-NAME", "local"), "name": "setPetAccess",
+        "payload": json.dumps(payload), "status": result["status"],
+        "reply": json.dumps(result["reply"])})
+    return as_json({"saved": True, "access": access, "door_status": result["status"]})
 
 @app.route(route="snapshot/{*blob}", methods=["GET"], auth_level=ANON)
 def snapshot(req: func.HttpRequest) -> func.HttpResponse:
