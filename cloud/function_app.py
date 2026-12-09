@@ -59,6 +59,14 @@ PAYLOADS = {
 # Pet profiles
 ACCESS = ("outdoor_allowed", "indoor_only")          # default is outdoor_allowed
 NOT_A_PET = ("", "unknown", "remote-unlock")         # pet_id values that are not a real pet
+TEST_PETS = ("test-cat",)                            # made-up events from run_cloud.py --test-events and fake_pi.py
+# What the model calls an animal that is not one of the owner's pets. Keep this the same as
+# STRAY_LABELS in edge/door_bridge.py and in static/index.html.
+STRAY_LABELS = ("raccoon", "racoon", "stray", "opossum", "possum", "skunk", "squirrel", "fox", "coyote")
+
+def is_stray(row):
+    label = str(row.get("pet_id") or "").lower()
+    return row.get("kind") == "stray" or label in STRAY_LABELS or label.startswith("stray")
 PET_ID = re.compile(r"^[A-Za-z0-9 _.-]{1,40}$")      # also keeps it a valid table RowKey
 
 def setting(name):
@@ -137,7 +145,8 @@ def recent(req: func.HttpRequest) -> func.HttpResponse:
     return as_json(rows[:20])
 
 def all_events():
-    return [dict(r) for r in events.query_entities(f"PartitionKey eq '{DEV}' and RowKey ne '_status'")]
+    rows = [dict(r) for r in events.query_entities(f"PartitionKey eq '{DEV}' and RowKey ne '_status'")]
+    return [r for r in rows if r.get("pet_id") not in TEST_PETS]      # test events are never shown
 
 def side(row):
     """Where the pet is after this event: 'indoor', 'outdoor' or 'unknown'.
@@ -167,10 +176,10 @@ def pet_list(req: func.HttpRequest) -> func.HttpResponse:
     rows.sort(key=lambda r: str(r.get("ts") or r.get("received", "")), reverse=True)
     for r in rows:
         pet_id = str(r.get("pet_id") or "")
-        if pet_id not in NOT_A_PET and r.get("kind") != "fault":
+        if pet_id not in NOT_A_PET and r.get("kind") != "fault" and not is_stray(r):
             history.setdefault(pet_id, []).append(r)
     out = []
-    for pet_id in sorted(set(saved) | set(history), key=str.lower):
+    for pet_id in sorted((set(saved) | set(history)) - set(TEST_PETS), key=str.lower):
         mine = history.get(pet_id, [])
         profile = saved.get(pet_id, {})
         access = profile.get("access")
@@ -197,7 +206,8 @@ def pet_save(req: func.HttpRequest) -> func.HttpResponse:
     except ValueError:
         body = {}
     pet_id, access = str(body.get("pet_id") or ""), body.get("access")
-    if not PET_ID.match(pet_id) or pet_id in NOT_A_PET or access not in ACCESS:
+    if (not PET_ID.match(pet_id) or pet_id in NOT_A_PET or is_stray({"pet_id": pet_id})
+            or access not in ACCESS):
         return func.HttpResponse("Bad pet or access value", status_code=400)
     row = {"PartitionKey": DEV, "RowKey": pet_id, "access": access}
     try:

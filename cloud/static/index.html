@@ -45,6 +45,15 @@
   .dot.on { background: var(--outdoor); } .dot.off { background: var(--alert); }
   .age { color: var(--soft); font-size: .9rem; }
 
+  /* ---------- stray animal warning */
+  .stray { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-bottom: 14px; padding: 14px 18px;
+           border-radius: 18px; background: #ffd54a; color: #3a2a00; border: 2px solid #8a6500; }
+  .stray[hidden] { display: none; }
+  .stray svg { flex: none; width: 34px; height: 34px; }
+  .stray .text { flex: 1 1 240px; }
+  .stray strong { display: block; font-family: var(--display); font-size: 1.25rem; line-height: 1.2; }
+  .stray .small { border-color: #8a6500; }
+
   /* ---------- door panel */
   .door { background: var(--ink); color: #fff; border-radius: 18px; padding: 20px;
           display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: center; }
@@ -118,6 +127,8 @@
   .feed li:last-child { border-bottom: 0; }
   .feed li.review { background: var(--review-tint); }
   .feed li.fault { background: var(--alert-tint); }
+  .feed li.strayrow { background: #fff0b8; }
+  .mark.straymark { background: #8a6500; border-radius: 2px; transform: rotate(45deg); }
   .feed .who { font-weight: 600; }
   .feed .conf { color: var(--soft); font-size: .85rem; }
   .small { padding: 5px 11px; border-radius: 8px; border: 1px solid var(--line); background: var(--card); font-size: .88rem; font-weight: 600; }
@@ -145,6 +156,13 @@
     <span class="grow"></span>
     <span class="age" id="age"></span>
     <span class="pill"><span class="dot" id="dot"></span><span id="online">Loading…</span></span>
+  </div>
+
+  <div class="stray" id="stray" role="alert" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5 1.5 21h21L12 2.5Zm-1 7h2v6h-2v-6Zm0 7.5h2v2h-2v-2Z"/></svg>
+    <div class="text"><strong id="straytitle"></strong><span id="straytext"></span></div>
+    <button class="small" id="strayphoto">View photo</button>
+    <button class="small" id="straydismiss">Dismiss</button>
   </div>
 
   <section class="door" id="door" aria-label="Door">
@@ -221,6 +239,23 @@ function side(r) {
   }
   return "unknown";
 }
+// What the model calls an animal that is not one of the owner's pets.
+// Keep the same list as STRAY_LABELS in function_app.py and edge/door_bridge.py.
+const STRAY_LABELS = ["raccoon", "racoon", "stray", "opossum", "possum", "skunk", "squirrel", "fox", "coyote"];
+const STRAY_WARN_MIN = 15;      // the warning at the top stays for this many minutes
+function isStray(r) {
+  const label = String(r.pet_id || "").toLowerCase();
+  return r.kind === "stray" || STRAY_LABELS.includes(label) || label.startsWith("stray");
+}
+function strayName(r) {
+  const label = String(r.pet_id || "").replace(/[_-]/g, " ").trim();
+  if (!label || /^stray$/i.test(label)) return "Stray animal";
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}
+function toDate(ts) {
+  const text = String(ts || "");
+  return new Date(/[zZ]|[+-]\d\d:?\d\d$/.test(text) ? text : text + "Z");   // the door sends UTC
+}
 // Rows that need an owner's decision. Match these to the field values in MS2 Section 9.
 function isUncertain(r) {
   return r.decision === "review" || r.result === "uncertain";
@@ -230,6 +265,7 @@ function notCrossed(r) {
   return /den|reject|block|timeout|timed|fail|abort|uncertain|no_?pass/i.test(String(r.result || ""));
 }
 function crossingText(r) {
+  if (r.kind === "stray") return "Seen at the door";
   if (isUncertain(r)) return "Not sure which pet this is. The door stayed locked.";
   if (notCrossed(r)) return "Did not cross (" + r.result + ")";
   const s = side(r);
@@ -416,6 +452,7 @@ let lastEvents = "";
 
 function whoText(r) {
   if (r.kind === "fault") return "Door";
+  if (isStray(r)) return strayName(r) + (strayName(r) === "Stray animal" ? "" : " (stray)");
   if (r.pet_id === "remote-unlock") return "Remote unlock";
   if (!r.pet_id || r.pet_id === "unknown") return "Unknown animal";
   return petNames[r.pet_id] || r.pet_id;
@@ -424,13 +461,15 @@ function whoText(r) {
 async function loadEvents() {
   try {
     const rows = await getJSON("/api/events");
+    showStrayWarning(rows);
     const now = JSON.stringify(rows) + JSON.stringify(petNames);
     if (now === lastEvents) return;
     lastEvents = now;
     const items = rows.map(r => {
       const fault = r.kind === "fault";
-      const li = el("li", { className: fault ? "fault" : (isUncertain(r) ? "review" : "") },
-        el("span", { className: "mark " + (fault ? "fault" : (notCrossed(r) ? "" : side(r))) }),
+      const stray = isStray(r);
+      const li = el("li", { className: fault ? "fault" : (stray ? "strayrow" : (isUncertain(r) ? "review" : "")) },
+        el("span", { className: "mark " + (fault ? "fault" : (stray ? "straymark" : (notCrossed(r) ? "" : side(r)))) }),
         el("span", { className: "who" }, whoText(r)),
         el("span", null, fault ? "Fault" + (r.code ? ": " + r.code : "") : crossingText(r)),
         r.confidence != null && !fault && r.pet_id !== "remote-unlock"
@@ -450,6 +489,32 @@ async function loadEvents() {
     });
     $("events").replaceChildren(...(items.length ? items : [el("li", null, "Nothing has happened at the door yet.")]));
   } catch (e) { /* the status pill already shows page errors */ }
+}
+
+// ---------------------------------------------------------------- stray animal warning
+// Shows the newest stray sighting from the last STRAY_WARN_MIN minutes, until it is dismissed.
+let dismissed = [];
+try { dismissed = JSON.parse(localStorage.getItem("petpass-stray-dismissed") || "[]"); } catch (e) { /* no storage: fine */ }
+
+function showStrayWarning(rows) {
+  const recent = rows.find(r => isStray(r)
+    && Date.now() - toDate(r.ts || r.received) < STRAY_WARN_MIN * 60000
+    && !dismissed.includes(r.event_id || r.RowKey));
+  const box = $("stray");
+  if (!recent) { box.hidden = true; return; }
+  const crossed = recent.kind !== "stray" && !notCrossed(recent) && side(recent) !== "unknown";
+  $("straytitle").textContent = strayName(recent) + (crossed ? " went through the door" : " at the door");
+  $("straytext").textContent = "Seen " + when(recent.ts || recent.received)
+    + (recent.confidence != null ? ", " + Math.round(Number(recent.confidence) * 100) + "% sure" : "")
+    + (crossed ? ". " + crossingText(recent) + "." : ". This is not one of your pets.");
+  $("strayphoto").hidden = !recent.snapshot_blob;
+  $("strayphoto").onclick = () => showSnapshot(recent);
+  $("straydismiss").onclick = () => {
+    dismissed = dismissed.concat(recent.event_id || recent.RowKey).slice(-50);
+    try { localStorage.setItem("petpass-stray-dismissed", JSON.stringify(dismissed)); } catch (e) { /* no storage: fine */ }
+    box.hidden = true;
+  };
+  box.hidden = false;
 }
 
 function showSnapshot(r) {

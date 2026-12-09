@@ -16,6 +16,10 @@ them. After that:
                            own 10 s timeout and relocks after the passage
         setGlobalLock   -> decisions.set_global_lock(on)
         clearFault      -> door.acknowledge_fault()
+  - when the model recognizes a stray animal (a label in STRAY_LABELS, e.g. the
+    raccoon), a "stray" event with a snapshot goes to the web page, which shows a
+    warning. At most one per STRAY_EVERY seconds. This does not change what the
+    door does: classify_frame() still returns exactly what it returned before.
         setPetAccess    -> remembers "indoor_only" or "outdoor_allowed" for one pet
                            (~/petpass-data/pet_access.json). The bridge only stores it:
                            the decision code enforces it by asking
@@ -32,6 +36,7 @@ import threading
 import time
 import uuid
 from datetime import datetime, timezone
+from types import SimpleNamespace
 
 from cloud import Cloud, DATA_DIR
 from run_cloud import load_secret
@@ -45,6 +50,10 @@ UNLOCK_ARM_S = 2           # remote unlock is armed just long enough to open the
 PET_MEMORY_S = 30          # a recognition within this many seconds is attached to the crossing
 RETRY_S = 15               # wait between connection attempts while offline
 SNAP_DIR = DATA_DIR / "snapshots"
+# Labels the model gives an animal that is not one of the owner's pets. Must match the
+# model's class names; keep the same list in cloud/function_app.py and static/index.html.
+STRAY_LABELS = ("raccoon", "racoon", "stray", "opossum", "possum", "skunk", "squirrel", "fox", "coyote")
+STRAY_EVERY = 60           # seconds between stray warnings (protects the 8,000 messages/day cap)
 ACCESS_FILE = DATA_DIR / "pet_access.json"
 
 # The door states from door_state_machine.py
@@ -69,6 +78,7 @@ class CloudBridge:
         self.events = queue.Queue(maxsize=1000)
         self._last_pet = None      # (time, pet_id, confidence, frame) from the last real recognition
         self._remote_at = None     # time of the last remote unlock from the web page
+        self._stray_at = 0.0       # time of the last stray warning sent
         recognizer = getattr(decisions, "recognizer", None)
         self.model_version = (recognizer.metadata.get("model_version", "unknown")
                               if recognizer is not None else "none")
@@ -98,9 +108,24 @@ class CloudBridge:
             pet_id, confidence = original(frame)
             if pet_id is not None and frame is not None:
                 self._last_pet = (time.time(), pet_id, confidence, frame)
+            try:
+                self._warn_if_stray(pet_id, confidence, frame)
+            except Exception:                  # a warning must never disturb the door
+                log.exception("stray warning failed")
             return pet_id, confidence
 
         self.decisions.classify_frame = classify_frame
+
+    def _warn_if_stray(self, pet_id, confidence, frame):
+        label = str(pet_id or "").lower()
+        if not (label in STRAY_LABELS or label.startswith("stray")):
+            return
+        now = time.time()
+        if now - self._stray_at < STRAY_EVERY:
+            return
+        self._stray_at = now
+        self.put(SimpleNamespace(type="stray", ts=now, pet_id=str(pet_id),
+                                 confidence=confidence, frame=frame))
 
     # ---------- the latch interface used by cloud.Cloud (runs in the SDK's thread)
     def _lock_word(self):
@@ -180,6 +205,11 @@ class CloudBridge:
             msg.update(pet_id="", direction="", result="fault", decision="fault",
                        location=self.door.location or "unknown", code=ev.code or "")
             return msg, None
+        if ev.type == "stray":                 # made by _warn_if_stray, not by the door
+            msg.update(pet_id=ev.pet_id, direction="", result="stray", decision="alert",
+                       confidence=round(float(ev.confidence), 3))
+            jpeg = self._save_jpeg(event_id, ev.frame) if ev.frame is not None else None
+            return msg, jpeg
 
         msg.update(direction=ev.direction or "unknown", result=ev.result or "",
                    location=ev.location or "unknown", decision="unlock")
