@@ -16,18 +16,24 @@ them. After that:
                            own 10 s timeout and relocks after the passage
         setGlobalLock   -> decisions.set_global_lock(on)
         clearFault      -> door.acknowledge_fault()
-  - when the model recognizes a stray animal (a label in STRAY_LABELS, e.g. the
+  - when the model recognizes wildlife (model.json's wildlife_labels, e.g. the
     raccoon), a "stray" event with a snapshot goes to the web page, which shows a
-    warning. At most one per STRAY_EVERY seconds. This does not change what the
-    door does: classify_frame() still returns exactly what it returned before.
+    warning. At most one per STRAY_EVERY seconds. decision_stub.classify_frame()
+    hides the wildlife label (it answers None), so the bridge watches
+    recognizer.recognize_frame() instead; its result is passed on unchanged.
         setPetAccess    -> remembers "indoor_only" or "outdoor_allowed" for one pet or
                            for all of them (~/petpass-data/pet_access.json)
   - "Keep indoors" is enforced here, in the classify_frame() wrapper: when the model
     recognizes a pet that is set to indoor_only and that pet is not outdoors, the
-    wrapper answers "no pet recognized", so the door stays locked. A kept-indoors pet
+    wrapper answers (None, 0.0), which decide() turns into "deny_unknown", so the door
+    stays locked. Which side the pet is on comes from the camera that saw it (inner or
+    outer); without a camera side, from its last confirmed crossing. A kept-indoors pet
     that is outdoors is still recognized, so it can come back in; after that crossing
     it is indoors and the door stays locked for it. The page gets a "blocked" event,
-    at most one per pet per BLOCK_EVERY seconds.
+    at most one per pet per BLOCK_EVERY seconds. A remote unlock from the page is
+    never blocked.
+  - a fault is sent once, not on every 20 Hz tick, and an unlock that nobody used is
+    sent as a "no_passage" event.
 
 If anything here fails, it is logged and the door keeps running offline,
 exactly as before (the project's offline requirement).
@@ -53,9 +59,6 @@ UNLOCK_ARM_S = 2           # remote unlock is armed just long enough to open the
 PET_MEMORY_S = 30          # a recognition within this many seconds is attached to the crossing
 RETRY_S = 15               # wait between connection attempts while offline
 SNAP_DIR = DATA_DIR / "snapshots"
-# Labels the model gives an animal that is not one of the owner's pets. Must match the
-# model's class names; keep the same list in cloud/function_app.py and static/index.html.
-STRAY_LABELS = ("raccoon", "racoon", "stray", "opossum", "possum", "skunk", "squirrel", "fox", "coyote")
 STRAY_EVERY = 60           # seconds between stray warnings (protects the 8,000 messages/day cap)
 BLOCK_EVERY = 60           # seconds between "kept indoors" events for the same pet
 ACCESS_FILE = DATA_DIR / "pet_access.json"
@@ -85,7 +88,7 @@ def _not_crossed(result):
     # same words as notCrossed() in static/index.html
     text = str(result or "").lower().replace("no_pass", "nopass").replace("no pass", "nopass")
     return any(word in text for word in ("den", "reject", "block", "timeout", "timed", "fail",
-                                         "abort", "uncertain", "nopass", "kept"))
+                                         "abort", "uncertain", "nopass", "kept", "ambig", "retreat"))
 
 
 def _read_json(path):
@@ -119,6 +122,8 @@ class CloudBridge:
         self._last_pet = None      # (time, pet_id, confidence, frame) from the last real recognition
         self._remote_at = None     # time of the last remote unlock from the web page
         self._stray_at = 0.0       # time of the last stray warning sent
+        self._open_fault = None    # fault code already sent; the door repeats it every tick
+        self._seen_by = (None, None)   # (frame, "inner" | "outer"): which camera took the last frame
         recognizer = getattr(decisions, "recognizer", None)
         self.model_version = (recognizer.metadata.get("model_version", "unknown")
                               if recognizer is not None else "none")
@@ -130,13 +135,29 @@ class CloudBridge:
         """True if the owner set this pet to 'Keep indoors' on the web page."""
         return self.pet_access.get(str(pet_id)) == "indoor_only"
 
-    def blocks(self, pet_id):
+    def blocks(self, pet_id, camera_side=None):
         """True if the door must stay locked for this pet: it is kept indoors and it is not
-        outdoors. A kept-indoors pet that is outdoors is let back in."""
-        return self.keeps_indoors(pet_id) and self.pet_location.get(str(pet_id)) != "outdoor"
+        outdoors. A kept-indoors pet that is outdoors is let back in.
+        camera_side is "inner" or "outer" when we know which camera saw the pet."""
+        if not self.keeps_indoors(pet_id):
+            return False
+        if camera_side == "outer":
+            return False
+        if camera_side == "inner":
+            return True
+        return self.pet_location.get(str(pet_id)) != "outdoor"
+
+    def _remote_unlock_armed(self):
+        expires = getattr(self.decisions, "_temp_unlock_expires_at", None)
+        return bool(expires) and time.monotonic() < expires
 
     # ---------- called from Thy's control loop: must be instant
     def put(self, ev):
+        if ev.type == "fault":
+            # send each fault once, not on every 20 Hz tick
+            if ev.code == self._open_fault:
+                return
+            self._open_fault = ev.code
         try:
             self.events.put_nowait(ev)
         except queue.Full:
@@ -149,24 +170,78 @@ class CloudBridge:
         original = self.decisions.classify_frame
 
         def classify_frame(frame=None):
+            remote = self._remote_unlock_armed()   # then classify_frame() names any pet, not a seen one
             pet_id, confidence = original(frame)
             try:
-                blocked = pet_id is not None and self.blocks(pet_id)
+                seen_frame, seen_side = self._seen_by
+                camera_side = seen_side if frame is not None and frame is seen_frame else None
+                blocked = pet_id is not None and not remote and self.blocks(pet_id, camera_side)
             except Exception:                  # the bridge must never disturb the door
                 log.exception("keep-indoors check failed")
                 blocked = False
             if blocked:
                 self._note_blocked(pet_id, confidence)
-                return NO_PET                  # the door sees no recognized pet and stays locked
-            if pet_id is not None and frame is not None:
+                return NO_PET                  # decide() answers "deny_unknown": the door stays locked
+            if pet_id is not None and frame is not None and not remote:
                 self._last_pet = (time.time(), pet_id, confidence, frame)
-            try:
-                self._warn_if_stray(pet_id, confidence, frame)
-            except Exception:                  # a warning must never disturb the door
-                log.exception("stray warning failed")
             return pet_id, confidence
 
         self.decisions.classify_frame = classify_frame
+
+    def watch_wildlife(self):
+        """Warn the page when the model sees wildlife. The model's answer is passed on unchanged."""
+        recognizer = getattr(self.decisions, "recognizer", None)
+        if recognizer is None:
+            return
+        original = recognizer.recognize_frame
+
+        def recognize_frame(frame, *args, **kwargs):
+            result = original(frame, *args, **kwargs)
+            try:
+                if result.get("animal_type") == "wildlife":
+                    label = result.get("prediction")
+                    self._warn_stray(label, result.get("scores", {}).get(label, 0.0), frame)
+            except Exception:                  # a warning must never disturb the door
+                log.exception("stray warning failed")
+            return result
+
+        recognizer.recognize_frame = recognize_frame
+
+    def watch_cameras(self):
+        """Remember which camera (inner or outer) took each frame, so 'Keep indoors' knows
+        which side the pet is on. CameraService.poll() returns exactly what it returned before."""
+        try:
+            from camera_service import CameraService
+        except Exception:                      # no camera code or no OpenCV (e.g. --simulate)
+            log.info("no camera service; keep-indoors uses the last crossing only")
+            return
+        original = CameraService.poll
+        bridge = self
+
+        def poll(camera):
+            side, frame = original(camera)
+            if frame is not None:
+                bridge._seen_by = (frame, side)
+            return side, frame
+
+        CameraService.poll = poll
+
+    def watch_timeouts(self):
+        """Send an event when the door unlocks but nothing passes through.
+        The state machine only logs this, so we watch _handle_unlocked: it
+        behaves exactly as before; this only notices UNLOCKED -> WAIT_CLOSE."""
+        door = self.door
+        original = door._handle_unlocked
+
+        def _handle_unlocked(snapshot):
+            before = door.state
+            result = original(snapshot)
+            if before == UNLOCKED and door.state == WAIT_CLOSE:   # timeout, no passage
+                self.put(SimpleNamespace(type="no_passage", direction=None, result="no_passage",
+                                         location=door.location, code=None, ts=time.time()))
+            return result
+
+        door._handle_unlocked = _handle_unlocked
 
     def _note_blocked(self, pet_id, confidence):
         now = time.time()
@@ -176,10 +251,7 @@ class CloudBridge:
         log.info("kept indoors: door stays locked for %s", pet_id)
         self.put(SimpleNamespace(type="blocked", ts=now, pet_id=str(pet_id), confidence=confidence))
 
-    def _warn_if_stray(self, pet_id, confidence, frame):
-        label = str(pet_id or "").lower()
-        if not (label in STRAY_LABELS or label.startswith("stray")):
-            return
+    def _warn_stray(self, pet_id, confidence, frame):
         now = time.time()
         if now - self._stray_at < STRAY_EVERY:
             return
@@ -274,7 +346,7 @@ class CloudBridge:
             msg.update(pet_id="", direction="", result="fault", decision="fault",
                        location=self.door.location or "unknown", code=ev.code or "")
             return msg, None
-        if ev.type == "stray":                 # made by _warn_if_stray, not by the door
+        if ev.type == "stray":                 # made by _warn_stray, not by the door
             msg.update(pet_id=ev.pet_id, direction="", result="stray", decision="alert",
                        confidence=round(float(ev.confidence), 3))
             jpeg = self._save_jpeg(event_id, ev.frame) if ev.frame is not None else None
@@ -282,7 +354,7 @@ class CloudBridge:
 
         if ev.type == "blocked":               # made by _note_blocked, not by the door
             msg.update(pet_id=ev.pet_id, direction="", result="kept_indoors", decision="deny",
-                       location="inside", confidence=round(float(ev.confidence), 3))
+                       location="indoor", confidence=round(float(ev.confidence), 3))
             return msg, None
 
         msg.update(direction=ev.direction or "unknown", result=ev.result or "",
@@ -295,6 +367,10 @@ class CloudBridge:
             msg.update(pet_id=pet_id, confidence=round(float(confidence), 3))
             jpeg = self._save_jpeg(event_id, frame)
             self._remember_location(pet_id, ev)
+            if _not_crossed(ev.result):
+                # door.location is where the last animal to cross ended up, which may be another
+                # pet. This pet did not cross, so report where this pet is.
+                msg["location"] = self.pet_location.get(str(pet_id), "unknown")
         else:
             msg.update(pet_id="unknown")
         return msg, jpeg
@@ -342,6 +418,8 @@ class CloudBridge:
                     cloud.send_status({"ts": _iso_ms(time.time()), **state, "sw_version": SW_VERSION})
                     if state != last_state:
                         log.info("cloud status: door %s", state["door_state"])
+                if state["door_state"] != FAULT:
+                    self._open_fault = None        # fault cleared: the next one gets sent
                     last_status, last_state = time.time(), state
 
                 cloud.flush_outbox()
@@ -357,6 +435,9 @@ def start_cloud_bridge(door, decisions):
 
     bridge = CloudBridge(door, decisions)
     bridge.watch_recognitions()
+    bridge.watch_wildlife()
+    bridge.watch_cameras()
+    bridge.watch_timeouts()
 
     original_on_event = door.on_event
 

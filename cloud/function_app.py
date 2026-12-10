@@ -58,9 +58,9 @@ PAYLOADS = {
 ACCESS = ("outdoor_allowed", "indoor_only")          # default is outdoor_allowed
 NOT_A_PET = ("", "unknown", "remote-unlock")         # pet_id values that are not a real pet
 TEST_PETS = ("test-cat",)                            # made-up events from run_cloud.py --test-events and fake_pi.py
-# What the model calls an animal that is not one of the owner's pets. Keep this the same as
-# STRAY_LABELS in edge/door_bridge.py and in static/index.html.
-STRAY_LABELS = ("raccoon", "racoon", "stray", "opossum", "possum", "skunk", "squirrel", "fox", "coyote")
+# What the model calls an animal that is not one of the owner's pets (wildlife_labels in the
+# model's model.json, plus a few spares). Keep this the same as STRAY_LABELS in static/index.html.
+STRAY_LABELS = ("raccoon", "racoon", "stray", "opossum", "possum", "skunk", "squirrel", "rabbit", "fox", "coyote")
 
 def is_stray(row):
     label = str(row.get("pet_id") or "").lower()

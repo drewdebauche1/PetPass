@@ -238,8 +238,8 @@ function side(r) {
   return "unknown";
 }
 // What the model calls an animal that is not one of the owner's pets.
-// Keep the same list as STRAY_LABELS in function_app.py and edge/door_bridge.py.
-const STRAY_LABELS = ["raccoon", "racoon", "stray", "opossum", "possum", "skunk", "squirrel", "fox", "coyote"];
+// Keep the same list as STRAY_LABELS in function_app.py.
+const STRAY_LABELS = ["raccoon", "racoon", "stray", "opossum", "possum", "skunk", "squirrel", "rabbit", "fox", "coyote"];
 const STRAY_WARN_MIN = 15;      // the warning at the top stays for this many minutes
 function isStray(r) {
   const label = String(r.pet_id || "").toLowerCase();
@@ -260,12 +260,15 @@ function isUncertain(r) {
 }
 // A crossing that did not finish (the result words come from the door's state machine)
 function notCrossed(r) {
-  return /den|reject|block|timeout|timed|fail|abort|uncertain|no_?pass|kept/i.test(String(r.result || ""));
+  return /den|reject|block|timeout|timed|fail|abort|uncertain|no_?pass|kept|ambig|retreat/i.test(String(r.result || ""));
 }
 function crossingText(r) {
   if (r.kind === "stray") return "Seen at the door";
   if (r.result === "kept_indoors") return "Wanted out. Kept indoors, the door stayed locked.";
   if (isUncertain(r)) return "Not sure which pet this is. The door stayed locked.";
+  if (r.result === "no_passage") return "Door unlocked, nobody went through";
+  if (r.result === "retreat") return "Came to the door and turned back";
+  if (r.result === "ambiguous") return "Crossing unclear";
   if (notCrossed(r)) return "Did not cross (" + r.result + ")";
   const s = side(r);
   if (s === "indoor") return "Came inside";
