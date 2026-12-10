@@ -18,7 +18,9 @@ them. After that:
         clearFault      -> door.acknowledge_fault()
   - when the model recognizes wildlife (model.json's wildlife_labels, e.g. the
     raccoon), a "stray" event with a snapshot goes to the web page, which shows a
-    warning. At most one per STRAY_EVERY seconds. decision_stub.classify_frame()
+    warning. Only the outdoor camera counts, and only after STRAY_FRAMES sightings in a
+    row of the same animal, each at least STRAY_MIN_CONF sure, within STRAY_WINDOW_S
+    seconds. At most one per STRAY_EVERY seconds. decision_stub.classify_frame()
     hides the wildlife label (it answers None), so the bridge watches
     recognizer.recognize_frame() instead; its result is passed on unchanged.
         setPetAccess    -> remembers "indoor_only" or "outdoor_allowed" for one pet or
@@ -60,6 +62,10 @@ PET_MEMORY_S = 30          # a recognition within this many seconds is attached 
 RETRY_S = 15               # wait between connection attempts while offline
 SNAP_DIR = DATA_DIR / "snapshots"
 STRAY_EVERY = 60           # seconds between stray warnings (protects the 8,000 messages/day cap)
+# How sure the door must be before it warns about a stray. Raise these to warn less often.
+STRAY_MIN_CONF = 0.85      # the model must be at least this sure (it accepts a label from 0.65)
+STRAY_FRAMES = 3           # this many sightings in a row of the same animal...
+STRAY_WINDOW_S = 10        # ...within this many seconds (the model looks about twice a second)
 BLOCK_EVERY = 300          # seconds between "kept indoors" events for the same pet: a pet that
                            # waits at the door all day must not use up the 8,000 messages/day cap
 ACCESS_FILE = DATA_DIR / "pet_access.json"
@@ -123,6 +129,7 @@ class CloudBridge:
         self._last_pet = None      # (time, pet_id, confidence, frame) from the last real recognition
         self._remote_at = None     # time of the last remote unlock from the web page
         self._stray_at = 0.0       # time of the last stray warning sent
+        self._stray_run = (None, 0, 0.0)   # (label, sightings in a row, time of the first one)
         self._open_fault = None    # fault code already sent; the door repeats it every tick
         self._seen_by = (None, None)   # (frame, "inner" | "outer"): which camera took the last frame
         recognizer = getattr(decisions, "recognizer", None)
@@ -199,9 +206,9 @@ class CloudBridge:
         def recognize_frame(frame, *args, **kwargs):
             result = original(frame, *args, **kwargs)
             try:
-                if result.get("animal_type") == "wildlife":
-                    label = result.get("prediction")
-                    self._warn_stray(label, result.get("scores", {}).get(label, 0.0), frame)
+                seen_frame, seen_side = self._seen_by
+                if frame is seen_frame and seen_side == "outer":   # strays are an outdoor matter
+                    self._count_stray(result, frame)
             except Exception:                  # a warning must never disturb the door
                 log.exception("stray warning failed")
             return result
@@ -251,6 +258,22 @@ class CloudBridge:
         self._blocked_at[pet_id] = now
         log.info("kept indoors: door stays locked for %s", pet_id)
         self.put(SimpleNamespace(type="blocked", ts=now, pet_id=str(pet_id), confidence=confidence))
+
+    def _count_stray(self, result, frame):
+        """Warn only after STRAY_FRAMES confident sightings in a row of the same animal."""
+        label = result.get("prediction")
+        confidence = float(result.get("scores", {}).get(label, 0.0))
+        if result.get("animal_type") != "wildlife" or confidence < STRAY_MIN_CONF:
+            self._stray_run = (None, 0, 0.0)   # anything else breaks the run
+            return
+        now = time.time()
+        run_label, count, started = self._stray_run
+        if label != run_label or now - started > STRAY_WINDOW_S:
+            run_label, count, started = label, 0, now
+        count += 1
+        self._stray_run = (run_label, count, started)
+        if count >= STRAY_FRAMES:
+            self._warn_stray(label, confidence, frame)
 
     def _warn_stray(self, pet_id, confidence, frame):
         now = time.time()
