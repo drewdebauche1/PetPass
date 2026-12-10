@@ -225,10 +225,10 @@ def pet_save(req: func.HttpRequest) -> func.HttpResponse:
         ids = sorted((set(saved_pets()) | set(history)) - set(TEST_PETS))
     else:
         ids = [str(body.get("pet_id") or "")]
+    if not ids and body.get("all"):
+        return as_json({"saved": False, "pets": [], "reason": "no pets yet"})
     if any(not PET_ID.match(i) or i in NOT_A_PET or is_stray({"pet_id": i}) for i in ids):
         return func.HttpResponse("Bad pet or access value", status_code=400)
-    if not ids:
-        return as_json({"saved": False, "pets": [], "reason": "no pets yet"})
 
     def save_all():
         for pet_id in ids:
@@ -247,7 +247,9 @@ def pet_save(req: func.HttpRequest) -> func.HttpResponse:
     # so a kept-indoors pet that is outdoors is still let back in.
     payload = {"pets": {i: access for i in ids},
                "locations": {i: side(history[i][0]) for i in ids if history.get(i)}}
-    if len(ids) == 1:                             # one pet: also the fields older door code reads
+    if body.get("all"):                           # the door also sets the pets this page has not seen yet
+        payload["all"] = access
+    elif len(ids) == 1:                           # one pet: also the fields older door code reads
         payload.update(pet_id=ids[0], access=access)
     result = call_door("setPetAccess", payload)
     log_command(req, "setPetAccess", payload, result)

@@ -60,7 +60,8 @@ PET_MEMORY_S = 30          # a recognition within this many seconds is attached 
 RETRY_S = 15               # wait between connection attempts while offline
 SNAP_DIR = DATA_DIR / "snapshots"
 STRAY_EVERY = 60           # seconds between stray warnings (protects the 8,000 messages/day cap)
-BLOCK_EVERY = 60           # seconds between "kept indoors" events for the same pet
+BLOCK_EVERY = 300          # seconds between "kept indoors" events for the same pet: a pet that
+                           # waits at the door all day must not use up the 8,000 messages/day cap
 ACCESS_FILE = DATA_DIR / "pet_access.json"
 LOCATION_FILE = DATA_DIR / "pet_location.json"
 NO_PET = (None, 0.0)       # what classify_frame() answers for a kept-indoors pet: nobody recognized
@@ -297,12 +298,17 @@ class CloudBridge:
             return True, "fault acknowledged; relocks once both beams are clear", ""
         if name == "setPetAccess":
             # One pet: {"pet_id": ..., "access": ...}. Several: {"pets": {pet_id: access}}.
+            # "all": access also covers every pet registered on this door, including the ones
+            # the page has not seen yet (the "Lock for all pets" switch).
             # "locations": {pet_id: "indoor"|"outdoor"} is where the page last saw each pet;
             # it is used only for a pet this door has no crossing of its own for.
             wanted = payload.get("pets")
             if not isinstance(wanted, dict):
                 wanted = {payload.get("pet_id"): payload.get("access")}
             wanted = {str(k): v for k, v in wanted.items() if k}
+            if payload.get("all") is not None:
+                known = list(getattr(self.decisions, "pets", {})) + list(self.pet_access)
+                wanted.update({str(k): payload.get("all") for k in known})
             if not wanted or any(v not in ("indoor_only", "outdoor_allowed") for v in wanted.values()):
                 return False, self._lock_word(), "bad pet access setting"
             self.pet_access.update(wanted)
