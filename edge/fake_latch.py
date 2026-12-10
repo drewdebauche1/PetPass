@@ -26,6 +26,9 @@ class FakeLatch:
             self.global_lock = bool(payload.get("on"))
             if self.global_lock:
                 self.lock, self.relock_at = "locked", 0.0
+        elif name == "reseatLatch":
+            if self.lock != "locked":
+                return False, self.lock, "the door is open"
         elif name == "setPetAccess":
             wanted = payload.get("pets")           # several pets, or one as pet_id + access
             if not isinstance(wanted, dict):

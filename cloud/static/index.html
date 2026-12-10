@@ -174,6 +174,7 @@
     <div class="door-note" id="doornote"></div>
     <div class="controls">
       <button class="btn main" data-name="unlockTemporary">Unlock for 10 s</button>
+      <button class="btn" data-name="reseatLatch" title="Use when the latch did not close all the way">Fix latch</button>
       <button class="btn" data-name="clearFault" id="clearfault" hidden>Clear fault</button>
       <button class="switch" id="globallock" role="switch" aria-checked="false">
         <span class="track"></span><span>Lock for all pets</span>
@@ -224,7 +225,8 @@ const DOOR_TEXT = {
 // What to say when a command succeeds
 const DONE_TEXT = {
   unlockTemporary: "Unlocked. The door relocks after the pet passes or after 10 s.",
-  clearFault: "Fault cleared. The door relocks once both beams are clear."
+  clearFault: "Clearing the fault: if the flap is not shut, the latch opens for a few seconds so it can close, then locks again. If the fault comes back, close the flap by hand and press again.",
+  reseatLatch: "Latch closed again. If the flap is not fully shut, the door reports a fault."
 };
 const WHERE_TEXT = { indoor: "Indoors", outdoor: "Outdoors", unknown: "Location unknown" };
 
@@ -287,6 +289,7 @@ function when(ts) {
 }
 
 // ---------------------------------------------------------------- door status
+let doorState = "";          // last door state from /api/status
 let hardLock = false;        // the door's own lock for every pet; the page only ever turns it off
 
 async function loadStatus() {
@@ -296,9 +299,10 @@ async function loadStatus() {
     $("online").textContent = s.online ? "Online" : "Offline";
     $("age").textContent = s.age_s != null ? "Updated " + agoText(s.age_s) : "";
     const state = s.door_state || "";
+    doorState = state;
     $("doorstate").textContent = DOOR_TEXT[state] || state || (s.lock ? "Door " + s.lock : "No status from the door yet");
     const notes = [];
-    if (s.fault_code) notes.push("Fault: " + s.fault_code + ". Check the sensor or latch, then clear the fault.");
+    if (s.fault_code) notes.push("Fault: " + s.fault_code + ". Press Fix latch or Clear fault. If it comes back, check that the flap is shut and nothing blocks the sensors.");
     if (s.global_lock) notes.push("The door's hard lock is on: it will not open for any pet, in or out. Turn off Lock for all pets to clear it.");
     if (!s.online && s.age_s != null) notes.push("The door is offline. It keeps working on its own; this page shows the last update.");
     if (!notes.length && s.reason) notes.push(s.reason);
@@ -329,7 +333,8 @@ async function sendCommand(name, payload, button) {
     });
     const j = await r.json();
     if (j.status === 200) {
-      $("msg").textContent = DONE_TEXT[name] || "Done.";
+      // In a fault, Fix latch does the same as Clear fault
+      $("msg").textContent = DONE_TEXT[name === "reseatLatch" && doorState === "FAULT" ? "clearFault" : name] || "Done.";
     } else {
       $("msg").textContent = "Not done: " + ((j.reply && j.reply.reason) || ("status " + j.status)) + ".";
     }

@@ -15,7 +15,18 @@ them. After that:
                            state machine then keeps the door open up to its
                            own 10 s timeout and relocks after the passage
         setGlobalLock   -> decisions.set_global_lock(on)
-        clearFault      -> door.acknowledge_fault()
+        clearFault      -> door.acknowledge_fault(). For the "flap never confirmed closed"
+                           fault that alone cannot work: the door raises the fault again
+                           on every tick while the flap switch is open, which cancels the
+                           acknowledgement, and the engaged latch can be what keeps the
+                           flap from swinging shut. So for that fault the bridge first
+                           releases the latch, waits (up to FLAP_WAIT_S) for the flap
+                           switch to read closed, and only then acknowledges; the state
+                           machine then engages the latch and goes back to LOCKED.
+        reseatLatch     -> the page's "Fix latch" button. In FAULT it does the same as
+                           clearFault. While LOCKED it backs the servo off part of the
+                           way (never to the released position) and drives it home again
+                           with gpio.engage_latch().
   - when the model recognizes wildlife (model.json's wildlife_labels, e.g. the
     raccoon), a "stray" event with a snapshot goes to the web page, which shows a
     warning. Only the outdoor camera counts, and only after STRAY_FRAMES sightings in a
@@ -70,6 +81,10 @@ BLOCK_EVERY = 300          # seconds between "kept indoors" events for the same 
                            # waits at the door all day must not use up the 8,000 messages/day cap
 ACCESS_FILE = DATA_DIR / "pet_access.json"
 LOCATION_FILE = DATA_DIR / "pet_location.json"
+RESEAT_FRACTION = 0.35     # how far the latch backs off before closing again: 0 = not at all,
+                           # 1 = all the way to the released position (the door would be unlocked)
+FLAP_WAIT_S = 4.0          # clearing a flap fault: how long the latch stays released for the flap to close
+RESEAT_PAUSE_S = 0.4       # time the servo gets to back off before it is driven home again
 NO_PET = (None, 0.0)       # what classify_frame() answers for a kept-indoors pet: nobody recognized
 
 # The door states from door_state_machine.py
@@ -317,8 +332,17 @@ class CloudBridge:
         if name == "clearFault":
             if state != FAULT:
                 return False, self._lock_word(), "there is no fault to clear"
-            self.door.acknowledge_fault()
-            return True, "fault acknowledged; relocks once both beams are clear", ""
+            return True, self._recover_fault(), ""
+        if name == "reseatLatch":
+            if state == FAULT:
+                return True, self._recover_fault(), ""
+            if state != LOCKED:
+                return False, self._lock_word(), "the door is open; it locks by itself once the flap is clear"
+            gpio = getattr(self.door, "gpio", None)
+            if gpio is None or not hasattr(gpio, "engage_latch"):
+                return False, self._lock_word(), "this door has no latch to move"
+            self._reseat_latch(gpio)
+            return True, "reseating", ""
         if name == "setPetAccess":
             # One pet: {"pet_id": ..., "access": ...}. Several: {"pets": {pet_id: access}}.
             # "all": access also covers every pet registered on this door, including the ones
@@ -345,6 +369,61 @@ class CloudBridge:
                     _write_json(LOCATION_FILE, self.pet_location)
             return True, self._lock_word(), ""
         return False, self._lock_word(), "unknown command"
+
+    def _flap_closed(self):
+        return bool(self.door.gpio.flap_switch.value)
+
+    def _recover_fault(self):
+        """Clear a fault. See clearFault at the top of this file for why a flap fault needs more
+        than door.acknowledge_fault()."""
+        try:
+            flap_fault = (getattr(self.door, "_fault_code", "") == "SWITCH_FAULT"
+                          and not self._flap_closed())
+        except Exception:                      # no gpio or no flap switch: plain acknowledge
+            flap_fault = False
+        if not flap_fault:
+            self.door.acknowledge_fault()
+            return "fault acknowledged; relocks once both beams are clear"
+
+        def let_flap_close():
+            try:
+                self.door.gpio.release_latch()             # also stops the fault being raised again
+                deadline = time.monotonic() + FLAP_WAIT_S
+                while time.monotonic() < deadline and not self._flap_closed():
+                    time.sleep(0.1)
+                closed = self._flap_closed()
+                time.sleep(0.3)                            # let the flap settle on its switch
+                log.info("fault recovery: flap %s; locking again",
+                         "closed" if closed else "still open after %.0f s" % FLAP_WAIT_S)
+                if self.door.state == FAULT:
+                    self.door.acknowledge_fault()          # the state machine engages the latch
+            except Exception:
+                log.exception("fault recovery failed")
+
+        threading.Thread(target=let_flap_close, name="petpass-fault-recovery", daemon=True).start()
+        return "latch released so the flap can close; locking again"
+
+    def _reseat_latch(self, gpio):
+        """Back the latch off a little, then close it again through the door's own engage_latch(),
+        so its usual checks apply (it raises a fault if the flap switch does not confirm closed)."""
+        try:
+            import config                      # the door's config.py (latch angles)
+            engaged, released = config.LATCH_ENGAGED_ANGLE, config.LATCH_RELEASED_ANGLE
+            gpio.servo.angle = engaged + (released - engaged) * RESEAT_FRACTION
+        except Exception:                      # no servo angles available: just drive it home again
+            log.exception("could not back the latch off; closing it again only")
+
+        def close_again():
+            try:
+                if self.door.state == LOCKED:  # if the door opened meanwhile, it relocks by itself
+                    gpio.engage_latch()
+                    log.info("latch reseated")
+            except Exception:
+                log.exception("reseating the latch failed")
+
+        timer = threading.Timer(RESEAT_PAUSE_S, close_again)
+        timer.daemon = True
+        timer.start()
 
     def state(self):
         return {

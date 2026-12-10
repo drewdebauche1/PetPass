@@ -52,6 +52,7 @@ ANON = func.AuthLevel.ANONYMOUS     # sign-in is enforced by App Service authent
 PAYLOADS = {
     "unlockTemporary": lambda p: {"seconds": 10},
     "clearFault": lambda p: {},
+    "reseatLatch": lambda p: {},
 }
 
 # Pet profiles
