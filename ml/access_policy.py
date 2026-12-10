@@ -22,7 +22,7 @@ def classify_scores(scores, metadata):
     best, second = order[:2]
     label = labels[best]
     if label == 'Squirrel':
-        threshold = max(threshold, 0.90)
+        threshold = max(threshold, 0.95)
     accepted = scores[best] >= threshold and scores[best] - scores[second] >= margin
     eligible = accepted and label in allowed
     reason = ('wildlife' if label in wildlife else 'unregistered') if accepted else 'uncertain'
