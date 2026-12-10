@@ -20,11 +20,14 @@ them. After that:
     raccoon), a "stray" event with a snapshot goes to the web page, which shows a
     warning. At most one per STRAY_EVERY seconds. This does not change what the
     door does: classify_frame() still returns exactly what it returned before.
-        setPetAccess    -> remembers "indoor_only" or "outdoor_allowed" for one pet
-                           (~/petpass-data/pet_access.json). The bridge only stores it:
-                           the decision code enforces it by asking
-                           bridge.keeps_indoors(pet_id) before unlocking for a pet
-                           that is on the indoor side.
+        setPetAccess    -> remembers "indoor_only" or "outdoor_allowed" for one pet or
+                           for all of them (~/petpass-data/pet_access.json)
+  - "Keep indoors" is enforced here, in the classify_frame() wrapper: when the model
+    recognizes a pet that is set to indoor_only and that pet is not outdoors, the
+    wrapper answers "no pet recognized", so the door stays locked. A kept-indoors pet
+    that is outdoors is still recognized, so it can come back in; after that crossing
+    it is indoors and the door stays locked for it. The page gets a "blocked" event,
+    at most one per pet per BLOCK_EVERY seconds.
 
 If anything here fails, it is logged and the door keeps running offline,
 exactly as before (the project's offline requirement).
@@ -54,7 +57,10 @@ SNAP_DIR = DATA_DIR / "snapshots"
 # model's class names; keep the same list in cloud/function_app.py and static/index.html.
 STRAY_LABELS = ("raccoon", "racoon", "stray", "opossum", "possum", "skunk", "squirrel", "fox", "coyote")
 STRAY_EVERY = 60           # seconds between stray warnings (protects the 8,000 messages/day cap)
+BLOCK_EVERY = 60           # seconds between "kept indoors" events for the same pet
 ACCESS_FILE = DATA_DIR / "pet_access.json"
+LOCATION_FILE = DATA_DIR / "pet_location.json"
+NO_PET = (None, 0.0)       # what classify_frame() answers for a kept-indoors pet: nobody recognized
 
 # The door states from door_state_machine.py
 LOCKED, UNLOCKED, PASSAGE, WAIT_CLOSE, FAULT = "LOCKED", "UNLOCKED", "PASSAGE", "WAIT_CLOSE", "FAULT"
@@ -62,6 +68,40 @@ LOCKED, UNLOCKED, PASSAGE, WAIT_CLOSE, FAULT = "LOCKED", "UNLOCKED", "PASSAGE", 
 
 def _iso(t):
     return datetime.fromtimestamp(t, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _side(*values):
+    """'indoor', 'outdoor' or 'unknown'. Same rule as side() in cloud/function_app.py."""
+    for value in values:
+        text = str(value or "").lower()
+        if text.startswith(("in", "en")):          # inside, indoor, in, enter, entry
+            return "indoor"
+        if text.startswith(("out", "ex")):         # outside, outdoor, out, exit
+            return "outdoor"
+    return "unknown"
+
+
+def _not_crossed(result):
+    # same words as notCrossed() in static/index.html
+    text = str(result or "").lower().replace("no_pass", "nopass").replace("no pass", "nopass")
+    return any(word in text for word in ("den", "reject", "block", "timeout", "timed", "fail",
+                                         "abort", "uncertain", "nopass", "kept"))
+
+
+def _read_json(path):
+    try:
+        data = json.loads(path.read_text())
+        return data if isinstance(data, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _write_json(path, data):
+    try:
+        DATA_DIR.mkdir(exist_ok=True)
+        path.write_text(json.dumps(data))
+    except OSError:
+        log.exception("could not save %s; it is kept until restart", path.name)
 
 
 def _iso_ms(t):
@@ -82,14 +122,18 @@ class CloudBridge:
         recognizer = getattr(decisions, "recognizer", None)
         self.model_version = (recognizer.metadata.get("model_version", "unknown")
                               if recognizer is not None else "none")
-        try:                       # pet_id -> "indoor_only" | "outdoor_allowed", set from the web page
-            self.pet_access = json.loads(ACCESS_FILE.read_text())
-        except (OSError, ValueError):
-            self.pet_access = {}
+        self._blocked_at = {}      # pet_id -> time of the last "kept indoors" event sent
+        self.pet_access = _read_json(ACCESS_FILE)      # pet_id -> "indoor_only" | "outdoor_allowed"
+        self.pet_location = _read_json(LOCATION_FILE)  # pet_id -> "indoor" | "outdoor", from crossings
 
     def keeps_indoors(self, pet_id):
         """True if the owner set this pet to 'Keep indoors' on the web page."""
-        return self.pet_access.get(pet_id) == "indoor_only"
+        return self.pet_access.get(str(pet_id)) == "indoor_only"
+
+    def blocks(self, pet_id):
+        """True if the door must stay locked for this pet: it is kept indoors and it is not
+        outdoors. A kept-indoors pet that is outdoors is let back in."""
+        return self.keeps_indoors(pet_id) and self.pet_location.get(str(pet_id)) != "outdoor"
 
     # ---------- called from Thy's control loop: must be instant
     def put(self, ev):
@@ -106,6 +150,14 @@ class CloudBridge:
 
         def classify_frame(frame=None):
             pet_id, confidence = original(frame)
+            try:
+                blocked = pet_id is not None and self.blocks(pet_id)
+            except Exception:                  # the bridge must never disturb the door
+                log.exception("keep-indoors check failed")
+                blocked = False
+            if blocked:
+                self._note_blocked(pet_id, confidence)
+                return NO_PET                  # the door sees no recognized pet and stays locked
             if pet_id is not None and frame is not None:
                 self._last_pet = (time.time(), pet_id, confidence, frame)
             try:
@@ -115,6 +167,14 @@ class CloudBridge:
             return pet_id, confidence
 
         self.decisions.classify_frame = classify_frame
+
+    def _note_blocked(self, pet_id, confidence):
+        now = time.time()
+        if now - self._blocked_at.get(pet_id, 0.0) < BLOCK_EVERY:
+            return
+        self._blocked_at[pet_id] = now
+        log.info("kept indoors: door stays locked for %s", pet_id)
+        self.put(SimpleNamespace(type="blocked", ts=now, pet_id=str(pet_id), confidence=confidence))
 
     def _warn_if_stray(self, pet_id, confidence, frame):
         label = str(pet_id or "").lower()
@@ -164,15 +224,24 @@ class CloudBridge:
             self.door.acknowledge_fault()
             return True, "fault acknowledged; relocks once both beams are clear", ""
         if name == "setPetAccess":
-            pet_id, access = str(payload.get("pet_id") or ""), payload.get("access")
-            if not pet_id or access not in ("indoor_only", "outdoor_allowed"):
+            # One pet: {"pet_id": ..., "access": ...}. Several: {"pets": {pet_id: access}}.
+            # "locations": {pet_id: "indoor"|"outdoor"} is where the page last saw each pet;
+            # it is used only for a pet this door has no crossing of its own for.
+            wanted = payload.get("pets")
+            if not isinstance(wanted, dict):
+                wanted = {payload.get("pet_id"): payload.get("access")}
+            wanted = {str(k): v for k, v in wanted.items() if k}
+            if not wanted or any(v not in ("indoor_only", "outdoor_allowed") for v in wanted.values()):
                 return False, self._lock_word(), "bad pet access setting"
-            self.pet_access[pet_id] = access
-            try:
-                DATA_DIR.mkdir(exist_ok=True)
-                ACCESS_FILE.write_text(json.dumps(self.pet_access))
-            except OSError:
-                log.exception("could not save pet access; it is kept until restart")
+            self.pet_access.update(wanted)
+            _write_json(ACCESS_FILE, self.pet_access)
+            seen = payload.get("locations")
+            if isinstance(seen, dict):
+                new = {str(k): v for k, v in seen.items()
+                       if v in ("indoor", "outdoor") and str(k) not in self.pet_location}
+                if new:
+                    self.pet_location.update(new)
+                    _write_json(LOCATION_FILE, self.pet_location)
             return True, self._lock_word(), ""
         return False, self._lock_word(), "unknown command"
 
@@ -211,6 +280,11 @@ class CloudBridge:
             jpeg = self._save_jpeg(event_id, ev.frame) if ev.frame is not None else None
             return msg, jpeg
 
+        if ev.type == "blocked":               # made by _note_blocked, not by the door
+            msg.update(pet_id=ev.pet_id, direction="", result="kept_indoors", decision="deny",
+                       location="inside", confidence=round(float(ev.confidence), 3))
+            return msg, None
+
         msg.update(direction=ev.direction or "unknown", result=ev.result or "",
                    location=ev.location or "unknown", decision="unlock")
         jpeg = None
@@ -220,9 +294,19 @@ class CloudBridge:
             _, pet_id, confidence, frame = self._last_pet
             msg.update(pet_id=pet_id, confidence=round(float(confidence), 3))
             jpeg = self._save_jpeg(event_id, frame)
+            self._remember_location(pet_id, ev)
         else:
             msg.update(pet_id="unknown")
         return msg, jpeg
+
+    def _remember_location(self, pet_id, ev):
+        """After a finished crossing, remember which side the pet is on (used by blocks())."""
+        if _not_crossed(getattr(ev, "result", "")):
+            return
+        where = _side(getattr(ev, "location", ""), getattr(ev, "direction", ""))
+        if where != "unknown" and self.pet_location.get(str(pet_id)) != where:
+            self.pet_location[str(pet_id)] = where
+            _write_json(LOCATION_FILE, self.pet_location)
 
     # ---------- background thread
     def run(self):

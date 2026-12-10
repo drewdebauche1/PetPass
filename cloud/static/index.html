@@ -174,7 +174,6 @@
     <div class="door-note" id="doornote"></div>
     <div class="controls">
       <button class="btn main" data-name="unlockTemporary">Unlock for 10 s</button>
-      <button class="btn" data-name="lock">Lock</button>
       <button class="btn" data-name="clearFault" id="clearfault" hidden>Clear fault</button>
       <button class="switch" id="globallock" role="switch" aria-checked="false">
         <span class="track"></span><span>Lock for all pets</span>
@@ -224,7 +223,6 @@ const DOOR_TEXT = {
 };
 // What to say when a command succeeds
 const DONE_TEXT = {
-  lock: "Locked.",
   unlockTemporary: "Unlocked. The door relocks after the pet passes or after 10 s.",
   clearFault: "Fault cleared. The door relocks once both beams are clear."
 };
@@ -262,10 +260,11 @@ function isUncertain(r) {
 }
 // A crossing that did not finish (the result words come from the door's state machine)
 function notCrossed(r) {
-  return /den|reject|block|timeout|timed|fail|abort|uncertain|no_?pass/i.test(String(r.result || ""));
+  return /den|reject|block|timeout|timed|fail|abort|uncertain|no_?pass|kept/i.test(String(r.result || ""));
 }
 function crossingText(r) {
   if (r.kind === "stray") return "Seen at the door";
+  if (r.result === "kept_indoors") return "Wanted out. Kept indoors, the door stayed locked.";
   if (isUncertain(r)) return "Not sure which pet this is. The door stayed locked.";
   if (notCrossed(r)) return "Did not cross (" + r.result + ")";
   const s = side(r);
@@ -285,7 +284,7 @@ function when(ts) {
 }
 
 // ---------------------------------------------------------------- door status
-let globalLock = false;
+let hardLock = false;        // the door's own lock for every pet; the page only ever turns it off
 
 async function loadStatus() {
   try {
@@ -297,14 +296,14 @@ async function loadStatus() {
     $("doorstate").textContent = DOOR_TEXT[state] || state || (s.lock ? "Door " + s.lock : "No status from the door yet");
     const notes = [];
     if (s.fault_code) notes.push("Fault: " + s.fault_code + ". Check the sensor or latch, then clear the fault.");
-    if (s.global_lock) notes.push("Locked for all pets: the door will not open for any pet.");
+    if (s.global_lock) notes.push("The door's hard lock is on: it will not open for any pet, in or out. Turn off Lock for all pets to clear it.");
     if (!s.online && s.age_s != null) notes.push("The door is offline. It keeps working on its own; this page shows the last update.");
     if (!notes.length && s.reason) notes.push(s.reason);
     $("doornote").textContent = notes.join(" ");
     $("door").className = "door" + (state === "FAULT" ? " fault" : "") + (["UNLOCKED", "PASSAGE", "WAIT_CLOSE"].includes(state) ? " open" : "");
     $("clearfault").hidden = state !== "FAULT";
-    globalLock = !!s.global_lock;
-    $("globallock").setAttribute("aria-checked", String(globalLock));
+    hardLock = !!s.global_lock;
+    updateSwitch();
   } catch (e) {
     $("dot").className = "dot off";
     $("online").textContent = "Page error (" + e.message + ")";
@@ -327,9 +326,7 @@ async function sendCommand(name, payload, button) {
     });
     const j = await r.json();
     if (j.status === 200) {
-      $("msg").textContent = name === "setGlobalLock"
-        ? (payload.on ? "Locked for all pets. Remote and pet unlocks are blocked." : "Lock for all pets is off. Pets can use the door again.")
-        : (DONE_TEXT[name] || "Done.");
+      $("msg").textContent = DONE_TEXT[name] || "Done.";
     } else {
       $("msg").textContent = "Not done: " + ((j.reply && j.reply.reason) || ("status " + j.status)) + ".";
     }
@@ -344,10 +341,10 @@ async function sendCommand(name, payload, button) {
 document.querySelectorAll("button[data-name]").forEach(b => {
   b.onclick = () => sendCommand(b.dataset.name, {}, b);
 });
-$("globallock").onclick = () => sendCommand("setGlobalLock", { on: !globalLock }, $("globallock"));
 
 // ---------------------------------------------------------------- pets
 let petNames = {};          // pet_id -> display name, also used by the activity list
+let currentPets = [];       // the pets on the page now
 let lastPets = "";          // redraw only when something changed, so the page does not flicker
 let saving = 0;             // while an access setting is being saved, do not redraw the cards
 const AVATAR_COLORS = ["#5b7fa6", "#a0627e", "#6d8f4e", "#8a6fb0", "#b0793a", "#3f8c8c"];
@@ -397,12 +394,12 @@ async function saveAccess(p, value, seg, note) {
     });
     if (!r.ok) throw new Error("HTTP " + r.status);
     const j = await r.json();
-    const what = value === "indoor_only" ? p.name + " stays indoors." : p.name + " may go outdoors.";
     note.textContent = j.door_status === 200
-      ? "Saved. " + what
+      ? "Saved. " + accessText(p, value)
       : "Saved here, but the door did not confirm it. Save again when the door is online.";
     p.access = value;
     lastPets = "";
+    updateSwitch();
   } catch (e) {
     note.textContent = "Not saved (" + e.message + "). Try again.";
     inputs.forEach(i => i.checked = i.value === p.access);     // put the old choice back
@@ -411,6 +408,59 @@ async function saveAccess(p, value, seg, note) {
     setTimeout(() => saving--, 4000);                          // keep the note readable for a moment
   }
 }
+
+function accessText(p, value) {
+  if (value !== "indoor_only") return p.name + " may go outdoors.";
+  if (p.location === "outdoor") return p.name + " is outdoors now. The door lets " + p.name + " back in, then keeps it indoors.";
+  return p.name + " stays indoors.";
+}
+
+// ---------- Lock for all pets: on when every pet is set to Keep indoors
+function allIndoors() {
+  return currentPets.length > 0 && currentPets.every(p => p.access === "indoor_only");
+}
+function updateSwitch() {
+  $("globallock").setAttribute("aria-checked", String(allIndoors() || hardLock));
+}
+
+async function saveAllAccess() {
+  const button = $("globallock");
+  if (!currentPets.length) {
+    $("msg").textContent = "No pets yet. A pet shows up the first time the door recognizes it.";
+    return;
+  }
+  const value = (allIndoors() || hardLock) ? "outdoor_allowed" : "indoor_only";
+  button.disabled = true;
+  $("msg").textContent = "Saving…";
+  saving++;
+  try {
+    const r = await fetch("/api/pets", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ all: true, access: value })
+    });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const j = await r.json();
+    const out = currentPets.filter(p => p.location === "outdoor").map(p => p.name);
+    const what = value === "indoor_only"
+      ? "All pets are kept indoors." + (out.length ? " Outdoors now: " + out.join(", ") + ". The door lets them back in, then keeps them indoors." : "")
+      : "Lock for all pets is off. All pets may go outdoors.";
+    currentPets.forEach(p => p.access = value);
+    updateSwitch();
+    $("msg").textContent = j.door_status === 200
+      ? what
+      : "Saved here, but the door did not confirm it" + (j.door_reason ? " (" + j.door_reason + ")" : "") + ". Try again when the door is online.";
+  } catch (e) {
+    $("msg").textContent = "Not saved (" + e.message + "). Try again.";
+  } finally {
+    button.disabled = false;
+    saving--;
+    lastPets = "";
+    await loadPets();          // redraw every card with its new setting
+    loadStatus();
+  }
+}
+$("globallock").onclick = saveAllAccess;
 
 function petCard(p) {
   const recent = el("ul", { className: "recent" });
@@ -436,6 +486,8 @@ async function loadPets() {
   try {
     const pets = await getJSON("/api/pets");
     petNames = Object.fromEntries(pets.map(p => [p.pet_id, p.name]));
+    currentPets = pets;
+    updateSwitch();
     const now = JSON.stringify(pets);
     if (now === lastPets) return;
     lastPets = now;

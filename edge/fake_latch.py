@@ -27,7 +27,10 @@ class FakeLatch:
             if self.global_lock:
                 self.lock, self.relock_at = "locked", 0.0
         elif name == "setPetAccess":
-            self.pet_access[str(payload.get("pet_id"))] = payload.get("access")
+            wanted = payload.get("pets")           # several pets, or one as pet_id + access
+            if not isinstance(wanted, dict):
+                wanted = {payload.get("pet_id"): payload.get("access")}
+            self.pet_access.update({str(k): v for k, v in wanted.items() if k})
         return True, self.lock, ""
 
     def state(self):

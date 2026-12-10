@@ -50,9 +50,7 @@ ANON = func.AuthLevel.ANONYMOUS     # sign-in is enforced by App Service authent
 
 # The server, not the browser, decides what each command sends
 PAYLOADS = {
-    "lock": lambda p: {},
     "unlockTemporary": lambda p: {"seconds": 10},
-    "setGlobalLock": lambda p: {"on": bool(p.get("on"))},
     "clearFault": lambda p: {},
 }
 
@@ -165,19 +163,31 @@ def saved_pets():
     except ResourceNotFoundError:                 # Pets table not created yet: nothing saved
         return {}
 
-@app.route(route="pets", methods=["GET"], auth_level=ANON)
-def pet_list(req: func.HttpRequest) -> func.HttpResponse:
-    """One profile per pet: its access setting, where it is now, and its last crossings."""
-    if not is_owner(req):
-        return forbidden()
-    saved = saved_pets()
-    history = {}                                  # pet_id -> its events, newest first
+def pet_history():
+    """pet_id -> that pet's events, newest first."""
+    history = {}
     rows = all_events()
     rows.sort(key=lambda r: str(r.get("ts") or r.get("received", "")), reverse=True)
     for r in rows:
         pet_id = str(r.get("pet_id") or "")
         if pet_id not in NOT_A_PET and r.get("kind") != "fault" and not is_stray(r):
             history.setdefault(pet_id, []).append(r)
+    return history
+
+def log_command(req, name, payload, result):
+    commands.create_entity({                             # newest first: RowKey counts down with time
+        "PartitionKey": DEV, "RowKey": f"{9999999999 - int(time.time())}-{os.urandom(2).hex()}",
+        "user": req.headers.get("X-MS-CLIENT-PRINCIPAL-NAME", "local"), "name": name,
+        "payload": json.dumps(payload), "status": result["status"],
+        "reply": json.dumps(result["reply"])})
+
+@app.route(route="pets", methods=["GET"], auth_level=ANON)
+def pet_list(req: func.HttpRequest) -> func.HttpResponse:
+    """One profile per pet: its access setting, where it is now, and its last crossings."""
+    if not is_owner(req):
+        return forbidden()
+    saved = saved_pets()
+    history = pet_history()
     out = []
     for pet_id in sorted((set(saved) | set(history)) - set(TEST_PETS), key=str.lower):
         mine = history.get(pet_id, [])
@@ -198,34 +208,62 @@ def pet_list(req: func.HttpRequest) -> func.HttpResponse:
 
 @app.route(route="pets", methods=["POST"], auth_level=ANON)
 def pet_save(req: func.HttpRequest) -> func.HttpResponse:
-    """Save a pet's access setting, then tell the door. The setting is kept even if the door is offline."""
+    """Save the access setting of one pet ({"pet_id", "access"}) or of every pet
+    ({"all": true, "access"}, the page's "Lock for all pets" switch), then tell the door.
+    The setting is kept even if the door is offline."""
     if not is_owner(req):
         return forbidden()
     try:
         body = req.get_json() or {}
     except ValueError:
         body = {}
-    pet_id, access = str(body.get("pet_id") or ""), body.get("access")
-    if (not PET_ID.match(pet_id) or pet_id in NOT_A_PET or is_stray({"pet_id": pet_id})
-            or access not in ACCESS):
+    access = body.get("access")
+    if access not in ACCESS:
         return func.HttpResponse("Bad pet or access value", status_code=400)
-    row = {"PartitionKey": DEV, "RowKey": pet_id, "access": access}
+    history = pet_history()
+    if body.get("all"):
+        ids = sorted((set(saved_pets()) | set(history)) - set(TEST_PETS))
+    else:
+        ids = [str(body.get("pet_id") or "")]
+    if any(not PET_ID.match(i) or i in NOT_A_PET or is_stray({"pet_id": i}) for i in ids):
+        return func.HttpResponse("Bad pet or access value", status_code=400)
+    if not ids:
+        return as_json({"saved": False, "pets": [], "reason": "no pets yet"})
+
+    def save_all():
+        for pet_id in ids:
+            pets.upsert_entity({"PartitionKey": DEV, "RowKey": pet_id, "access": access},
+                               mode=UpdateMode.MERGE)
     try:
-        pets.upsert_entity(row, mode=UpdateMode.MERGE)
+        save_all()
     except ResourceNotFoundError:                 # first save ever: make the table, then save
         try:
             pets.create_table()
         except ResourceExistsError:
             pass
-        pets.upsert_entity(row, mode=UpdateMode.MERGE)
-    payload = {"pet_id": pet_id, "access": access}
+        save_all()
+
+    # The door enforces "Keep indoors" itself. It also gets where each pet was last seen,
+    # so a kept-indoors pet that is outdoors is still let back in.
+    payload = {"pets": {i: access for i in ids},
+               "locations": {i: side(history[i][0]) for i in ids if history.get(i)}}
+    if len(ids) == 1:                             # one pet: also the fields older door code reads
+        payload.update(pet_id=ids[0], access=access)
     result = call_door("setPetAccess", payload)
-    commands.create_entity({
-        "PartitionKey": DEV, "RowKey": f"{9999999999 - int(time.time())}-{os.urandom(2).hex()}",
-        "user": req.headers.get("X-MS-CLIENT-PRINCIPAL-NAME", "local"), "name": "setPetAccess",
-        "payload": json.dumps(payload), "status": result["status"],
-        "reply": json.dumps(result["reply"])})
-    return as_json({"saved": True, "access": access, "door_status": result["status"]})
+    log_command(req, "setPetAccess", payload, result)
+
+    # The page no longer uses the door's hard lock (it blocked every pet in both directions).
+    # If it was left on, turn it off so the per-pet settings above are what decides.
+    try:
+        hard_lock = bool(events.get_entity(DEV, "_status").get("global_lock"))
+    except ResourceNotFoundError:
+        hard_lock = False
+    if hard_lock and result["status"] == 200:
+        off = call_door("setGlobalLock", {"on": False})
+        log_command(req, "setGlobalLock", {"on": False}, off)
+    return as_json({"saved": True, "access": access, "pets": ids, "door_status": result["status"],
+                    "door_reason": (result["reply"] or {}).get("reason", "")
+                                   if isinstance(result["reply"], dict) else ""})
 
 @app.route(route="snapshot/{*blob}", methods=["GET"], auth_level=ANON)
 def snapshot(req: func.HttpRequest) -> func.HttpResponse:
@@ -254,9 +292,5 @@ def command(req: func.HttpRequest) -> func.HttpResponse:
         return func.HttpResponse("Unknown command", status_code=400)
     payload = PAYLOADS[name](body.get("payload") or {})
     result = call_door(name, payload)
-    commands.create_entity({                             # newest first: RowKey counts down with time
-        "PartitionKey": DEV, "RowKey": f"{9999999999 - int(time.time())}-{os.urandom(2).hex()}",
-        "user": req.headers.get("X-MS-CLIENT-PRINCIPAL-NAME", "local"), "name": name,
-        "payload": json.dumps(payload), "status": result["status"],
-        "reply": json.dumps(result["reply"])})
+    log_command(req, name, payload, result)
     return as_json(result, 504 if result["status"] == 504 else 200)
