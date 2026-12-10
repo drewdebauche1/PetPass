@@ -48,6 +48,17 @@ them. After that:
   - a fault is sent once, not on every 20 Hz tick, and an unlock that nobody used is
     sent as a "no_passage" event.
 
+Emergency mode (no Wi-Fi). When the cloud link has been down for OFFLINE_AFTER_S,
+or was never set up, the owner cannot reach the door, so until the link is back:
+  - every pet is treated as "Keep indoors" (same rule as above: a pet at the outer
+    camera is still let in, a pet at the inner camera is not let out);
+  - a fault resets itself: after AUTO_WAIT_S in FAULT the latch opens for AUTO_OPEN_S
+    (the normal 10 s opening) and closes again. If the fault is still there it tries
+    again every AUTO_RETRY_S, at most AUTO_MAX_TRIES times, then leaves the door in
+    FAULT for a person to look at.
+Both stop by themselves when the link is back. Events from that time are kept in the
+outbox and sent later, as before.
+
 If anything here fails, it is logged and the door keeps running offline,
 exactly as before (the project's offline requirement).
 """
@@ -83,6 +94,12 @@ ACCESS_FILE = DATA_DIR / "pet_access.json"
 LOCATION_FILE = DATA_DIR / "pet_location.json"
 RESEAT_FRACTION = 0.35     # how far the latch backs off before closing again: 0 = not at all,
                            # 1 = all the way to the released position (the door would be unlocked)
+# Emergency mode (no Wi-Fi)
+OFFLINE_AFTER_S = 30       # the cloud link must be down this long before emergency mode starts
+AUTO_WAIT_S = 5            # a fault must last this long before the door resets itself
+AUTO_OPEN_S = 10           # the reset opens the latch this long (the normal opening), then closes it
+AUTO_RETRY_S = 60          # wait between reset attempts for a fault that keeps coming back
+AUTO_MAX_TRIES = 3         # after this many attempts the door stays in FAULT until someone checks it
 FLAP_WAIT_S = 4.0          # clearing a flap fault: how long the latch stays released for the flap to close
 RESEAT_PAUSE_S = 0.4       # time the servo gets to back off before it is driven home again
 NO_PET = (None, 0.0)       # what classify_frame() answers for a kept-indoors pet: nobody recognized
@@ -151,12 +168,18 @@ class CloudBridge:
         self.model_version = (recognizer.metadata.get("model_version", "unknown")
                               if recognizer is not None else "none")
         self._blocked_at = {}      # pet_id -> time of the last "kept indoors" event sent
+        self._cloud = None         # the cloud.Cloud link once run() has connected
+        self._started = time.monotonic()
+        self._link_lost_at = None  # when the cloud link was last seen going down
+        self.offline = False       # True in emergency mode (no Wi-Fi), see the top of this file
+        self._recovering = threading.Lock()   # one fault recovery at a time (button or automatic)
         self.pet_access = _read_json(ACCESS_FILE)      # pet_id -> "indoor_only" | "outdoor_allowed"
         self.pet_location = _read_json(LOCATION_FILE)  # pet_id -> "indoor" | "outdoor", from crossings
 
     def keeps_indoors(self, pet_id):
-        """True if the owner set this pet to 'Keep indoors' on the web page."""
-        return self.pet_access.get(str(pet_id)) == "indoor_only"
+        """True if the owner set this pet to 'Keep indoors' on the web page, and for every
+        pet in emergency mode (no Wi-Fi)."""
+        return self.offline or self.pet_access.get(str(pet_id)) == "indoor_only"
 
     def blocks(self, pet_id, camera_side=None):
         """True if the door must stay locked for this pet: it is kept indoors and it is not
@@ -386,6 +409,8 @@ class CloudBridge:
             return "fault acknowledged; relocks once both beams are clear"
 
         def let_flap_close():
+            if not self._recovering.acquire(blocking=False):
+                return                                     # a recovery is already running
             try:
                 self.door.gpio.release_latch()             # also stops the fault being raised again
                 deadline = time.monotonic() + FLAP_WAIT_S
@@ -399,9 +424,90 @@ class CloudBridge:
                     self.door.acknowledge_fault()          # the state machine engages the latch
             except Exception:
                 log.exception("fault recovery failed")
+            finally:
+                self._recovering.release()
 
         threading.Thread(target=let_flap_close, name="petpass-fault-recovery", daemon=True).start()
         return "latch released so the flap can close; locking again"
+
+    # ---------- emergency mode (no Wi-Fi): runs in its own thread, see the top of this file
+    def _link_up(self):
+        cloud = self._cloud
+        try:
+            return cloud is not None and bool(cloud.online)
+        except Exception:
+            return False
+
+    def _update_offline(self):
+        now = time.monotonic()
+        if self._link_up():
+            self._link_lost_at = None
+            if self.offline:
+                self.offline = False
+                log.warning("cloud link is back: emergency mode OFF, the page's pet settings apply again")
+            return
+        if self._link_lost_at is None:         # link just went down, or the door has just started
+            self._link_lost_at = self._started if self._cloud is None else now
+        if not self.offline and now - self._link_lost_at >= OFFLINE_AFTER_S:
+            self.offline = True
+            log.warning("no cloud link for %d s: emergency mode ON, all pets are kept indoors "
+                        "and faults reset themselves", OFFLINE_AFTER_S)
+
+    def _auto_reset_fault(self):
+        """The normal opening, then closed again. Returns True if the door left FAULT."""
+        door, gpio = self.door, self.door.gpio
+        if not self._recovering.acquire(blocking=False):
+            return False
+        try:
+            log.warning("emergency mode: fault %s, opening the latch for %d s and closing it again",
+                        getattr(door, "_fault_code", "") or "?", AUTO_OPEN_S)
+            gpio.release_latch()
+            time.sleep(AUTO_OPEN_S)
+            if door.state == FAULT:
+                door.acknowledge_fault()       # the state machine closes the latch and goes to LOCKED
+                deadline = time.monotonic() + 2
+                while door.state == FAULT and time.monotonic() < deadline:
+                    time.sleep(0.1)
+            if door.state == FAULT:
+                # Still in FAULT (for example a beam is blocked, which cancels the acknowledgement).
+                # Do not leave the door unlocked: close the latch unless something is in the doorway.
+                if not (gpio.outer_beam.value or gpio.inner_beam.value):
+                    gpio.engage_latch()
+                else:
+                    log.warning("emergency mode: a beam is blocked, latch left open for now")
+            return door.state != FAULT
+        except Exception:
+            log.exception("emergency fault reset failed")
+            return False
+        finally:
+            self._recovering.release()
+
+    def watch_link(self):
+        """Background thread for emergency mode. Never touches the door while the link is up."""
+        fault_since, tries, next_try, healthy_since = None, 0, 0.0, None
+        while True:
+            try:
+                self._update_offline()
+                now = time.monotonic()
+                if self.door.state != FAULT:
+                    fault_since = None
+                    healthy_since = healthy_since or now
+                    if now - healthy_since > AUTO_RETRY_S:
+                        tries = 0              # the door has been fine for a while: start counting again
+                else:
+                    healthy_since = None
+                    fault_since = fault_since or now
+                    if (self.offline and tries < AUTO_MAX_TRIES
+                            and now - fault_since >= AUTO_WAIT_S and now >= next_try):
+                        tries += 1
+                        self._auto_reset_fault()
+                        next_try = time.monotonic() + AUTO_RETRY_S
+                        if tries == AUTO_MAX_TRIES:
+                            log.warning("emergency mode: %d resets used; if the fault comes back the "
+                                        "door stays in FAULT until someone checks it", tries)
+            except Exception:
+                log.exception("emergency mode check failed; continuing")
+            time.sleep(0.5)
 
     def _reseat_latch(self, gpio):
         """Back the latch off a little, then close it again through the door's own engage_latch(),
@@ -504,6 +610,7 @@ class CloudBridge:
         while cloud is None:                   # the door runs normally while this retries
             try:
                 cloud = Cloud(conn, self)
+                self._cloud = cloud
                 log.info("cloud link connected to IoT Hub as petpass-01")
             except Exception as err:
                 log.warning("cloud not reachable yet (%s); retrying in %d s", err, RETRY_S)
@@ -555,5 +662,6 @@ def start_cloud_bridge(door, decisions):
 
     door.on_event = on_event
     threading.Thread(target=bridge.run, name="petpass-cloud", daemon=True).start()
+    threading.Thread(target=bridge.watch_link, name="petpass-emergency", daemon=True).start()
     log.info("cloud bridge started")
     return bridge
