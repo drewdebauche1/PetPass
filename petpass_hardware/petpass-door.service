@@ -1,0 +1,25 @@
+[Unit]
+Description=PetPass door control (sensors, servo latch, door state machine)
+After=network.target
+
+[Service]
+Type=notify
+# main.py must call sd_notify("READY=1") once at startup (it does) and
+# sd_notify("WATCHDOG=1") at least this often (it does, every
+# config.WATCHDOG_PING_S = 5 s). If it stops doing either — because it
+# crashed, deadlocked, or a blocking call never returns — systemd kills
+# and restarts it within WatchdogSec.
+WatchdogSec=15
+Restart=on-failure
+RestartSec=2
+
+# Adjust these two paths to wherever you actually copied this folder on
+# the Pi, and to your virtualenv's python3 if you used one (recommended —
+# see the "Install the software" step of the write-up).
+WorkingDirectory=/home/thytran198/petpass_hardware
+ExecStart=/home/thytran198/petpass_hardware/venv/bin/python3 /home/thytran198/petpass_hardware/main.py --with-camera
+
+User=thytran198
+
+[Install]
+WantedBy=multi-user.target

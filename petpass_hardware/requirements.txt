@@ -1,0 +1,4 @@
+gpiozero>=2.0
+lgpio>=0.2        # GPIO backend gpiozero needs on a Pi 5 (replaces RPi.GPIO)
+sdnotify>=0.3     # talks to the systemd watchdog from Python
+opencv-python-headless>=4.9  # only needed if you run main.py --with-camera
